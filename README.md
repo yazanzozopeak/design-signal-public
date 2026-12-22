@@ -54,6 +54,12 @@ These are actual Chromium captures with the original fonts and WebGL active, tak
 
 هذه لقطات حقيقية من Chromium مع تحميل الخطوط الأصلية وتشغيل WebGL، أُخذت بعد اكتمال حركة ظهور العنوان. اختُبر الوضعان بالهولندية والإنجليزية على الكمبيوتر والهاتف.
 
+## Related ZoZoPeak projects | مشاريع ZoZoPeak المرتبطة
+
+- [Button Evolution — UI and website templates](https://github.com/yazanzozopeak/button-evolution)
+- [Chronicle — SaaS dashboard and landing page](https://github.com/yazanzozopeak/design-chronicle)
+- [Public project directory | دليل جميع المشاريع العامة](https://github.com/yazanzozopeak/zozopeak-tools-showcase/blob/main/PROJECTS.md)
+
 ## Credits and licensing · الإسناد والترخيص
 
 - Signal was created by [Stijn Timmerman / Steil Digital](https://github.com/StijnTimmerman/portfolio-template). The original [MIT license](LICENSE) and copyright notice are retained. / القالب الأصلي من Stijn Timmerman، وإشعار حقوق النشر وترخيص MIT الأصليان محفوظان.
