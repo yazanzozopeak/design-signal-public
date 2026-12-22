@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="07-solstice" data-phase="golden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLSTICE — Nadia Al-Mansoor · Architectural &amp; Cultural Web</title>
+  <meta name="description" content="Warm desert terracotta and sun-baked sand portfolio with an interactive Dawn-to-Dusk solar dial that shifts lighting across the entire page.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #f3e7d7;
+      --sand-2: #e7d5be;
+      --umber: #2b1d14;
+      --muted: #6e5646;
+      --clay: #b84a27;
+      --sage: #51664f;
+      --rule: rgba(43, 29, 20, 0.14);
+      color-scheme: light;
+    }
+    :root[data-phase="dawn"] {
+      --sand: #f4ebe4; --sand-2: #e8d9cf; --umber: #291e21; --muted: #6c595e; --clay: #c25b49;
+    }
+    :root[data-phase="noon"] {
+      --sand: #f7f2e8; --sand-2: #ece3d2; --umber: #231b13; --muted: #645849; --clay: #b24822;
+    }
+    :root[data-phase="dusk"] {
+      --sand: #1f1713; --sand-2: #2b201a; --umber: #f3e7d7; --muted: #b59e8b; --clay: #e06d44;
+      --rule: rgba(243, 231, 215, 0.14);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--sand); color: var(--umber);
+      font-family: "DM Sans", system-ui, sans-serif; line-height: 1.65;
+      transition: background 0.55s ease, color 0.55s ease;
+      padding-bottom: 92px; overflow-x: hidden;
+    }
+
+    #sun-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.7;
+    }
+
+    .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 1.8rem 2.2rem; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding-bottom: 1.6rem; border-bottom: 1px solid var(--rule);
+    }
+    .wordmark {
+      font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem;
+      text-decoration: none; color: var(--umber); letter-spacing: -0.01em;
+    }
+    .solar-dial {
+      display: inline-flex; gap: 0.35rem; padding: 0.3rem;
+      background: var(--sand-2); border: 1px solid var(--rule); border-radius: 999px;
+    }
+    .solar-dial button {
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 0.4rem 0.85rem; border-radius: 999px; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .solar-dial button.active { background: var(--clay); color: #fff; }
+
+    /* Arched Architectural Hero */
+    .hero {
+      padding: 4.5rem 0 5rem;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay);
+      margin-bottom: 1rem; display: block;
+    }
+    .hero h1 {
+      font-family: "Fraunces", Georgia, serif; font-weight: 400;
+      font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 1.02; letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--clay); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 48ch; margin-bottom: 2rem; }
+    .hero-btn {
+      display: inline-block; background: var(--clay); color: #fff; text-decoration: none;
+      padding: 0.9rem 1.7rem; border-radius: 999px; font-weight: 500; font-size: 0.9rem;
+      transition: transform 0.25s, filter 0.25s;
+    }
+    .hero-btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+
+    .arch-frame {
+      aspect-ratio: 4 / 5; border-radius: 240px 240px 18px 18px;
+      background: linear-gradient(180deg, var(--clay) 0%, var(--sand-2) 100%);
+      border: 1px solid var(--rule); padding: 2.2rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; overflow: hidden;
+    }
+    .arch-sun {
+      position: absolute; top: 22%; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 120px; border-radius: 50%;
+      background: var(--sand); opacity: 0.88;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    :root[data-phase="dawn"] .arch-sun { transform: translate(-50%, 60px); }
+    :root[data-phase="noon"] .arch-sun { transform: translate(-50%, -28px); }
+    :root[data-phase="dusk"] .arch-sun { transform: translate(-50%, 95px); background: #e06d44; }
+    .arch-caption {
+      position: relative; z-index: 2;
+      background: color-mix(in srgb, var(--sand) 86%, transparent);
+      backdrop-filter: blur(10px);
+      padding: 1.2rem 1.4rem; border-radius: 14px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      display: flex; justify-content: space-between;
+    }
+
+    /* Tactile Folio Cards */
+    .section { padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
+    .section h2 {
+      font-family: "Fraunces", serif; font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 2.2rem;
+    }
+    .folio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .folio {
+      background: color-mix(in srgb, var(--sand-2) 78%, transparent);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--rule); border-radius: 22px;
+      padding: 2rem; display: flex; flex-direction: column; gap: 0.8rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .folio:hover { transform: translateY(-4px); border-color: var(--clay); }
+    .folio-tag { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--clay); text-transform: uppercase; }
+    .folio h3 { font-family: "Fraunces", serif; font-size: 1.5rem; font-weight: 600; }
+    .folio p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Story Timeline */
+    .story { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .story-item { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+    .story-item time { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--clay); }
+    .story-item h3 { font-family: "Fraunces", serif; font-size: 1.35rem; margin: 0.4rem 0; }
+    .story-item p { font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      padding: 3rem 0 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--muted);
+    }
+    footer a { color: var(--clay); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .hero, .folio-grid, .story { grid-template-columns: 1fr; }
+      .container { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sun-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <header>
+      <a href="#" class="wordmark">Solstice · Nadia Al-Mansoor</a>
+      <div class="solar-dial" role="group" aria-label="Time of day lighting">
+        <button type="button" data-phase="dawn">Dawn</button>
+        <button type="button" data-phase="noon">Noon</button>
+        <button type="button" data-phase="golden" class="active">Golden</button>
+        <button type="button" data-phase="dusk">Dusk</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Design Technologist · Amman &amp; Lisbon</span>
+          <h1>Warm, human web spaces shaped by <em>natural light</em>.</h1>
+          <p>
+            I partner with cultural museums, hospitality sanctuaries, and architectural practices to create
+            tactile digital experiences that feel grounded, sunlit, and effortless to read.
+          </p>
+          <a href="#folios" class="hero-btn">Explore Folios &rarr;</a>
+        </div>
+        <div class="arch-frame">
+          <div class="arch-sun" aria-hidden="true"></div>
+          <div class="arch-caption">
+            <span id="phase-label">PHASE: GOLDEN HOUR</span>
+            <span>31.95° N</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="folios">
+        <span class="eyebrow">01 / Selected Commissions</span>
+        <h2>Featured Folios</h2>
+        <div class="folio-grid">
+          <article class="folio">
+            <span class="folio-tag">Hospitality · 2026</span>
+            <h3>Dar Al-Rimal Sanctuary</h3>
+            <p>Atmospheric booking journal for a desert architectural retreat, adapting its palette dynamically to local sunrise and sunset times.</p>
+          </article>
+          <article class="folio">
+            <span class="folio-tag">Museum · 2025</span>
+            <h3>Levant Courtyard Archive</h3>
+            <p>Bilingual interactive archive documenting vernacular limestone masonry, acoustic courtyards, and passive cooling geometry.</p>
+          </article>
+          <article class="folio">
+            <span class="folio-tag">Publishing · 2025</span>
+            <h3>Clay &amp; Olive Quarterly</h3>
+            <p>Independent digital magazine for Mediterranean craftspeople with custom optical serif typography and offline reading mode.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="eyebrow">02 / Journey</span>
+        <h2>Practice &amp; Residences</h2>
+        <div class="story">
+          <article class="story-item">
+            <time>2023 — PRESENT</time>
+            <h3>Founder · Solstice Digital Atelier</h3>
+            <p>Leading design engineering for cultural and architectural web commissions across Europe and the Middle East.</p>
+          </article>
+          <article class="story-item">
+            <time>2020 — 2023</time>
+            <h3>Senior Creative Developer · Casa Brava</h3>
+            <p>Crafted editorial storytelling systems and interactive exhibition microsites in Lisbon.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>NADIA AL-MANSOOR · SOLSTICE STUDIO</span>
+      <span><a href="mailto:nadia@solstice.design">nadia@solstice.design</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const label = document.getElementById("phase-label");
+    const names = { dawn: "DAWN", noon: "HIGH NOON", golden: "GOLDEN HOUR", dusk: "DESERT DUSK" };
+
+    document.querySelectorAll(".solar-dial button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".solar-dial button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = btn.dataset.phase;
+        root.dataset.phase = p;
+        label.textContent = "PHASE: " + names[p];
+      });
+    });
+
+    // Atmospheric drifting desert horizon bands
+    const canvas = document.getElementById("sun-canvas");
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, t = 0;
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      const dusk = root.dataset.phase === "dusk";
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        const base = h * (0.58 + i * 0.11);
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 32) {
+          const y = base + Math.sin(x * 0.003 + t * 0.35 + i * 1.4) * 28 + Math.cos(x * 0.0015 - t * 0.2) * 14;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = dusk
+          ? `rgba(224, 109, 68, ${0.04 + i * 0.025})`
+          : `rgba(184, 74, 39, ${0.04 + i * 0.025})`;
+        ctx.fill();
+      }
+      if (!reduce) { t += 0.012; requestAnimationFrame(draw); }
+    }
+    draw();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

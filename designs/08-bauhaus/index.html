@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="08-bauhaus">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAUHAUS 26 — Lukas Weber · Constructivist Design Systems</title>
+  <meta name="description" content="Constructivist geometric poster portfolio in newsprint off-white, cobalt blue, signal red, and ochre yellow with an interactive Kandinsky physics canvas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f2e8;
+      --ink: #141413;
+      --cobalt: #1a468c;
+      --red: #d13426;
+      --ochre: #d99b1e;
+      --border: 2px solid #141413;
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--ink);
+      font-family: "Work Sans", system-ui, sans-serif; line-height: 1.55;
+      padding: 1.5rem 1.5rem 96px;
+    }
+
+    .poster {
+      max-width: 1220px; margin: 0 auto;
+      border: var(--border); background: var(--paper);
+    }
+
+    /* Modular top bar */
+    .bar {
+      display: grid; grid-template-columns: 1fr auto auto auto;
+      border-bottom: var(--border);
+    }
+    .bar > * {
+      padding: 1rem 1.4rem; border-right: var(--border);
+      display: flex; align-items: center;
+      font-family: "Space Mono", monospace; font-size: 0.74rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+    }
+    .bar > *:last-child { border-right: 0; }
+    .bar-brand { font-family: "Archivo Black", sans-serif; font-size: 1rem; letter-spacing: 0.04em; }
+    .bar a { text-decoration: none; color: var(--ink); font-weight: 700; }
+    .bar a:hover { color: var(--red); }
+    .bar-pill { background: var(--ochre); font-weight: 700; }
+
+    /* Hero split */
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      border-bottom: var(--border);
+    }
+    .hero-left {
+      padding: 3.5rem 2.8rem; border-right: var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+    }
+    .kicker {
+      font-family: "Space Mono", monospace; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.16em; color: var(--cobalt);
+    }
+    .hero h1 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      line-height: 0.94; text-transform: uppercase; letter-spacing: -0.02em;
+    }
+    .hero p { font-size: 1.05rem; max-width: 44ch; }
+    .btn-row { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    .b-btn {
+      font-family: "Space Mono", monospace; font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 0.9rem 1.4rem; border: var(--border);
+      text-decoration: none; color: var(--ink); background: var(--paper);
+      cursor: pointer; transition: transform 0.15s, background 0.15s, color 0.15s;
+    }
+    .b-btn-red { background: var(--red); color: #fff; }
+    .b-btn:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--ink); }
+
+    .hero-art {
+      position: relative; min-height: 420px; background: var(--paper);
+      cursor: pointer; overflow: hidden;
+    }
+    #bauhaus-canvas { width: 100%; height: 100%; display: block; }
+    .art-hint {
+      position: absolute; bottom: 12px; left: 12px;
+      background: var(--ink); color: var(--paper);
+      font-family: "Space Mono", monospace; font-size: 0.66rem;
+      padding: 0.35rem 0.65rem; text-transform: uppercase; letter-spacing: 0.1em;
+      pointer-events: none;
+    }
+
+    /* Color block metrics strip */
+    .triad {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-bottom: var(--border);
+    }
+    .triad-box { padding: 1.8rem 2rem; border-right: var(--border); }
+    .triad-box:last-child { border-right: 0; }
+    .t-cobalt { background: var(--cobalt); color: #fff; }
+    .t-ochre { background: var(--ochre); color: var(--ink); }
+    .t-red { background: var(--red); color: #fff; }
+    .triad-box strong {
+      display: block; font-family: "Archivo Black", sans-serif;
+      font-size: 2.6rem; line-height: 1; margin-bottom: 0.35rem;
+    }
+    .triad-box span {
+      font-family: "Space Mono", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+    }
+
+    /* Numbered Project Plates */
+    .plates-head {
+      padding: 1.6rem 2.2rem; border-bottom: var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .plates-head h2 {
+      font-family: "Archivo Black", sans-serif; font-size: 1.7rem; text-transform: uppercase;
+    }
+    .plates-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .plate {
+      padding: 2.2rem; border-right: var(--border); border-bottom: var(--border);
+      display: flex; flex-direction: column; gap: 0.8rem;
+      transition: background 0.2s;
+    }
+    .plate:nth-child(2n) { border-right: 0; }
+    .plate:hover { background: #ede7d6; }
+    .plate-id {
+      font-family: "Space Mono", monospace; font-size: 0.72rem; font-weight: 700;
+      display: flex; justify-content: space-between;
+    }
+    .dot-c { color: var(--cobalt); }
+    .dot-r { color: var(--red); }
+    .plate h3 { font-family: "Archivo Black", sans-serif; font-size: 1.55rem; text-transform: uppercase; }
+    .plate p { font-size: 0.94rem; }
+
+    footer {
+      padding: 1.8rem 2.2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-family: "Space Mono", monospace; font-size: 0.74rem;
+    }
+    footer a { color: var(--cobalt); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .bar { grid-template-columns: 1fr auto; }
+      .bar a { display: none; }
+      .hero, .triad, .plates-grid { grid-template-columns: 1fr; }
+      .hero-left, .triad-box, .plate { border-right: 0; }
+      .hero-left, .triad-box { border-bottom: var(--border); }
+      .triad-box:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <header class="bar">
+      <div class="bar-brand">BAUHAUS 26 · LUKAS WEBER</div>
+      <a href="#plates">PLATES</a>
+      <a href="#contact">CONTACT</a>
+      <div class="bar-pill">WEIMAR / BERLIN</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <span class="kicker">08 / Constructivist Systems Engineer</span>
+          <h1>Primary forms. Honest code.</h1>
+          <p>
+            Modular design systems, interactive typography, and geometric web applications rooted in clarity,
+            primary contrast, and zero decorative clutter.
+          </p>
+          <div class="btn-row">
+            <a href="#plates" class="b-btn b-btn-red">Inspect Plates</a>
+            <button class="b-btn" id="recompose-btn" type="button">Recompose Geometry</button>
+          </div>
+        </div>
+        <div class="hero-art" id="art-wrap" title="Click to rearrange geometry">
+          <canvas id="bauhaus-canvas" aria-label="Interactive Bauhaus geometric composition"></canvas>
+          <span class="art-hint">Click canvas to recompose</span>
+        </div>
+      </section>
+
+      <section class="triad" aria-label="Studio statistics">
+        <div class="triad-box t-cobalt"><strong>14</strong><span>Design Systems Shipped</span></div>
+        <div class="triad-box t-ochre"><strong>100</strong><span>Lighthouse Performance</span></div>
+        <div class="triad-box t-red"><strong>00</strong><span>Unnecessary Dependencies</span></div>
+      </section>
+
+      <section id="plates">
+        <div class="plates-head">
+          <h2>Work Plates</h2>
+          <span class="kicker">2024 — 2026</span>
+        </div>
+        <div class="plates-grid">
+          <article class="plate">
+            <div class="plate-id"><span class="dot-r">PLATE 01</span><span>SYSTEMS</span></div>
+            <h3>Dessau UI Primitives</h3>
+            <p>Strict grid-aligned component library built on mathematical ratios and accessible keyboard navigation for enterprise engineering suites.</p>
+          </article>
+          <article class="plate">
+            <div class="plate-id"><span class="dot-c">PLATE 02</span><span>INTERACTIVE</span></div>
+            <h3>Kandinsky Sound Grid</h3>
+            <p>Visual polyrhythm sequencer mapping geometric primitives directly to WebAudio percussion and harmonic oscillators.</p>
+          </article>
+          <article class="plate">
+            <div class="plate-id"><span class="dot-c">PLATE 03</span><span>EDITORIAL</span></div>
+            <h3>Werkbund Digital Index</h3>
+            <p>Searchable archive of 3,200 industrial design objects with instant faceted filtering and zero-latency print layouts.</p>
+          </article>
+          <article class="plate">
+            <div class="plate-id"><span class="dot-r">PLATE 04</span><span>TOOLING</span></div>
+            <h3>GridSpec Browser Overlay</h3>
+            <p>Open-source layout ruler extension for verifying baseline rhythm and modular type scales in real time.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <span>LUKAS WEBER · CONSTRUCTIVIST WEB STUDIO</span>
+      <a href="mailto:lukas@bauhaus26.de">LUKAS@BAUHAUS26.DE &rarr;</a>
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("bauhaus-canvas");
+    const ctx = canvas.getContext("2d");
+    const COLORS = ["#1a468c", "#d13426", "#d99b1e", "#141413"];
+    let w = 0, h = 0, shapes = [], mx = -999, my = -999;
+
+    function buildShapes() {
+      shapes = [];
+      for (let i = 0; i < 11; i++) {
+        shapes.push({
+          type: ["circle", "rect", "tri", "bar"][i % 4],
+          x: 0.15 + Math.random() * 0.7,
+          y: 0.15 + Math.random() * 0.7,
+          size: 36 + Math.random() * 78,
+          rot: (Math.floor(Math.random() * 4) * Math.PI) / 4,
+          color: COLORS[i % COLORS.length],
+          ox: 0, oy: 0
+        });
+      }
+    }
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = r.width || 460; h = r.height || 440;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    buildShapes();
+    resize();
+    addEventListener("resize", resize);
+
+    document.getElementById("art-wrap").addEventListener("click", buildShapes);
+    document.getElementById("recompose-btn").addEventListener("click", buildShapes);
+    canvas.addEventListener("pointermove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+    });
+    canvas.addEventListener("pointerleave", () => { mx = -999; my = -999; });
+
+    function draw() {
+      ctx.fillStyle = "#f5f2e8";
+      ctx.fillRect(0, 0, w, h);
+
+      // Constructivist diagonal axis
+      ctx.strokeStyle = "#141413"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, h * 0.75); ctx.lineTo(w, h * 0.22); ctx.stroke();
+
+      shapes.forEach((s) => {
+        const cx = s.x * w, cy = s.y * h;
+        const dx = cx - mx, dy = cy - my;
+        const d = Math.hypot(dx, dy);
+        const push = d < 120 && d > 1 ? (120 - d) * 0.22 : 0;
+        const tx = push ? (dx / d) * push : 0;
+        const ty = push ? (dy / d) * push : 0;
+        s.ox += (tx - s.ox) * 0.1;
+        s.oy += (ty - s.oy) * 0.1;
+
+        ctx.save();
+        ctx.translate(cx + s.ox, cy + s.oy);
+        ctx.rotate(s.rot);
+        ctx.fillStyle = s.color;
+        ctx.strokeStyle = "#141413";
+        ctx.lineWidth = 2;
+
+        if (s.type === "circle") {
+          ctx.beginPath(); ctx.arc(0, 0, s.size * 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (s.type === "rect") {
+          ctx.fillRect(-s.size * 0.5, -s.size * 0.5, s.size, s.size);
+          ctx.strokeRect(-s.size * 0.5, -s.size * 0.5, s.size, s.size);
+        } else if (s.type === "bar") {
+          ctx.fillRect(-s.size, -8, s.size * 2, 16);
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -s.size * 0.6);
+          ctx.lineTo(s.size * 0.55, s.size * 0.45);
+          ctx.lineTo(-s.size * 0.55, s.size * 0.45);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

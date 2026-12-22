@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="09-botanica" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOTANICA — Elena Vermeer · Ecological Data &amp; Archival Design</title>
+  <meta name="description" content="Naturalist field journal and archival specimen portfolio featuring a procedural golden-angle botanical phyllotaxis canvas and interactive specimen notes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101d17;
+      --card: #16261e;
+      --ink: #f1ece0;
+      --muted: #9eb0a3;
+      --brass: #c5a35e;
+      --moss: #5c8a62;
+      --rule: rgba(241, 236, 224, 0.14);
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f4f0e4;
+      --card: #ebe4d2;
+      --ink: #17261e;
+      --muted: #4f6356;
+      --brass: #8a6928;
+      --moss: #3d6343;
+      --rule: rgba(23, 38, 30, 0.15);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: "Source Sans 3", system-ui, sans-serif; line-height: 1.65;
+      padding-bottom: 92px; overflow-x: hidden;
+    }
+
+    .journal { max-width: 1120px; margin: 0 auto; padding: 2rem 2.2rem; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule);
+    }
+    .folio-id {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass);
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 1.5rem; }
+    .hdr-actions a {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--muted); text-decoration: none;
+    }
+    .hdr-actions a:hover { color: var(--brass); }
+    .paper-btn {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--rule); padding: 0.42rem 0.85rem; cursor: pointer;
+    }
+    .paper-btn:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* Naturalist Spread Hero */
+    .spread {
+      padding: 4.5rem 0;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .fig-tag {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.7rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass);
+      margin-bottom: 1rem; display: block;
+    }
+    .spread h1 {
+      font-family: "Newsreader", Georgia, serif; font-weight: 400;
+      font-size: clamp(2.7rem, 5.4vw, 4.8rem); line-height: 1.04; letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+    }
+    .spread h1 em { font-style: italic; color: var(--brass); }
+    .spread p { color: var(--muted); font-size: 1.05rem; max-width: 48ch; margin-bottom: 2rem; }
+    .meta-notes {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      padding-top: 1.4rem; border-top: 1px solid var(--rule);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    }
+    .meta-notes span { display: block; color: var(--muted); font-size: 0.64rem; text-transform: uppercase; margin-bottom: 0.2rem; }
+
+    .specimen-plate {
+      background: var(--card); border: 1px solid var(--rule);
+      padding: 1.4rem; position: relative;
+    }
+    .specimen-plate canvas { width: 100%; aspect-ratio: 1 / 1; display: block; }
+    .plate-foot {
+      margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--rule);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; color: var(--muted);
+    }
+    .regrow-btn {
+      background: none; border: 1px solid var(--brass); color: var(--brass);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.64rem;
+      padding: 0.28rem 0.65rem; cursor: pointer; text-transform: uppercase;
+    }
+    .regrow-btn:hover { background: var(--brass); color: var(--bg); }
+
+    /* Specimen Index */
+    .section { padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
+    .section h2 {
+      font-family: "Newsreader", serif; font-weight: 400;
+      font-size: clamp(2rem, 3.8vw, 3.1rem); margin-bottom: 2rem;
+    }
+    .spec-tabs { display: flex; gap: 0.6rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .spec-tab {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.7rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--rule); padding: 0.5rem 1rem; cursor: pointer;
+    }
+    .spec-tab.active { background: var(--brass); color: var(--bg); border-color: var(--brass); font-weight: 500; }
+
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .spec-card {
+      background: var(--card); border: 1px solid var(--rule); padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .spec-card[hidden] { display: none; }
+    .spec-code { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: var(--brass); }
+    .spec-card h3 { font-family: "Newsreader", serif; font-size: 1.45rem; font-weight: 500; }
+    .spec-card p { font-size: 0.92rem; color: var(--muted); }
+    .spec-taxon {
+      margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--rule);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; color: var(--moss);
+    }
+
+    footer {
+      padding: 3rem 0 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--brass); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .spread, .spec-grid { grid-template-columns: 1fr; }
+      .hdr-actions a { display: none; }
+      .journal { padding: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="journal">
+    <header>
+      <div class="folio-id">BOTANICA · FIELD JOURNAL 09</div>
+      <div class="hdr-actions">
+        <a href="#specimens">Specimens</a>
+        <a href="#correspondence">Correspondence</a>
+        <button class="paper-btn" id="theme-btn" type="button">Archival Cream</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="spread">
+        <div>
+          <span class="fig-tag">Elena Vermeer · Ecological Visualization &amp; Web Archivist</span>
+          <h1>Living <em>archives</em> for natural history &amp; ecology.</h1>
+          <p>
+            I design interactive herbarium databases, biodiversity atlases, and generative botanical interfaces
+            for botanical gardens, climate researchers, and natural history museums.
+          </p>
+          <div class="meta-notes">
+            <div><span>Field Station</span>Utrecht, Netherlands</div>
+            <div><span>Current Focus</span>Phyllotaxis &amp; Open Taxa</div>
+          </div>
+        </div>
+
+        <figure class="specimen-plate">
+          <canvas id="phyllo" aria-label="Procedural golden-angle botanical phyllotaxis specimen"></canvas>
+          <figcaption class="plate-foot">
+            <span>FIG. 01 · GOLDEN ANGLE 137.5°</span>
+            <button class="regrow-btn" id="regrow" type="button">Regrow Specimen</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="specimens">
+        <span class="fig-tag">01 / Archival Works</span>
+        <h2>Collected Specimens</h2>
+        <div class="spec-tabs" role="tablist">
+          <button class="spec-tab active" data-type="all" type="button">All Specimens</button>
+          <button class="spec-tab" data-type="atlas" type="button">Atlases</button>
+          <button class="spec-tab" data-type="archive" type="button">Archives</button>
+        </div>
+        <div class="spec-grid">
+          <article class="spec-card" data-type="archive">
+            <span class="spec-code">SPECIMEN A · 2026</span>
+            <h3>Hortus Herbarium Ledger</h3>
+            <p>High-resolution zoomable viewer for 64,000 pressed botanical sheets from the 17th to 20th centuries with taxonomic search.</p>
+            <span class="spec-taxon">IIIF · TypeScript · OpenSeadragon</span>
+          </article>
+          <article class="spec-card" data-type="atlas">
+            <span class="spec-code">SPECIMEN B · 2025</span>
+            <h3>Pollinator Phenology Map</h3>
+            <p>Seasonal bloom-and-migration atlas visualizing European wild-bee emergence against 30-year spring temperature shifts.</p>
+            <span class="spec-taxon">Canvas 2D · GeoJSON · Ecological Data</span>
+          </article>
+          <article class="spec-card" data-type="atlas">
+            <span class="spec-code">SPECIMEN C · 2025</span>
+            <h3>Mycelium Acoustic Fieldbook</h3>
+            <p>Interactive woodland soil-health essay pairing bio-electric audio recordings with generative branching diagrams.</p>
+            <span class="spec-taxon">WebAudio · L-Systems · Editorial</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="correspondence">
+      <span>ELENA VERMEER · NATURALIST DIGITAL PRACTICE</span>
+      <span><a href="mailto:elena@botanica.archive">elena@botanica.archive</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-btn");
+    themeBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      themeBtn.textContent = next === "dark" ? "Archival Cream" : "Spruce Dark";
+    });
+
+    // Specimen filter tabs
+    document.querySelectorAll(".spec-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".spec-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const f = tab.dataset.type;
+        document.querySelectorAll(".spec-card").forEach((c) => {
+          c.hidden = f !== "all" && c.dataset.type !== f;
+        });
+      });
+    });
+
+    // Procedural Golden-Angle Phyllotaxis Botanical Canvas
+    const canvas = document.getElementById("phyllo");
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let count = 0, maxSeeds = 360, angleOffset = 0;
+
+    function drawSpecimen() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const size = r.width || 420;
+      canvas.width = size * dpr; canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const dark = root.dataset.theme === "dark";
+      ctx.clearRect(0, 0, size, size);
+
+      // Subtle archival rings
+      ctx.strokeStyle = dark ? "rgba(197, 163, 94, 0.14)" : "rgba(138, 105, 40, 0.18)";
+      ctx.lineWidth = 1;
+      [0.24, 0.42].forEach((rad) => {
+        ctx.beginPath(); ctx.arc(size / 2, size / 2, size * rad, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      const scale = (size * 0.41) / Math.sqrt(maxSeeds);
+      for (let i = 0; i < count; i++) {
+        const rad = scale * Math.sqrt(i);
+        const theta = i * golden + angleOffset;
+        const x = size / 2 + rad * Math.cos(theta);
+        const y = size / 2 + rad * Math.sin(theta);
+        const pct = i / maxSeeds;
+        const dotR = 1.6 + pct * 3.4;
+
+        ctx.beginPath();
+        ctx.arc(x, y, dotR, 0, Math.PI * 2);
+        ctx.fillStyle = pct < 0.35
+          ? (dark ? "#c5a35e" : "#8a6928")
+          : (dark ? `rgba(92, 138, 98, ${0.45 + pct * 0.5})` : `rgba(61, 99, 67, ${0.45 + pct * 0.5})`);
+        ctx.fill();
+      }
+    }
+
+    function step() {
+      if (count < maxSeeds) {
+        count = Math.min(maxSeeds, count + (reduce ? maxSeeds : 6));
+      } else if (!reduce) {
+        angleOffset += 0.0015;
+      }
+      drawSpecimen();
+      if (!reduce) requestAnimationFrame(step);
+    }
+    step();
+
+    document.getElementById("regrow").addEventListener("click", () => {
+      count = 0;
+      angleOffset = Math.random() * Math.PI;
+      if (reduce) { count = maxSeeds; drawSpecimen(); }
+    });
+    addEventListener("resize", drawSpecimen);
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

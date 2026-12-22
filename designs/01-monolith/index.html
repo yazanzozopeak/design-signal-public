@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="01-monolith" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONOLITH — Kaelen Voss · Spatial Systems &amp; Architectural Web</title>
+  <meta name="description" content="Architectural portfolio of Kaelen Voss — Swiss editorial minimalism, kinetic topographic canvas, and spatial web systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f1ea;
+      --paper-2: #ebe6db;
+      --ink: #121211;
+      --ink-muted: #5b5952;
+      --rule: rgba(18, 18, 17, 0.14);
+      --accent: #c83e2b;
+      --surface: rgba(244, 241, 234, 0.84);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --paper: #121211;
+      --paper-2: #1a1917;
+      --ink: #f1eee7;
+      --ink-muted: #a19d93;
+      --rule: rgba(241, 238, 231, 0.14);
+      --accent: #e05a47;
+      --surface: rgba(18, 18, 17, 0.84);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+
+    #topo-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.55;
+    }
+
+    .shell {
+      position: relative; z-index: 2;
+      max-width: 1360px; margin: 0 auto;
+      display: grid; grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sticky architectural index rail */
+    .rail {
+      position: sticky; top: 0; height: 100vh;
+      border-right: 1px solid var(--rule);
+      padding: 2rem 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.65rem;
+    }
+    .brand-mark {
+      width: 12px; height: 12px; background: var(--accent); display: inline-block;
+    }
+    .rail-nav { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+    .rail-nav a {
+      text-decoration: none; color: var(--ink-muted);
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      display: flex; justify-content: space-between;
+      padding-bottom: 0.45rem; border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .rail-nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+    .rail-footer { display: flex; flex-direction: column; gap: 0.75rem; }
+    .mode-btn {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--rule); padding: 0.55rem 0.75rem;
+      cursor: pointer; text-align: left; display: flex; justify-content: space-between;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .mode-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .coords {
+      font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    main { padding: 0 3.2rem; }
+
+    /* Masthead Hero */
+    .masthead {
+      padding: 4.5rem 0 4rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-muted);
+      margin-bottom: 2.5rem;
+    }
+    .masthead h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400; font-size: clamp(3.4rem, 7.8vw, 7.4rem);
+      line-height: 0.94; letter-spacing: -0.025em;
+      max-width: 14ch;
+    }
+    .masthead h1 em { font-style: italic; color: var(--accent); }
+    .masthead-grid {
+      margin-top: 3.2rem;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: end;
+    }
+    .lead { font-size: 1.12rem; color: var(--ink-muted); max-width: 52ch; }
+    .lead strong { color: var(--ink); font-weight: 600; }
+    .hero-actions { display: flex; gap: 0.85rem; justify-content: flex-end; flex-wrap: wrap; }
+    .btn {
+      font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      text-decoration: none; padding: 0.95rem 1.45rem;
+      border: 1px solid var(--ink); color: var(--ink);
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-solid { background: var(--ink); color: var(--paper); }
+    .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
+    .btn:not(.btn-solid):hover { background: var(--paper-2); transform: translateY(-2px); }
+
+    /* Section chrome */
+    .block { padding: 4.5rem 0; border-bottom: 1px solid var(--rule); }
+    .block-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 2.5rem; gap: 1rem; flex-wrap: wrap;
+    }
+    .block-head h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400; font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      line-height: 1; letter-spacing: -0.02em;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.5rem; display: block;
+    }
+
+    /* Filter tabs */
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      background: transparent; color: var(--ink-muted);
+      border: 1px solid var(--rule); padding: 0.45rem 0.85rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--ink); color: var(--paper); border-color: var(--ink);
+    }
+
+    /* Architectural Project Index */
+    .archive-list { border-top: 1px solid var(--rule); }
+    .archive-row {
+      display: grid; grid-template-columns: 72px 1.3fr 1fr 140px;
+      gap: 1.5rem; align-items: center;
+      padding: 1.65rem 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.25s, padding-left 0.25s;
+    }
+    .archive-row:hover { background: var(--paper-2); padding-left: 1.35rem; }
+    .archive-row[hidden] { display: none; }
+    .row-num { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--accent); }
+    .row-title { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; }
+    .row-desc { font-size: 0.9rem; color: var(--ink-muted); }
+    .row-meta {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.1em; text-align: right; color: var(--ink-muted);
+    }
+    .detail-drawer {
+      margin-top: 1.5rem; padding: 1.8rem 2rem;
+      background: var(--paper-2); border-left: 3px solid var(--accent);
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: center;
+    }
+    .detail-drawer h3 {
+      font-family: "Instrument Serif", serif; font-size: 1.85rem; font-weight: 400; margin-bottom: 0.5rem;
+    }
+    .detail-drawer p { color: var(--ink-muted); font-size: 0.95rem; }
+    .spec-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .spec-pairs dt {
+      font-family: "JetBrains Mono", monospace; font-size: 0.65rem;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-muted);
+    }
+    .spec-pairs dd { font-size: 0.9rem; font-weight: 500; margin-top: 0.2rem; }
+
+    /* Specification Table for Experience */
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .exp-col {
+      padding: 1.75rem; background: var(--surface);
+      border: 1px solid var(--rule);
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .exp-year { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--accent); }
+    .exp-col h3 { font-size: 1.15rem; font-weight: 600; }
+    .exp-org { font-size: 0.88rem; color: var(--ink-muted); }
+    .exp-col p { font-size: 0.88rem; color: var(--ink-muted); margin-top: 0.35rem; }
+
+    /* Contact Colophon */
+    .contact-band {
+      padding: 4.5rem 0 3rem;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: end;
+    }
+    .contact-band h2 {
+      font-family: "Instrument Serif", serif; font-weight: 400;
+      font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 0.98;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 0.7rem; }
+    .contact-links a {
+      text-decoration: none; color: var(--ink);
+      padding: 0.75rem 0; border-bottom: 1px solid var(--rule);
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .contact-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail {
+        position: sticky; top: 0; height: auto; flex-direction: row;
+        align-items: center; border-right: 0; border-bottom: 1px solid var(--rule);
+        padding: 1rem 1.5rem; z-index: 20;
+      }
+      .rail-nav { flex-direction: row; gap: 1.2rem; }
+      .coords { display: none; }
+      main { padding: 0 1.5rem; }
+      .masthead-grid, .detail-drawer, .contact-band { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .archive-row { grid-template-columns: 52px 1fr; }
+      .row-desc, .row-meta { grid-column: 2; text-align: left; }
+      .exp-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .rail-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="topo-canvas" aria-hidden="true"></canvas>
+
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>MONOLITH · 01</div>
+      <ul class="rail-nav">
+        <li><a href="#archive"><span>Archive</span><span>01</span></a></li>
+        <li><a href="#practice"><span>Practice</span><span>02</span></a></li>
+        <li><a href="#contact"><span>Inquiries</span><span>03</span></a></li>
+      </ul>
+      <div class="rail-footer">
+        <button class="mode-btn" id="theme-toggle" type="button">
+          <span>Invert Paper</span>
+          <span id="theme-label">LIGHT</span>
+        </button>
+        <div class="coords">
+          ZURICH / AMSTERDAM<br>
+          47.3769° N, 8.5417° E<br>
+          ISSUE 2026.01
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="masthead">
+        <div class="masthead-top">
+          <span>Kaelen Voss — Principal Design Engineer</span>
+          <span>Spatial Web &amp; Editorial Systems</span>
+        </div>
+        <h1>Form follows <em>measured</em> signal.</h1>
+        <div class="masthead-grid">
+          <p class="lead">
+            Building <strong>quiet, structurally rigorous interfaces</strong> for architecture studios,
+            research labs, and cultural institutions. Every surface is calibrated for legibility, cadence, and longevity.
+          </p>
+          <div class="hero-actions">
+            <a href="#archive" class="btn btn-solid">Inspect Archive</a>
+            <a href="#contact" class="btn">Commission</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="block" id="archive">
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">01 / Selected Index</span>
+            <h2>Architectural Works</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" type="button">All (4)</button>
+            <button class="filter-btn" data-filter="systems" type="button">Systems</button>
+            <button class="filter-btn" data-filter="spatial" type="button">Spatial</button>
+            <button class="filter-btn" data-filter="editorial" type="button">Editorial</button>
+          </div>
+        </div>
+
+        <div class="archive-list" id="archive-list">
+          <article class="archive-row" data-cat="spatial" data-idx="0" tabindex="0">
+            <span class="row-num">A—01</span>
+            <h3 class="row-title">Kunsthalle Digital Monograph</h3>
+            <p class="row-desc">Interactive exhibition archive with procedural floorplan navigation.</p>
+            <span class="row-meta">Spatial · 2026</span>
+          </article>
+          <article class="archive-row" data-cat="systems" data-idx="1" tabindex="0">
+            <span class="row-num">A—02</span>
+            <h3 class="row-title">Helios Grid Token Engine</h3>
+            <p class="row-desc">Multi-brand typographic scale and contrast compiler for 14 publications.</p>
+            <span class="row-meta">Systems · 2025</span>
+          </article>
+          <article class="archive-row" data-cat="editorial" data-idx="2" tabindex="0">
+            <span class="row-num">A—03</span>
+            <h3 class="row-title">Aalto Acoustic Atlas</h3>
+            <p class="row-desc">Long-form cartographic reader pairing spatial audio with architectural drawings.</p>
+            <span class="row-meta">Editorial · 2025</span>
+          </article>
+          <article class="archive-row" data-cat="systems" data-idx="3" tabindex="0">
+            <span class="row-num">A—04</span>
+            <h3 class="row-title">Forma Telemetry Console</h3>
+            <p class="row-desc">Zero-latency structural sensor monitor for timber bridge engineering.</p>
+            <span class="row-meta">Systems · 2024</span>
+          </article>
+        </div>
+
+        <div class="detail-drawer" id="detail-drawer" aria-live="polite">
+          <div>
+            <span class="eyebrow" id="drawer-code">DOSSIER A—01</span>
+            <h3 id="drawer-title">Kunsthalle Digital Monograph</h3>
+            <p id="drawer-body">Designed an asymmetric Swiss catalog engine rendering 1,400 archival plates at 60fps with keyboard-first spatial zooming and print-ready CSS colophons.</p>
+          </div>
+          <dl class="spec-pairs">
+            <div><dt>Client</dt><dd id="drawer-client">Kunsthalle Basel</dd></div>
+            <div><dt>Stack</dt><dd id="drawer-stack">TypeScript, WebGL, CSS Grid</dd></div>
+            <div><dt>Role</dt><dd id="drawer-role">Lead Architect</dd></div>
+            <div><dt>Outcome</dt><dd id="drawer-outcome">4.2m Annual Visits</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="block" id="practice">
+        <div class="block-head">
+          <div>
+            <span class="eyebrow">02 / Chronology</span>
+            <h2>Practice &amp; Tenure</h2>
+          </div>
+        </div>
+        <div class="exp-grid">
+          <div class="exp-col">
+            <span class="exp-year">2024 — PRESENT</span>
+            <h3>Principal Design Engineer</h3>
+            <div class="exp-org">Atelier Nord · Zurich</div>
+            <p>Directing digital monographs, design systems, and real-time visualization interfaces for European cultural institutions.</p>
+          </div>
+          <div class="exp-col">
+            <span class="exp-year">2021 — 2024</span>
+            <h3>Staff Frontend Architect</h3>
+            <div class="exp-org">Linearity Labs · Amsterdam</div>
+            <p>Built the core canvas layout engine and high-density vector inspection tools used by 80k product teams.</p>
+          </div>
+          <div class="exp-col">
+            <span class="exp-year">2019 — 2021</span>
+            <h3>Interactive Developer</h3>
+            <div class="exp-org">Studio Werk · Berlin</div>
+            <p>Crafted kinetic typography installations and headless editorial publishing platforms.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="contact-band" id="contact">
+        <div>
+          <span class="eyebrow">03 / Correspondence</span>
+          <h2>Available for Q2 architectural commissions.</h2>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:kaelen@monolith.studio"><span>Email</span><span>kaelen@monolith.studio &rarr;</span></a>
+          <a href="#archive"><span>GitHub</span><span>@kaelenvoss &rarr;</span></a>
+          <a href="#archive"><span>Read.cv</span><span>/kaelenvoss &rarr;</span></a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Theme switch
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    toggleBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      themeLabel.textContent = next.toUpperCase();
+    });
+
+    // Interactive dossier switcher
+    const DOSSIERS = [
+      { code: "DOSSIER A—01", title: "Kunsthalle Digital Monograph", body: "Designed an asymmetric Swiss catalog engine rendering 1,400 archival plates at 60fps with keyboard-first spatial zooming and print-ready CSS colophons.", client: "Kunsthalle Basel", stack: "TypeScript, WebGL, CSS Grid", role: "Lead Architect", outcome: "4.2m Annual Visits" },
+      { code: "DOSSIER A—02", title: "Helios Grid Token Engine", body: "Unified typography, optical spacing, and WCAG AAA contrast pairs across 14 international newsrooms from a single declarative specification.", client: "Helios Press", stack: "Rust, CSS Custom Props", role: "Systems Lead", outcome: "62% Faster Ship" },
+      { code: "DOSSIER A—03", title: "Aalto Acoustic Atlas", body: "Mapped impulse responses of 28 modernist concert halls into an interactive spatial essay with synchronized architectural section drawings.", client: "Aalto Foundation", stack: "WebAudio, Canvas 2D", role: "Creative Engineer", outcome: "FWA of the Month" },
+      { code: "DOSSIER A—04", title: "Forma Telemetry Console", body: "High-clarity structural strain dashboard rendering 120Hz fiber-optic bridge telemetry without visual fatigue during 12-hour shifts.", client: "Forma Civil", stack: "WebSockets, Canvas 2D", role: "Principal UI", outcome: "Zero Downtime" }
+    ];
+    document.querySelectorAll(".archive-row").forEach((row) => {
+      const activate = () => {
+        const d = DOSSIERS[Number(row.dataset.idx)];
+        document.getElementById("drawer-code").textContent = d.code;
+        document.getElementById("drawer-title").textContent = d.title;
+        document.getElementById("drawer-body").textContent = d.body;
+        document.getElementById("drawer-client").textContent = d.client;
+        document.getElementById("drawer-stack").textContent = d.stack;
+        document.getElementById("drawer-role").textContent = d.role;
+        document.getElementById("drawer-outcome").textContent = d.outcome;
+      };
+      row.addEventListener("click", activate);
+      row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+    });
+
+    // Category filter
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".archive-row").forEach((row) => {
+          row.hidden = f !== "all" && row.dataset.cat !== f;
+        });
+      });
+    });
+
+    // Kinetic Topographic Ink Contour Canvas
+    const canvas = document.getElementById("topo-canvas");
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0, mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener("resize", resize);
+    addEventListener("pointermove", (e) => { tx = e.clientX / w; ty = e.clientY / h; }, { passive: true });
+
+    let t = 0;
+    function draw() {
+      mx += (tx - mx) * 0.05;
+      my += (ty - my) * 0.05;
+      ctx.clearRect(0, 0, w, h);
+      const dark = root.dataset.theme === "dark";
+      const lines = 14;
+      for (let i = 0; i < lines; i++) {
+        ctx.beginPath();
+        const baseY = (h / (lines + 1)) * (i + 1);
+        ctx.strokeStyle = i === 6
+          ? (dark ? "rgba(224, 90, 71, 0.35)" : "rgba(200, 62, 43, 0.3)")
+          : (dark ? "rgba(241, 238, 231, 0.08)" : "rgba(18, 18, 17, 0.08)");
+        ctx.lineWidth = i === 6 ? 1.4 : 1;
+        for (let x = 0; x <= w; x += 24) {
+          const nx = x / w;
+          const dist = Math.hypot(nx - mx, baseY / h - my);
+          const warp = Math.exp(-dist * 4.5) * 44 * Math.sin(t * 0.8 + i * 0.5);
+          const wave = Math.sin(nx * 5 + t * 0.4 + i * 0.35) * 16 + Math.cos(nx * 2.5 - t * 0.25) * 10;
+          const y = baseY + wave + warp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      if (!reduce) { t += 0.014; requestAnimationFrame(draw); }
+    }
+    draw();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

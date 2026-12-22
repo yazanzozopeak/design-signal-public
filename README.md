@@ -1,3 +1,21 @@
+# Signal · 10 Creative Editions (`creative-collection-10`)
+
+> **Branch note / ملاحظة الفرع:** This branch keeps the original Signal portfolio intact at `/` and `/en/`, and adds **10 complete, distinct creative portfolio designs** under [`designs/`](designs/index.html) with an interactive exhibition gallery and floating collection switcher.
+>
+> Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [`http://127.0.0.1:8000/designs/`](http://127.0.0.1:8000/designs/) to explore all 10 designs:
+> 1. **Monolith** (`designs/01-monolith/`) — Swiss brutalist editorial + interactive topographic ink canvas
+> 2. **Meridian** (`designs/02-meridian/`) — Maritime brass & navy + Three.js 3D astrolabe globe
+> 3. **Kuro** (`designs/03-kuro/`) — Japanese wabi-sabi ink & washi paper + sumi-e ripple canvas
+> 4. **Phosphor** (`designs/04-phosphor/`) — Braun-inspired hardware lab + live interactive oscilloscope
+> 5. **Atelier** (`designs/05-atelier/`) — High-fashion editorial lookbook + generative print plates
+> 6. **Kinetic** (`designs/06-kinetic/`) — Obsidian & molten copper + Three.js PBR metallic torus-knot
+> 7. **Solstice** (`designs/07-solstice/`) — Desert terracotta + 4-phase Dawn-to-Dusk solar dial
+> 8. **Bauhaus 26** (`designs/08-bauhaus/`) — Constructivist poster grid + interactive Kandinsky canvas
+> 9. **Botanica** (`designs/09-botanica/`) — Naturalist field journal + procedural phyllotaxis specimen
+> 10. **Nocturne** (`designs/10-nocturne/`) — 35mm widescreen letterbox + live SMPTE timecode HUD
+
+---
+
 # Signal · ZoZoPeak burgundy edition
 
 [English](#english) · [العربية](#العربية) · [Browser previews / المعاينات](#browser-previews)

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="02-meridian" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN — Clara Lindqvist · Cartographic WebGL &amp; Interactive Systems</title>
+  <meta name="description" content="Maritime brass and deep navy WebGL portfolio featuring a live 3D Three.js astrolabe, coordinate telemetry, and expandable technical dossiers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #081018;
+      --bg-elev: #0e1a26;
+      --ink: #f1ece2;
+      --muted: #98a8b8;
+      --brass: #cfa54f;
+      --brass-soft: rgba(207, 165, 79, 0.22);
+      --line: rgba(241, 236, 226, 0.12);
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --bg: #f2ede4;
+      --bg-elev: #e8e0d2;
+      --ink: #12202d;
+      --muted: #506171;
+      --brass: #946b1c;
+      --brass-soft: rgba(148, 107, 28, 0.2);
+      --line: rgba(18, 32, 45, 0.14);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    #globe-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-logo {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.78rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass);
+      text-decoration: none;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 1.8rem; }
+    .topbar-right a {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .topbar-right a:hover { color: var(--ink); }
+    .telemetry-btn {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      background: transparent; color: var(--brass);
+      border: 1px solid var(--brass-soft); padding: 0.42rem 0.8rem; cursor: pointer;
+    }
+    .telemetry-btn:hover { background: var(--brass); color: var(--bg); }
+
+    main { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; }
+
+    /* Split-viewport Hero */
+    .hero {
+      min-height: 86vh; display: grid; grid-template-columns: 1.15fr 0.85fr;
+      align-items: center; gap: 3rem; padding: 4rem 0;
+    }
+    .hero-tag {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--brass);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500; font-size: clamp(2.8rem, 5.8vw, 5.2rem);
+      line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--brass); }
+    .hero p { font-size: 1.05rem; color: var(--muted); max-width: 48ch; margin-bottom: 2.2rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .cta-primary, .cta-ghost {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.74rem;
+      letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+      padding: 0.9rem 1.5rem; transition: all 0.25s;
+    }
+    .cta-primary { background: var(--brass); color: #081018; font-weight: 500; }
+    .cta-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .cta-ghost { border: 1px solid var(--line); color: var(--ink); }
+    .cta-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+    .compass-readout {
+      justify-self: end; width: 100%; max-width: 340px;
+      background: color-mix(in srgb, var(--bg-elev) 78%, transparent);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line); padding: 1.6rem;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+    }
+    .compass-readout h2 {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--brass); margin-bottom: 1rem; font-weight: 500;
+    }
+    .readout-row {
+      display: flex; justify-content: space-between;
+      padding: 0.55rem 0; border-bottom: 1px solid var(--line);
+    }
+    .readout-row:last-child { border-bottom: 0; }
+    .readout-row span:first-child { color: var(--muted); }
+
+    /* Case study bands */
+    .section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 2.6rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .sec-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 500;
+    }
+    .sec-head span {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem;
+      color: var(--brass); letter-spacing: 0.18em; text-transform: uppercase;
+    }
+
+    .dossiers { display: flex; flex-direction: column; gap: 1rem; }
+    .dossier {
+      background: color-mix(in srgb, var(--bg-elev) 82%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      transition: border-color 0.25s;
+    }
+    .dossier[open] { border-color: var(--brass); }
+    .dossier summary {
+      list-style: none; cursor: pointer;
+      display: grid; grid-template-columns: 70px 1.4fr 1fr auto;
+      gap: 1.5rem; align-items: center;
+      padding: 1.6rem 1.8rem;
+    }
+    .dossier summary::-webkit-details-marker { display: none; }
+    .d-num { font-family: "IBM Plex Mono", monospace; color: var(--brass); font-size: 0.78rem; }
+    .d-title { font-family: "Playfair Display", serif; font-size: 1.45rem; }
+    .d-cat { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+    .d-toggle { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--brass); }
+    .dossier-body {
+      padding: 0 1.8rem 1.8rem; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; padding-top: 1.4rem;
+    }
+    .dossier-body p { color: var(--muted); font-size: 0.94rem; }
+    .d-metrics {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.74rem;
+      display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .d-metrics div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+
+    /* Horizontal Chronology */
+    .chrono { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .chrono-card {
+      padding: 1.8rem; border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-elev) 76%, transparent);
+    }
+    .chrono-card time {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--brass);
+    }
+    .chrono-card h3 { font-family: "Playfair Display", serif; font-size: 1.3rem; margin: 0.5rem 0 0.25rem; }
+    .chrono-card .place { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .chrono-card p { font-size: 0.88rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 3rem 0 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; color: var(--muted);
+    }
+    footer a { color: var(--brass); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .hero, .dossier-body, .chrono { grid-template-columns: 1fr; }
+      .compass-readout { justify-self: start; max-width: 100%; }
+      .dossier summary { grid-template-columns: 50px 1fr auto; }
+      .d-cat { display: none; }
+      .topbar { padding: 1rem 1.25rem; }
+      main { padding: 0 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="globe-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a href="#" class="topbar-logo">MERIDIAN // 02</a>
+    <nav class="topbar-right" aria-label="Primary">
+      <a href="#expeditions">Works</a>
+      <a href="#voyage">Chronology</a>
+      <a href="#dispatch">Dispatch</a>
+      <button class="telemetry-btn" id="mode-btn" type="button">Parchment Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="hero-tag">Clara Lindqvist · Geospatial &amp; WebGL Engineer</p>
+        <h1>Charting <em>complex data</em> into navigable worlds.</h1>
+        <p>
+          I design real-time 3D cartography, climate telemetry platforms, and precision spatial interfaces
+          that turn raw satellite and oceanographic streams into calm, legible stories.
+        </p>
+        <div class="hero-cta">
+          <a href="#expeditions" class="cta-primary">Open Dossiers</a>
+          <a href="#dispatch" class="cta-ghost">Send Dispatch</a>
+        </div>
+      </div>
+
+      <aside class="compass-readout" aria-label="Live astrolabe coordinates">
+        <h2>Astrolabe Telemetry</h2>
+        <div class="readout-row"><span>LATITUDE</span><span id="lat-val">59.3293° N</span></div>
+        <div class="readout-row"><span>LONGITUDE</span><span id="lon-val">18.0686° E</span></div>
+        <div class="readout-row"><span>AZIMUTH</span><span id="azi-val">000.0°</span></div>
+        <div class="readout-row"><span>ENGINE</span><span id="gl-val">THREE.JS r170</span></div>
+      </aside>
+    </section>
+
+    <section class="section" id="expeditions">
+      <div class="sec-head">
+        <h2>Selected Dossiers</h2>
+        <span>01 / Click to expand specifications</span>
+      </div>
+      <div class="dossiers">
+        <details class="dossier" open>
+          <summary>
+            <span class="d-num">N° 01</span>
+            <span class="d-title">Borealis Sea-Ice Observatory</span>
+            <span class="d-cat">WebGL · Climate Data</span>
+            <span class="d-toggle">[ + ]</span>
+          </summary>
+          <div class="dossier-body">
+            <p>Interactive polar projection visualizing 45 years of Arctic ice thickness from Sentinel-3 altimetry. Built custom shader tiles that stream at 60fps even on low-power shipboard terminals.</p>
+            <div class="d-metrics">
+              <div><span>Dataset</span><span>1.8B Polygons</span></div>
+              <div><span>Frame Time</span><span>8.4 ms</span></div>
+              <div><span>Partner</span><span>Nordic Polar Inst.</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>
+            <span class="d-num">N° 02</span>
+            <span class="d-title">Sextant Maritime Routing</span>
+            <span class="d-cat">Spatial UI · Wind Routing</span>
+            <span class="d-toggle">[ + ]</span>
+          </summary>
+          <div class="dossier-body">
+            <p>Weather-routing workstation for wind-assisted cargo vessels. Replaced cluttered legacy ECDIS overlays with a calm brass-and-slate vector compass and Isochrone path planner.</p>
+            <div class="d-metrics">
+              <div><span>Fuel Saved</span><span>14.2% Avg</span></div>
+              <div><span>Fleet</span><span>42 Vessels</span></div>
+              <div><span>Stack</span><span>Three.js, Rust WASM</span></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="dossier">
+          <summary>
+            <span class="d-num">N° 03</span>
+            <span class="d-title">Atlas of Vanishing Glaciers</span>
+            <span class="d-cat">Editorial · Cartography</span>
+            <span class="d-toggle">[ + ]</span>
+          </summary>
+          <div class="dossier-body">
+            <p>Scroll-driven elevation monograph comparing historical 1890s photogrammetry plates against 2026 LiDAR point clouds across the European Alps.</p>
+            <div class="d-metrics">
+              <div><span>Glaciers</span><span>118 Mapped</span></div>
+              <div><span>Recognition</span><span>Malofiej Gold</span></div>
+              <div><span>Stack</span><span>WebGL2, GLSL</span></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="voyage">
+      <div class="sec-head">
+        <h2>Chronology</h2>
+        <span>02 / Stations</span>
+      </div>
+      <div class="chrono">
+        <article class="chrono-card">
+          <time>2023 — PRESENT</time>
+          <h3>Lead Visualization Engineer</h3>
+          <div class="place">Karto Studio · Stockholm</div>
+          <p>Leading geospatial WebGL architecture for maritime, climate, and earth-observation clients.</p>
+        </article>
+        <article class="chrono-card">
+          <time>2020 — 2023</time>
+          <h3>Graphics Programmer</h3>
+          <div class="place">Northsea Telemetry · Oslo</div>
+          <p>Engineered real-time vector tile renderers and custom GLSL bathymetry shaders.</p>
+        </article>
+        <article class="chrono-card">
+          <time>2018 — 2020</time>
+          <h3>Frontend Engineer</h3>
+          <div class="place">Fjord Digital · Copenhagen</div>
+          <p>Built data-driven editorial stories and interactive museum kiosks.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer id="dispatch">
+      <span>CLARA LINDQVIST · STOCKHOLM, SE</span>
+      <span><a href="mailto:clara@meridian.earth">clara@meridian.earth</a> · <a href="#expeditions">Top &uarr;</a></span>
+    </footer>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    const root = document.documentElement;
+    const modeBtn = document.getElementById("mode-btn");
+    const latEl = document.getElementById("lat-val");
+    const lonEl = document.getElementById("lon-val");
+    const aziEl = document.getElementById("azi-val");
+    const glEl = document.getElementById("gl-val");
+
+    let onThemeChange = () => {};
+    modeBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      modeBtn.textContent = next === "dark" ? "Parchment Mode" : "Maritime Mode";
+      onThemeChange(next);
+    });
+
+    const canvas = document.getElementById("globe-canvas");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    try {
+      const THREE = await import("three");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(innerWidth, innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 12);
+
+      const group = new THREE.Group();
+      group.position.set(2.4, 0, 0);
+      scene.add(group);
+
+      // Wireframe meridian globe
+      const sphereMat = new THREE.MeshBasicMaterial({ color: 0xcfa54f, wireframe: true, transparent: true, opacity: 0.24 });
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(2.8, 24, 18), sphereMat);
+      group.add(sphere);
+
+      // Astrolabe brass rings
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xcfa54f, transparent: true, opacity: 0.55 });
+      const ring1 = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.018, 12, 120), ringMat);
+      ring1.rotation.x = Math.PI * 0.38;
+      group.add(ring1);
+
+      const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.0, 0.012, 12, 120), new THREE.MeshBasicMaterial({ color: 0x98a8b8, transparent: true, opacity: 0.35 }));
+      ring2.rotation.y = Math.PI * 0.25;
+      ring2.rotation.x = Math.PI * 0.18;
+      group.add(ring2);
+
+      onThemeChange = (theme) => {
+        const isLight = theme === "light";
+        sphereMat.color.setHex(isLight ? 0x946b1c : 0xcfa54f);
+        ringMat.color.setHex(isLight ? 0x946b1c : 0xcfa54f);
+        sphereMat.opacity = isLight ? 0.22 : 0.24;
+      };
+
+      let px = 0, py = 0, tx = 0, ty = 0;
+      addEventListener("pointermove", (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * 2;
+        ty = (e.clientY / innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        const t = clock.getElapsedTime();
+        px += (tx - px) * 0.04;
+        py += (ty - py) * 0.04;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const scroll = scrollY / maxScroll;
+
+        group.rotation.y = t * 0.12 + px * 0.5 + scroll * 1.8;
+        group.rotation.x = py * 0.3 + scroll * 0.4;
+        ring1.rotation.z = t * 0.08;
+        ring2.rotation.z = -t * 0.06;
+
+        latEl.textContent = (59.33 + py * 12).toFixed(4) + "° N";
+        lonEl.textContent = (18.07 + px * 18).toFixed(4) + "° E";
+        aziEl.textContent = (((t * 14 + scroll * 360) % 360)).toFixed(1).padStart(5, "0") + "°";
+
+        renderer.render(scene, camera);
+        if (!reduce) requestAnimationFrame(animate);
+      }
+      animate();
+
+      addEventListener("resize", () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+      });
+    } catch {
+      glEl.textContent = "CSS FALLBACK";
+      canvas.remove();
+    }
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

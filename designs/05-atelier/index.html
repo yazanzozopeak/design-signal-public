@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="05-atelier">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER — Camille Laurent · Art Direction &amp; Editorial Commerce</title>
+  <meta name="description" content="High-fashion editorial lookbook portfolio in warm limestone, espresso ink, and deep forest olive with generative editorial poster canvases.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #f6f2ec;
+      --stone-2: #ebe4d8;
+      --espresso: #221a15;
+      --muted: #6b5f55;
+      --olive: #2d4233;
+      --rule: rgba(34, 26, 21, 0.14);
+      color-scheme: light;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--stone);
+      color: var(--espresso);
+      font-family: "Manrope", system-ui, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    header {
+      max-width: 1280px; margin: 0 auto; padding: 1.8rem 2.5rem;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hdr-left, .hdr-right {
+      font-family: "Space Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted);
+    }
+    .hdr-right { text-align: right; display: flex; justify-content: flex-end; gap: 1.6rem; }
+    .hdr-right a { color: var(--espresso); text-decoration: none; }
+    .hdr-right a:hover { color: var(--olive); }
+    .masthead-word {
+      font-family: "Bodoni Moda", Georgia, serif; font-size: 1.45rem;
+      letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; color: var(--espresso);
+    }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+
+    /* Magazine Cover Hero */
+    .cover {
+      padding: 4.5rem 0 5rem;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .issue-line {
+      font-family: "Space Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive);
+      margin-bottom: 1.2rem;
+    }
+    .cover h1 {
+      font-family: "Bodoni Moda", Georgia, serif; font-weight: 400;
+      font-size: clamp(3.1rem, 6.8vw, 6.4rem);
+      line-height: 0.96; letter-spacing: -0.025em;
+    }
+    .cover h1 em { font-style: italic; color: var(--olive); }
+    .cover-sub {
+      margin-top: 2rem; font-size: 1.05rem; color: var(--muted); max-width: 46ch;
+    }
+    .cover-actions { margin-top: 2.2rem; display: flex; gap: 1.2rem; align-items: center; }
+    .btn-olive {
+      background: var(--olive); color: var(--stone); text-decoration: none;
+      padding: 0.95rem 1.8rem; font-family: "Space Mono", monospace;
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .btn-olive:hover { background: var(--espresso); transform: translateY(-2px); }
+    .link-ul {
+      color: var(--espresso); text-decoration: none;
+      font-family: "Space Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border-bottom: 1px solid var(--espresso); padding-bottom: 3px;
+    }
+
+    .cover-plate {
+      position: relative; aspect-ratio: 4 / 5;
+      background: var(--stone-2); border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .cover-plate canvas { width: 100%; height: 100%; display: block; }
+    .plate-caption {
+      position: absolute; bottom: 14px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between;
+      font-family: "Space Mono", monospace; font-size: 0.64rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone);
+      mix-blend-mode: difference;
+    }
+
+    /* Staggered Editorial Lookbook */
+    .lookbook { padding: 5.5rem 0; border-bottom: 1px solid var(--rule); }
+    .section-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .section-top h2 {
+      font-family: "Bodoni Moda", serif; font-weight: 400;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+    }
+    .section-top span {
+      font-family: "Space Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--olive);
+    }
+
+    .editorial-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5rem;
+    }
+    .plate-card:nth-child(even) { margin-top: 4.5rem; }
+    .plate-art {
+      aspect-ratio: 16 / 11; background: var(--stone-2);
+      border: 1px solid var(--rule); margin-bottom: 1.25rem; overflow: hidden;
+    }
+    .plate-art canvas { width: 100%; height: 100%; display: block; transition: transform 0.6s ease; }
+    .plate-card:hover .plate-art canvas { transform: scale(1.03); }
+    .plate-meta {
+      display: flex; justify-content: space-between;
+      font-family: "Space Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive);
+      margin-bottom: 0.5rem;
+    }
+    .plate-card h3 {
+      font-family: "Bodoni Moda", serif; font-size: 1.85rem; font-weight: 400;
+      margin-bottom: 0.45rem;
+    }
+    .plate-card p { color: var(--muted); font-size: 0.94rem; max-width: 44ch; }
+
+    /* Pull-quote manifesto */
+    .manifesto {
+      padding: 5.5rem 0; text-align: center; border-bottom: 1px solid var(--rule);
+    }
+    .manifesto blockquote {
+      font-family: "Bodoni Moda", serif; font-style: italic;
+      font-size: clamp(1.8rem, 3.8vw, 3.1rem);
+      line-height: 1.22; max-width: 28ch; margin: 0 auto 1.5rem;
+    }
+    .manifesto cite {
+      font-family: "Space Mono", monospace; font-style: normal;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--olive);
+    }
+
+    footer {
+      padding: 3.5rem 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-family: "Space Mono", monospace; font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--espresso); text-decoration: none; border-bottom: 1px solid var(--rule); }
+
+    @media (max-width: 860px) {
+      header { grid-template-columns: 1fr auto; padding: 1.4rem; }
+      .hdr-left { display: none; }
+      main { padding: 0 1.4rem; }
+      .cover, .editorial-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+      .plate-card:nth-child(even) { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-left">Paris · Issue 05</div>
+    <a href="#" class="masthead-word">ATELIER</a>
+    <nav class="hdr-right" aria-label="Primary">
+      <a href="#lookbook">Lookbook</a>
+      <a href="#manifesto">Ethos</a>
+      <a href="#colophon">Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cover">
+      <div>
+        <p class="issue-line">Camille Laurent · Creative Direction &amp; Digital Flagships</p>
+        <h1>Tactile <em>editorial</em> craft for modern maisons.</h1>
+        <p class="cover-sub">
+          Crafting unhurried digital flagships, lookbooks, and typographic brand worlds for fragrance houses,
+          independent fashion labels, and contemporary object studios.
+        </p>
+        <div class="cover-actions">
+          <a href="#lookbook" class="btn-olive">View Lookbook</a>
+          <a href="#colophon" class="link-ul">Private Inquiry</a>
+        </div>
+      </div>
+      <figure class="cover-plate">
+        <canvas id="art-hero" aria-label="Generative editorial sculpture composition"></canvas>
+        <figcaption class="plate-caption"><span>PLATE 00 · EQUINOX</span><span>PARIS 2026</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="lookbook" id="lookbook">
+      <div class="section-top">
+        <h2>Selected Lookbooks</h2>
+        <span>Autumn / Winter Monograph</span>
+      </div>
+      <div class="editorial-grid">
+        <article class="plate-card">
+          <div class="plate-art"><canvas class="gen-plate" data-seed="1" aria-label="Maison Verre poster art"></canvas></div>
+          <div class="plate-meta"><span>01 / Fragrance Flagship</span><span>2026</span></div>
+          <h3>Maison Verre — Grasse</h3>
+          <p>Sensory e-commerce monograph pairing botanical scent-note pyramids with warm linen typography and zero-distraction checkout.</p>
+        </article>
+        <article class="plate-card">
+          <div class="plate-art"><canvas class="gen-plate" data-seed="2" aria-label="Sable Ceramics poster art"></canvas></div>
+          <div class="plate-meta"><span>02 / Object Archive</span><span>2025</span></div>
+          <h3>Sable Stoneware Studio</h3>
+          <p>Numbered edition catalog for hand-thrown architectural ceramics with interactive glaze comparisons.</p>
+        </article>
+        <article class="plate-card">
+          <div class="plate-art"><canvas class="gen-plate" data-seed="3" aria-label="Loom Linen poster art"></canvas></div>
+          <div class="plate-meta"><span>03 / Editorial Campaign</span><span>2025</span></div>
+          <h3>Loom &amp; Reed Knitwear</h3>
+          <p>Full-bleed seasonal lookbook engineered around calm reading rhythm, tactile transitions, and provenance storytelling.</p>
+        </article>
+        <article class="plate-card">
+          <div class="plate-art"><canvas class="gen-plate" data-seed="4" aria-label="Galerie Sol poster art"></canvas></div>
+          <div class="plate-meta"><span>04 / Cultural Identity</span><span>2024</span></div>
+          <h3>Galerie Sol — Lyon</h3>
+          <p>Exhibition identity and online viewing room for contemporary sculpture and architectural photography.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="manifesto" id="manifesto">
+      <blockquote>“Luxury on the web is not ornament; it is proportion, restraint, and the confidence to leave the room quiet.”</blockquote>
+      <cite>Camille Laurent — Studio Colophon</cite>
+    </section>
+
+    <footer id="colophon">
+      <span>ATELIER CAMILLE LAURENT · RUE DE TURENNE, PARIS</span>
+      <span><a href="mailto:studio@camillelaurent.fr">studio@camillelaurent.fr</a></span>
+    </footer>
+  </main>
+
+  <script>
+    // Procedural editorial print artwork for each plate (zero placeholders)
+    function renderPlate(canvas, seed) {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = r.width || 560, h = r.height || 380;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const palettes = [
+        ["#2d4233", "#d8cbb8", "#221a15", "#a77c52"],
+        ["#3a2e26", "#e4dacb", "#8a5a3c", "#2d4233"],
+        ["#1f2c24", "#ede5d8", "#b98d62", "#475c4b"],
+        ["#2b231e", "#dfd4c3", "#694f3e", "#2d4233"],
+        ["#24352a", "#ebe2d3", "#9b6f47", "#1c1511"]
+      ];
+      const pal = palettes[seed % palettes.length];
+      ctx.fillStyle = pal[1];
+      ctx.fillRect(0, 0, w, h);
+
+      // Architectural arch / geometric composition
+      ctx.fillStyle = pal[0];
+      if (seed === 0) {
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.55, w * 0.34, Math.PI, 0);
+        ctx.lineTo(w * 0.84, h * 0.92);
+        ctx.lineTo(w * 0.16, h * 0.92);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = pal[3];
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.34, w * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (seed === 1) {
+        ctx.fillRect(w * 0.08, h * 0.14, w * 0.42, h * 0.72);
+        ctx.fillStyle = pal[2];
+        ctx.beginPath();
+        ctx.arc(w * 0.66, h * 0.5, h * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (seed === 2) {
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = i % 2 === 0 ? pal[0] : pal[2];
+          ctx.fillRect(w * (0.1 + i * 0.135), h * (0.18 + (i % 3) * 0.08), w * 0.11, h * 0.62);
+        }
+      } else if (seed === 3) {
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.78);
+        ctx.bezierCurveTo(w * 0.3, h * 0.2, w * 0.7, h * 0.95, w, h * 0.3);
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = pal[2]; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(w * 0.32, h * 0.38, h * 0.18, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.fillRect(w * 0.14, h * 0.18, w * 0.72, h * 0.64);
+        ctx.fillStyle = pal[1];
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.5, h * 0.22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal[2];
+        ctx.fillRect(w * 0.49, h * 0.12, 2, h * 0.76);
+      }
+
+      // Fine hairline editorial frame
+      ctx.strokeStyle = "rgba(34, 26, 21, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(14, 14, w - 28, h - 28);
+    }
+
+    function drawAll() {
+      renderPlate(document.getElementById("art-hero"), 0);
+      document.querySelectorAll(".gen-plate").forEach((c) => renderPlate(c, Number(c.dataset.seed)));
+    }
+    drawAll();
+    addEventListener("resize", drawAll);
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

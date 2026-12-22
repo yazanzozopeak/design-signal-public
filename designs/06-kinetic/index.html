@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="06-kinetic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETIC — Dario Conti · 3D Industrial &amp; Shader Engineering</title>
+  <meta name="description" content="Obsidian and molten copper WebGL portfolio with a sculptural Three.js metallic torus-knot centerpiece and frosted architectural case cards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0c;
+      --glass: rgba(16, 18, 22, 0.72);
+      --line: rgba(216, 221, 227, 0.11);
+      --silver: #e6eaef;
+      --muted: #8b94a0;
+      --copper: #d46a38;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--silver);
+      font-family: "Inter", system-ui, sans-serif; line-height: 1.6;
+      overflow-x: hidden; padding-bottom: 92px;
+    }
+
+    #knot-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.15rem 2.5rem;
+      background: rgba(9, 10, 12, 0.78); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      font-family: "Outfit", sans-serif; font-weight: 800; font-size: 0.95rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver); text-decoration: none;
+    }
+    .logo span { color: var(--copper); }
+    nav { display: flex; gap: 2rem; }
+    nav a {
+      font-family: "Fira Code", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--muted); text-decoration: none;
+    }
+    nav a:hover { color: var(--copper); }
+
+    main { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; }
+
+    .hero {
+      min-height: 86vh; display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 6rem 0 4.5rem;
+    }
+    .hero-kicker {
+      font-family: "Fira Code", monospace; font-size: 0.74rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--copper);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: "Outfit", sans-serif; font-weight: 800;
+      font-size: clamp(3rem, 7.6vw, 7rem); line-height: 0.94;
+      letter-spacing: -0.035em; max-width: 13ch;
+    }
+    .hero-foot {
+      margin-top: 2.5rem; display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .hero-foot p { color: var(--muted); max-width: 48ch; font-size: 1.02rem; }
+    .hero-btn {
+      background: var(--copper); color: #090a0c; text-decoration: none;
+      font-family: "Fira Code", monospace; font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; padding: 1rem 1.8rem;
+      transition: transform 0.25s, filter 0.25s;
+    }
+    .hero-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    /* Kinetic Marquee */
+    .strip {
+      overflow: hidden; white-space: nowrap;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: 1rem 0; margin: 2rem 0 4rem;
+      background: rgba(9, 10, 12, 0.55); backdrop-filter: blur(8px);
+    }
+    .strip-track { display: inline-block; animation: slide 28s linear infinite; }
+    .strip span {
+      font-family: "Outfit", sans-serif; font-weight: 700; font-size: 1.15rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .strip b { color: var(--copper); font-weight: 700; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* Frosted Obsidian Case Cards */
+    .sec-title {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;
+    }
+    .sec-title h2 { font-family: "Outfit", sans-serif; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-title span { font-family: "Fira Code", monospace; font-size: 0.72rem; color: var(--copper); }
+
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 4.5rem; }
+    .case-card {
+      background: var(--glass); backdrop-filter: blur(18px);
+      border: 1px solid var(--line); padding: 2rem;
+      display: flex; flex-direction: column; gap: 0.9rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .case-card:hover { border-color: rgba(212, 106, 56, 0.65); transform: translateY(-4px); }
+    .case-num { font-family: "Fira Code", monospace; font-size: 0.7rem; color: var(--copper); }
+    .case-card h3 { font-family: "Outfit", sans-serif; font-size: 1.45rem; font-weight: 700; }
+    .case-card p { font-size: 0.9rem; color: var(--muted); }
+    .case-spec {
+      margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line);
+      font-family: "Fira Code", monospace; font-size: 0.68rem; color: var(--silver);
+      display: flex; justify-content: space-between;
+    }
+
+    /* Capability Matrix */
+    .matrix {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); margin-bottom: 4rem;
+    }
+    .cell {
+      background: var(--glass); backdrop-filter: blur(16px); padding: 1.8rem;
+    }
+    .cell h3 {
+      font-family: "Fira Code", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.16em; color: var(--copper);
+      margin-bottom: 0.7rem;
+    }
+    .cell p { font-size: 0.88rem; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 2.5rem 0 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-family: "Fira Code", monospace; font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--copper); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .cases, .matrix { grid-template-columns: 1fr; }
+      header, main { padding-left: 1.3rem; padding-right: 1.3rem; }
+      nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .strip-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="knot-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <a href="#" class="logo">KINETIC<span>.06</span></a>
+    <nav aria-label="Primary">
+      <a href="#work">Case Studies</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero-kicker">Dario Conti · Real-Time 3D &amp; Creative Engineering · Milan</p>
+      <h1>Sculptural 3D interfaces built for speed.</h1>
+      <div class="hero-foot">
+        <p>Designing WebGPU/WebGL product configurators, industrial digital twins, and fluid motion systems with physically based lighting and sub-10ms frame budgets.</p>
+        <a href="#work" class="hero-btn">Explore Systems &rarr;</a>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>THREE.JS · <b>GLSL SHADERS</b> · WEBGPU · PBR MATERIALS · <b>MOTION SYSTEMS</b> · INDUSTRIAL TWINS · &nbsp;</span><span>THREE.JS · <b>GLSL SHADERS</b> · WEBGPU · PBR MATERIALS · <b>MOTION SYSTEMS</b> · INDUSTRIAL TWINS · &nbsp;</span>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="sec-title">
+        <h2>Selected Systems</h2>
+        <span>01 / PRODUCTION 3D</span>
+      </div>
+      <div class="cases">
+        <article class="case-card">
+          <span class="case-num">CASE 01 · AUTOMOTIVE</span>
+          <h3>Veloce Carbon Configurator</h3>
+          <p>Real-time clearcoat &amp; anodized aluminum shader pipeline for an electric hyperbike configurator running at 60fps on mobile.</p>
+          <div class="case-spec"><span>Three.js / GLSL</span><span>2.1 MB GLB</span></div>
+        </article>
+        <article class="case-card">
+          <span class="case-num">CASE 02 · ARCHITECTURE</span>
+          <h3>Lumen Daylight Simulator</h3>
+          <p>Interactive solar-path raymarcher allowing architects to inspect interior caustic reflections across seasons directly in the browser.</p>
+          <div class="case-spec"><span>WebGL2</span><span>60 FPS</span></div>
+        </article>
+        <article class="case-card">
+          <span class="case-num">CASE 03 · HARDWARE</span>
+          <h3>Forma Acoustic Enclosure</h3>
+          <p>Exploded-view mechanical assembly viewer with damped spring camera transitions and CAD-accurate tolerances.</p>
+          <div class="case-spec"><span>WASM / Three.js</span><span>CAD Sync</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="sec-title">
+        <h2>Engineering Stack</h2>
+        <span>02 / DISCIPLINES</span>
+      </div>
+      <div class="matrix">
+        <div class="cell"><h3>Graphics</h3><p>Three.js, WebGL2, WebGPU, Custom GLSL, PBR Materials, Post-processing</p></div>
+        <div class="cell"><h3>Simulation</h3><p>Spring Physics, Instanced Meshes, Fluid &amp; Particle Fields, Kinematics</p></div>
+        <div class="cell"><h3>Optimization</h3><p>KTX2 / Draco Compression, LOD Pipelines, GPU Profiling, Draw-Call Batching</p></div>
+        <div class="cell"><h3>Interface</h3><p>TypeScript, Semantic HTML, Vanilla CSS, Keyboard-First 3D Controls</p></div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <span>DARIO CONTI · MILAN, ITALY</span>
+      <span><a href="mailto:dario@kinetic3d.io">dario@kinetic3d.io</a></span>
+    </footer>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    const canvas = document.getElementById("knot-canvas");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try {
+      const THREE = await import("three");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 9.5);
+
+      const knot = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(2.1, 0.52, 200, 32),
+        new THREE.MeshStandardMaterial({ color: 0xbec5cf, metalness: 0.92, roughness: 0.22 })
+      );
+      knot.position.set(2.1, 0.4, 0);
+      scene.add(knot);
+
+      const copperLight = new THREE.PointLight(0xd46a38, 65, 25);
+      copperLight.position.set(5, 3, 5);
+      scene.add(copperLight);
+
+      const silverLight = new THREE.DirectionalLight(0xe6eaef, 2.2);
+      silverLight.position.set(-5, 4, 4);
+      scene.add(silverLight);
+
+      const rimLight = new THREE.PointLight(0x8899aa, 30, 20);
+      rimLight.position.set(-4, -4, -2);
+      scene.add(rimLight);
+
+      let px = 0, py = 0, tx = 0, ty = 0;
+      addEventListener("pointermove", (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * 2;
+        ty = (e.clientY / innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        const t = clock.getElapsedTime();
+        px += (tx - px) * 0.04;
+        py += (ty - py) * 0.04;
+        const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const s = scrollY / maxS;
+
+        knot.rotation.x = t * 0.18 + py * 0.5 + s * 1.6;
+        knot.rotation.y = t * 0.24 + px * 0.6;
+        knot.position.y = 0.4 - s * 1.4;
+        copperLight.position.x = Math.cos(t * 0.5) * 6;
+        copperLight.position.y = Math.sin(t * 0.4) * 4;
+
+        renderer.render(scene, camera);
+        if (!reduce) requestAnimationFrame(animate);
+      }
+      animate();
+      addEventListener("resize", () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+      });
+    } catch {
+      canvas.remove();
+    }
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

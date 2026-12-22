@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="10-nocturne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOCTURNE — Matteo Rossi · Cinema Web &amp; Motion Direction</title>
+  <meta name="description" content="35mm cinema letterbox portfolio in silver halide and tungsten amber with a live scrolling SMPTE timecode HUD and interactive director's reel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a09;
+      --gate: #131311;
+      --silver: #e6e2da;
+      --muted: #8b877f;
+      --tungsten: #d9822b;
+      --rule: rgba(230, 226, 218, 0.12);
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black); color: var(--silver);
+      font-family: "Instrument Sans", system-ui, sans-serif; line-height: 1.6;
+      padding-bottom: 92px; overflow-x: hidden;
+    }
+
+    #bokeh-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.7;
+    }
+
+    /* Cinema SMPTE HUD bar */
+    .hud {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.95rem 2.4rem;
+      background: rgba(10, 10, 9, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em;
+    }
+    .hud-brand { color: var(--silver); text-decoration: none; }
+    .hud-brand span { color: var(--tungsten); }
+    .timecode { color: var(--tungsten); }
+    .hud-links { display: flex; gap: 1.6rem; }
+    .hud-links a { color: var(--muted); text-decoration: none; text-transform: uppercase; }
+    .hud-links a:hover { color: var(--silver); }
+
+    main { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 2.4rem; }
+
+    /* 2.39:1 Widescreen Letterbox Hero */
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .scope-frame {
+      position: relative; aspect-ratio: 2.39 / 1; min-height: 360px;
+      background: radial-gradient(75% 90% at 72% 45%, rgba(217, 130, 43, 0.18), rgba(19, 19, 17, 0.95) 70%);
+      border: 1px solid var(--rule);
+      padding: 3rem 3.4rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden;
+    }
+    .frame-marks {
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 0.66rem;
+      letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase;
+    }
+    .scope-frame h1 {
+      font-family: "Cormorant", Georgia, serif; font-weight: 400;
+      font-size: clamp(2.6rem, 6.2vw, 5.4rem); line-height: 0.98; letter-spacing: -0.015em;
+      max-width: 16ch;
+    }
+    .scope-frame h1 em { font-style: italic; color: var(--tungsten); }
+    .frame-foot {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .frame-foot p { color: var(--muted); max-width: 48ch; font-size: 0.96rem; }
+    .reel-btn {
+      background: var(--tungsten); color: var(--black); text-decoration: none;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; padding: 0.85rem 1.5rem;
+    }
+    .reel-btn:hover { filter: brightness(1.1); }
+
+    /* Interactive Director's Reel */
+    .section { padding: 4.5rem 0; border-top: 1px solid var(--rule); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.2rem;
+    }
+    .sec-head h2 {
+      font-family: "Cormorant", serif; font-weight: 400;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+    }
+    .sec-head span {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      letter-spacing: 0.2em; color: var(--tungsten); text-transform: uppercase;
+    }
+
+    .reel-stage {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2rem; align-items: stretch;
+    }
+    .monitor {
+      background: var(--gate); border: 1px solid var(--rule);
+      padding: 2.4rem; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 300px;
+    }
+    .mon-top {
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--tungsten);
+    }
+    .monitor h3 {
+      font-family: "Cormorant", serif; font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+      font-weight: 400; margin: 1.2rem 0 0.75rem;
+    }
+    .monitor p { color: var(--muted); font-size: 0.96rem; max-width: 50ch; }
+    .mon-specs {
+      margin-top: 1.8rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+      display: flex; gap: 1.8rem; flex-wrap: wrap;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--silver);
+    }
+
+    .reel-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .scene-btn {
+      text-align: left; background: var(--gate); color: var(--silver);
+      border: 1px solid var(--rule); padding: 1.15rem 1.3rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .scene-btn:hover, .scene-btn.active { border-color: var(--tungsten); background: #1c1a16; }
+    .scene-btn strong { font-family: "Cormorant", serif; font-size: 1.3rem; font-weight: 600; display: block; }
+    .scene-btn span { font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: var(--muted); }
+    .scene-btn.active .tc { color: var(--tungsten); }
+
+    /* Credits Roll */
+    .credits {
+      max-width: 680px; margin: 0 auto;
+    }
+    .credit-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--rule);
+    }
+    .credit-role {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted);
+    }
+    .credit-val { font-family: "Cormorant", serif; font-size: 1.35rem; }
+
+    footer {
+      border-top: 1px solid var(--rule); padding: 2.5rem 0 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--tungsten); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .scope-frame { aspect-ratio: auto; padding: 2rem 1.5rem; }
+      .reel-stage { grid-template-columns: 1fr; }
+      .hud-links { display: none; }
+      .hud, main { padding-left: 1.3rem; padding-right: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <a href="#" class="hud-brand">NOCTURNE <span>// 35MM</span></a>
+    <div class="timecode" id="smpte" aria-live="off">TC 00:00:00:00</div>
+    <nav class="hud-links" aria-label="Primary">
+      <a href="#reel">Reel</a>
+      <a href="#credits">Credits</a>
+      <a href="#contact">Booking</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="scope-frame">
+        <div class="frame-marks">
+          <span>2.39:1 ANAMORPHIC · 24 FPS</span>
+          <span>MATTEO ROSSI · ROME</span>
+        </div>
+        <h1>Directing <em>cinematic</em> motion on the open web.</h1>
+        <div class="frame-foot">
+          <p>Interactive film essays, festival microsites, and choreographed scroll narratives engineered with theatrical pacing and 35mm tonal discipline.</p>
+          <a href="#reel" class="reel-btn">Play Director's Reel</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reel">
+      <div class="sec-head">
+        <h2>Director's Reel</h2>
+        <span>SELECT SCENE TO INSPECT</span>
+      </div>
+      <div class="reel-stage">
+        <article class="monitor" aria-live="polite">
+          <div class="mon-top">
+            <span id="m-scene">SCENE 01 · ANAMORPHIC</span>
+            <span id="m-year">2026</span>
+          </div>
+          <div>
+            <h3 id="m-title">Notturno — Venice Film Archive</h3>
+            <p id="m-desc">Widescreen interactive monograph for the Venice Biennale retrospective, pairing restored 35mm film stills with synchronized score stems and chapter scrubbing.</p>
+          </div>
+          <div class="mon-specs" id="m-specs">
+            <span>RATIO: 2.39:1</span>
+            <span>STACK: WEBGL + WEBAUDIO</span>
+            <span>AWARD: SITE OF THE MONTH</span>
+          </div>
+        </article>
+
+        <div class="reel-list" role="tablist" aria-label="Film scenes">
+          <button class="scene-btn active" data-idx="0" type="button">
+            <div><strong>Notturno Archive</strong><span>Venice Biennale · Interactive</span></div>
+            <span class="tc">00:04:12</span>
+          </button>
+          <button class="scene-btn" data-idx="1" type="button">
+            <div><strong>Luce Cinematography</strong><span>Lens Spec · WebGL</span></div>
+            <span class="tc">00:09:40</span>
+          </button>
+          <button class="scene-btn" data-idx="2" type="button">
+            <div><strong>Teatro Alla Scala</strong><span>Season Launch · Motion</span></div>
+            <span class="tc">00:15:08</span>
+          </button>
+          <button class="scene-btn" data-idx="3" type="button">
+            <div><strong>Kino 16mm Documentary</strong><span>Scroll Essay · Sound</span></div>
+            <span class="tc">00:21:19</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credits">
+      <div class="sec-head">
+        <h2>End Credits</h2>
+        <span>EXPERIENCE &amp; RECOGNITION</span>
+      </div>
+      <div class="credits">
+        <div class="credit-row"><span class="credit-role">Creative Director</span><span class="credit-val">Nocturne Interactive · Rome (2023–Now)</span></div>
+        <div class="credit-row"><span class="credit-role">Lead Motion Engineer</span><span class="credit-val">Cinecittà Digital Lab (2020–2023)</span></div>
+        <div class="credit-row"><span class="credit-role">Interactive Designer</span><span class="credit-val">Studio Frame · Milan (2018–2020)</span></div>
+        <div class="credit-row"><span class="credit-role">Honors</span><span class="credit-val">Awwwards SOTD (×4) · FWA · Cannes Shortlist</span></div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <span>MATTEO ROSSI · NOCTURNE PICTURE &amp; CODE</span>
+      <span><a href="mailto:matteo@nocturne.film">matteo@nocturne.film</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const SCENES = [
+      { scene: "SCENE 01 · ANAMORPHIC", year: "2026", title: "Notturno — Venice Film Archive", desc: "Widescreen interactive monograph for the Venice Biennale retrospective, pairing restored 35mm film stills with synchronized score stems and chapter scrubbing.", specs: ["RATIO: 2.39:1", "STACK: WEBGL + WEBAUDIO", "AWARD: SITE OF THE MONTH"] },
+      { scene: "SCENE 02 · OPTICS", year: "2025", title: "Luce Anamorphic Lens Showcase", desc: "Interactive bokeh and chromatic flare simulator built in GLSL so cinematographers can compare vintage Italian prime lenses directly in the browser.", specs: ["RATIO: 2.00:1", "STACK: GLSL SHADERS", "CLIENT: LUCE OPTICS"] },
+      { scene: "SCENE 03 · STAGE", year: "2025", title: "Teatro Alla Scala — Season Digital", desc: "Theatrical scroll-choreographed opera season announcement with spatial typography and dark-room ticket reservation flow.", specs: ["RATIO: 1.85:1", "STACK: VANILLA JS + CSS", "VISITORS: 1.2M"] },
+      { scene: "SCENE 04 · DOCUMENTARY", year: "2024", title: "Kino 16mm — Coastal Voices", desc: "Long-form interactive documentary weaving archival 16mm grain loops, ambient harbor audio, and chaptered transcripts.", specs: ["RATIO: 1.66:1", "STACK: CANVAS 2D + AUDIO", "FESTIVAL: IDFA DOCLAB"] }
+    ];
+
+    document.querySelectorAll(".scene-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".scene-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const s = SCENES[Number(btn.dataset.idx)];
+        document.getElementById("m-scene").textContent = s.scene;
+        document.getElementById("m-year").textContent = s.year;
+        document.getElementById("m-title").textContent = s.title;
+        document.getElementById("m-desc").textContent = s.desc;
+        document.getElementById("m-specs").innerHTML = s.specs.map((x) => `<span>${x}</span>`).join("");
+      });
+    });
+
+    // Live SMPTE Timecode synced with scroll + playback
+    const smpte = document.getElementById("smpte");
+    function updateTC() {
+      const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const pct = Math.min(1, Math.max(0, scrollY / maxS));
+      const totalFrames = Math.floor(pct * 24 * 120);
+      const ff = String(totalFrames % 24).padStart(2, "0");
+      const ss = String(Math.floor(totalFrames / 24) % 60).padStart(2, "0");
+      const mm = String(Math.floor(totalFrames / (24 * 60)) % 60).padStart(2, "0");
+      smpte.textContent = `TC 00:${mm}:${ss}:${ff}`;
+    }
+    addEventListener("scroll", updateTC, { passive: true });
+    updateTC();
+
+    // Subtle 35mm tungsten bokeh dust canvas
+    const canvas = document.getElementById("bokeh-canvas");
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0;
+    const motes = Array.from({ length: 28 }, () => ({
+      x: Math.random(), y: Math.random(),
+      r: 18 + Math.random() * 68,
+      vx: (Math.random() - 0.5) * 0.0003,
+      vy: -0.0002 - Math.random() * 0.0003,
+      a: 0.02 + Math.random() * 0.055,
+      warm: Math.random() < 0.55
+    }));
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      motes.forEach((m) => {
+        m.x = (m.x + m.vx + 1) % 1;
+        m.y = (m.y + m.vy + 1) % 1;
+        const cx = m.x * w, cy = m.y * h;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, m.r);
+        const c = m.warm ? "217, 130, 43" : "230, 226, 218";
+        g.addColorStop(0, `rgba(${c}, ${m.a})`);
+        g.addColorStop(1, `rgba(${c}, 0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, m.r, 0, Math.PI * 2); ctx.fill();
+      });
+      if (!reduce) requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

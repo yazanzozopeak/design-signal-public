@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="03-kuro" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KURO 黒 — Haruto Sato · Quiet Software &amp; Digital Craft</title>
+  <meta name="description" content="Japanese wabi-sabi ink and washi paper portfolio with interactive sumi-e water ripple canvas and vertical marginalia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --washi: #ede8df;
+      --washi-deep: #e2dbce;
+      --sumi: #1a1816;
+      --sumi-soft: #5c564f;
+      --vermilion: #b53724;
+      --hairline: rgba(26, 24, 22, 0.14);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --washi: #141311;
+      --washi-deep: #1c1a17;
+      --sumi: #eae4d8;
+      --sumi-soft: #9c9487;
+      --vermilion: #d1533f;
+      --hairline: rgba(234, 228, 216, 0.13);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--washi);
+      color: var(--sumi);
+      font-family: "Noto Sans", system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+    /* Subtle washi paper fiber texture */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.05; mix-blend-mode: multiply;
+    }
+
+    #ink-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none;
+    }
+
+    .page {
+      position: relative; z-index: 2;
+      max-width: 1060px; margin: 0 auto; padding: 2.5rem 2.2rem;
+    }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 2rem; border-bottom: 1px solid var(--hairline);
+    }
+    .hanko {
+      display: inline-flex; align-items: center; gap: 0.85rem;
+      text-decoration: none; color: var(--sumi);
+    }
+    .seal {
+      width: 34px; height: 34px;
+      border: 1.5px solid var(--vermilion); color: var(--vermilion);
+      display: grid; place-items: center;
+      font-family: "Cormorant Garamond", serif; font-size: 1.1rem; font-weight: 600;
+    }
+    .hanko-name {
+      font-family: "DM Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .nav { display: flex; align-items: center; gap: 1.8rem; }
+    .nav a {
+      text-decoration: none; color: var(--sumi-soft);
+      font-family: "DM Mono", monospace; font-size: 0.7rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .nav a:hover { color: var(--vermilion); }
+    .ink-btn {
+      background: none; border: 1px solid var(--hairline); color: var(--sumi);
+      font-family: "DM Mono", monospace; font-size: 0.68rem;
+      padding: 0.4rem 0.75rem; cursor: pointer; letter-spacing: 0.1em;
+    }
+    .ink-btn:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+    /* Hero with vertical marginalia */
+    .hero {
+      padding: 6.5rem 0 5.5rem;
+      display: grid; grid-template-columns: 56px 1fr; gap: 2.5rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .vertical-note {
+      writing-mode: vertical-rl; text-orientation: mixed;
+      font-family: "DM Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--sumi-soft);
+      border-right: 1px solid var(--hairline); padding-right: 1.2rem;
+      display: flex; justify-content: space-between;
+    }
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400; font-size: clamp(3rem, 6.6vw, 5.8rem);
+      line-height: 1.03; letter-spacing: -0.015em; margin-bottom: 2rem;
+      max-width: 15ch;
+    }
+    .hero h1 em { font-style: italic; color: var(--vermilion); }
+    .hero-essay {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+      max-width: 780px; color: var(--sumi-soft); font-size: 0.96rem;
+    }
+    .hint {
+      margin-top: 2.4rem;
+      font-family: "DM Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.14em; color: var(--vermilion); text-transform: uppercase;
+    }
+
+    /* Chapters */
+    .chapter {
+      padding: 5rem 0;
+      display: grid; grid-template-columns: 56px 1fr; gap: 2.5rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .chapter-title {
+      font-family: "Cormorant Garamond", serif; font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 2.2rem;
+    }
+
+    .works { display: flex; flex-direction: column; }
+    .work-item {
+      display: grid; grid-template-columns: 60px 1.2fr 1.4fr 90px;
+      gap: 1.5rem; align-items: baseline;
+      padding: 1.75rem 0; border-top: 1px solid var(--hairline);
+      transition: padding-left 0.3s ease;
+    }
+    .work-item:hover { padding-left: 0.85rem; }
+    .work-num { font-family: "DM Mono", monospace; font-size: 0.72rem; color: var(--vermilion); }
+    .work-item h3 { font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 600; }
+    .work-item p { font-size: 0.9rem; color: var(--sumi-soft); }
+    .work-year { font-family: "DM Mono", monospace; font-size: 0.72rem; text-align: right; color: var(--sumi-soft); }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+    .note-box {
+      padding: 2rem; background: var(--washi-deep);
+      border-top: 2px solid var(--sumi);
+    }
+    .note-box h3 {
+      font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .note-box p { font-size: 0.92rem; color: var(--sumi-soft); }
+
+    footer {
+      padding: 3.5rem 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-family: "DM Mono", monospace; font-size: 0.72rem; color: var(--sumi-soft);
+    }
+    footer a { color: var(--vermilion); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .hero, .chapter { grid-template-columns: 1fr; gap: 1.2rem; padding: 3.5rem 0; }
+      .vertical-note {
+        writing-mode: horizontal-tb; border-right: 0; border-bottom: 1px solid var(--hairline);
+        padding: 0 0 0.75rem;
+      }
+      .hero-essay, .notes-grid { grid-template-columns: 1fr; }
+      .work-item { grid-template-columns: 48px 1fr; }
+      .work-item p, .work-year { grid-column: 2; text-align: left; }
+      .nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ink-canvas" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header>
+      <a href="#" class="hanko">
+        <span class="seal" aria-hidden="true">黒</span>
+        <span class="hanko-name">Haruto Sato · Kyoto</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#works">Selected Works</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#letter">Correspondence</a>
+        <button class="ink-btn" id="sumi-toggle" type="button">Sumi Mode</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="vertical-note"><span>CHAPTER 00 · MA (間)</span><span>KYOTO · 2026</span></div>
+        <div>
+          <h1>Software shaped by <em>silence</em> and negative space.</h1>
+          <div class="hero-essay">
+            <p>I craft calm, durable digital tools for writers, tea houses, independent publishers, and small ateliers who value focus over noise.</p>
+            <p>Inspired by traditional bookbinding and wabi-sabi craft, every interaction is deliberate, tactile, and free of hurry.</p>
+          </div>
+          <p class="hint">Click anywhere on the paper to drop sumi ink</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="works">
+        <div class="vertical-note"><span>CHAPTER 01 · WORKS</span><span>ARCHIVE</span></div>
+        <div>
+          <h2 class="chapter-title">Selected Artifacts</h2>
+          <div class="works">
+            <article class="work-item">
+              <span class="work-num">01</span>
+              <h3>Koto Writing Room</h3>
+              <p>Distraction-free Markdown manuscript studio with warm paper themes and subtle typewriter acoustics.</p>
+              <span class="work-year">2026</span>
+            </article>
+            <article class="work-item">
+              <span class="work-num">02</span>
+              <h3>Ippodo Tea Almanac</h3>
+              <p>Seasonal harvest calendar and brewing timer pairing botanical photography with minimalist typography.</p>
+              <span class="work-year">2025</span>
+            </article>
+            <article class="work-item">
+              <span class="work-num">03</span>
+              <h3>Shoji Audio Player</h3>
+              <p>Lossless ambient field-recording archive with tactile analog sliders and zero algorithmic feeds.</p>
+              <span class="work-year">2025</span>
+            </article>
+            <article class="work-item">
+              <span class="work-num">04</span>
+              <h3>Kanso Type Foundry</h3>
+              <p>Interactive variable-font specimen room for bilingual Latin &amp; Kana editorial typefaces.</p>
+              <span class="work-year">2024</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="philosophy">
+        <div class="vertical-note"><span>CHAPTER 02 · CRAFT</span><span>PRINCIPLES</span></div>
+        <div>
+          <h2 class="chapter-title">Notes on Quiet Engineering</h2>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h3>Ma (間) — Intentional Pause</h3>
+              <p>Whitespace is not empty; it is the resonant room in which typography breathes. Removing three unnecessary elements improves comprehension more than adding one clever animation.</p>
+            </div>
+            <div class="note-box">
+              <h3>Longevity Over Novelty</h3>
+              <p>Semantic HTML, vanilla CSS, and zero-dependency micro-interactions ensure that an essay or catalog published today will still open cleanly a decade from now.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="letter">
+      <span>HARUTO SATO — INDEPENDENT CRAFTSMAN</span>
+      <span><a href="mailto:haruto@kuro.jp">haruto@kuro.jp</a> · KYOTO, JAPAN</span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("sumi-toggle");
+    btn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      btn.textContent = next === "dark" ? "Washi Mode" : "Sumi Mode";
+    });
+
+    // Interactive Sumi-e Ink Wash Ripple Canvas
+    const canvas = document.getElementById("ink-canvas");
+    const ctx = canvas.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, h = 0;
+    const ripples = [];
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    function spawn(x, y, large) {
+      ripples.push({ x, y, r: 4, max: large ? 220 : 120, alpha: large ? 0.18 : 0.09, vermilion: Math.random() < 0.22 });
+      if (ripples.length > 26) ripples.shift();
+    }
+    // Initial gentle ink bloom
+    spawn(innerWidth * 0.78, innerHeight * 0.28, true);
+
+    addEventListener("pointerdown", (e) => { if (!reduce) spawn(e.clientX, e.clientY, true); });
+    let lastMove = 0;
+    addEventListener("pointermove", (e) => {
+      if (reduce) return;
+      const now = performance.now();
+      if (now - lastMove > 140) { spawn(e.clientX, e.clientY, false); lastMove = now; }
+    }, { passive: true });
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      const dark = root.dataset.theme === "dark";
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i];
+        p.r += (p.max - p.r) * 0.025 + 0.35;
+        p.alpha *= 0.986;
+        const grad = ctx.createRadialGradient(p.x, p.y, p.r * 0.1, p.x, p.y, p.r);
+        const rgb = p.vermilion
+          ? (dark ? "209, 83, 63" : "181, 55, 36")
+          : (dark ? "234, 228, 216" : "26, 24, 22");
+        grad.addColorStop(0, `rgba(${rgb}, ${p.alpha})`);
+        grad.addColorStop(0.65, `rgba(${rgb}, ${p.alpha * 0.35})`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.alpha < 0.004) ripples.splice(i, 1);
+      }
+      if (!reduce) requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

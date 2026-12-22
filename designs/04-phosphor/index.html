@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="04-phosphor">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHOSPHOR — Tomas Novak · Audio DSP &amp; Embedded Instrument Lab</title>
+  <meta name="description" content="Retro-futurist Braun-inspired hardware lab portfolio with a real-time interactive dual-channel amber phosphor oscilloscope.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chassis: #121311;
+      --panel: #1a1c18;
+      --panel-2: #22251f;
+      --bezel: rgba(232, 160, 53, 0.22);
+      --line: rgba(226, 224, 212, 0.11);
+      --text: #e6e4d8;
+      --muted: #8f9486;
+      --amber: #e8a035;
+      --amber-dim: #9e6b21;
+      --sage: #6f8f72;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--chassis);
+      color: var(--text);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 1.8rem 2rem; }
+
+    /* Hardware header faceplate */
+    .faceplate {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding: 1rem 1.4rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-bottom: 1.6rem;
+    }
+    .model-id {
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+      letter-spacing: 0.18em; color: var(--amber); text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .led { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .faceplate nav { display: flex; gap: 1.4rem; }
+    .faceplate nav a {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); text-decoration: none;
+    }
+    .faceplate nav a:hover { color: var(--amber); }
+
+    /* Main Hero Instrument Deck */
+    .deck {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .intro-module, .scope-module {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2.2rem;
+    }
+    .spec-label {
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
+      text-transform: uppercase; letter-spacing: 0.2em; color: var(--amber);
+      margin-bottom: 0.9rem; display: block;
+    }
+    .intro-module h1 {
+      font-family: "Syne", sans-serif; font-weight: 800;
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 1.2rem;
+    }
+    .intro-module p { color: var(--muted); font-size: 0.98rem; margin-bottom: 1.8rem; max-width: 48ch; }
+    .meter-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;
+      padding-top: 1.4rem; border-top: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .meter-strip dt { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+    .meter-strip dd { font-size: 1.1rem; color: var(--amber); margin-top: 0.25rem; }
+
+    /* Oscilloscope CRT Screen + Controls */
+    .scope-module { display: flex; flex-direction: column; gap: 1.2rem; }
+    .crt-bezel {
+      position: relative; background: #0a0c09;
+      border: 1px solid var(--bezel); border-radius: 6px;
+      overflow: hidden; aspect-ratio: 16 / 10;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9);
+    }
+    #scope { width: 100%; height: 100%; display: block; }
+    .crt-hud {
+      position: absolute; top: 10px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 0.64rem;
+      color: rgba(232, 160, 53, 0.72); pointer-events: none;
+    }
+    .controls {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .knob-box {
+      background: var(--panel-2); border: 1px solid var(--line);
+      border-radius: 5px; padding: 0.75rem 0.9rem;
+    }
+    .knob-box label {
+      display: flex; justify-content: space-between;
+      font-family: "JetBrains Mono", monospace; font-size: 0.66rem;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .knob-box label span { color: var(--amber); }
+    .knob-box input[type="range"] {
+      width: 100%; accent-color: var(--amber); cursor: pointer;
+    }
+
+    /* Hardware Projects Rack */
+    .rack-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 3rem 0 1.4rem;
+    }
+    .rack-head h2 {
+      font-family: "Syne", sans-serif; font-size: 1.8rem; font-weight: 700;
+    }
+    .rack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .module-card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 8px; padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+    .module-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .mod-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem; color: var(--amber);
+    }
+    .module-card h3 { font-family: "Syne", sans-serif; font-size: 1.3rem; }
+    .module-card p { font-size: 0.9rem; color: var(--muted); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.6rem; }
+    .chip {
+      font-family: "JetBrains Mono", monospace; font-size: 0.64rem;
+      padding: 0.2rem 0.55rem; background: var(--panel-2);
+      border: 1px solid var(--line); color: var(--muted); border-radius: 3px;
+    }
+
+    /* Schematic Experience Table */
+    .log-table {
+      width: 100%; border-collapse: collapse;
+      background: var(--panel); border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    .log-table th, .log-table td {
+      text-align: left; padding: 1.1rem 1.3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .log-table th {
+      font-family: "JetBrains Mono", monospace; font-size: 0.66rem;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--amber);
+      background: var(--panel-2);
+    }
+    .log-table td.mono { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--muted); }
+
+    footer {
+      margin-top: 3rem; padding: 1.6rem 1.4rem;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--amber); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .deck, .rack-grid, .controls { grid-template-columns: 1fr; }
+      .wrap { padding: 1.2rem; }
+      .log-table th:nth-child(3), .log-table td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="faceplate">
+      <div class="model-id"><span class="led" aria-hidden="true"></span>PHOSPHOR // LAB-04</div>
+      <nav aria-label="Primary">
+        <a href="#modules">Modules</a>
+        <a href="#schematic">Schematic</a>
+        <a href="#terminal">Terminal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="deck">
+        <div class="intro-module">
+          <span class="spec-label">Tomas Novak · Audio DSP &amp; Interface Engineer</span>
+          <h1>Precision instruments for sound &amp; telemetry.</h1>
+          <p>
+            I build low-latency WebAudio synthesizers, embedded Rust firmware, and tactile control surfaces
+            inspired by mid-century Braun industrial design and analog lab oscilloscopes.
+          </p>
+          <dl class="meter-strip">
+            <div><dt>Latency</dt><dd>1.8 ms</dd></div>
+            <div><dt>Sample Rate</dt><dd>96 kHz</dd></div>
+            <div><dt>Location</dt><dd>Prague</dd></div>
+          </dl>
+        </div>
+
+        <div class="scope-module">
+          <div class="crt-bezel">
+            <canvas id="scope" aria-label="Interactive dual-channel oscilloscope waveform"></canvas>
+            <div class="crt-hud">
+              <span>CH1: LISSAJOUS / SINE</span>
+              <span id="hz-readout">440 Hz · SYNC</span>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="knob-box">
+              <label for="freq-a">Freq A <span id="val-a">3</span></label>
+              <input id="freq-a" type="range" min="1" max="9" step="1" value="3">
+            </div>
+            <div class="knob-box">
+              <label for="freq-b">Freq B <span id="val-b">4</span></label>
+              <input id="freq-b" type="range" min="1" max="9" step="1" value="4">
+            </div>
+            <div class="knob-box">
+              <label for="phase">Drift <span id="val-p">0.4</span></label>
+              <input id="phase" type="range" min="0" max="2" step="0.1" value="0.4">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="modules">
+        <div class="rack-head">
+          <h2>Hardware &amp; DSP Modules</h2>
+          <span class="spec-label">01 / PRODUCTION UNITS</span>
+        </div>
+        <div class="rack-grid">
+          <article class="module-card">
+            <div class="mod-top"><span>UNIT 01</span><span>WEBAUDIO / WASM</span></div>
+            <h3>Klangwerk Poly-8</h3>
+            <p>Browser-native 8-voice subtractive synthesizer compiled from Rust DSP kernels with zero-jitter MIDI clock sync.</p>
+            <div class="chip-row"><span class="chip">Rust</span><span class="chip">AudioWorklet</span><span class="chip">Canvas 2D</span></div>
+          </article>
+          <article class="module-card">
+            <div class="mod-top"><span>UNIT 02</span><span>EMBEDDED UI</span></div>
+            <h3>Vektor Field Recorder</h3>
+            <p>OLED metering interface and rotary encoder firmware for a pocket 32-bit float acoustic field recorder.</p>
+            <div class="chip-row"><span class="chip">C++20</span><span class="chip">STM32</span><span class="chip">DSP</span></div>
+          </article>
+          <article class="module-card">
+            <div class="mod-top"><span>UNIT 03</span><span>TELEMETRY</span></div>
+            <h3>Pulse Industrial Analyzer</h3>
+            <p>Real-time FFT vibration diagnostics console for CNC spindle health monitoring across 16 factory floors.</p>
+            <div class="chip-row"><span class="chip">TypeScript</span><span class="chip">WebGL</span><span class="chip">MQTT</span></div>
+          </article>
+          <article class="module-card">
+            <div class="mod-top"><span>UNIT 04</span><span>OPEN SOURCE</span></div>
+            <h3>Analog Dial Kit</h3>
+            <p>Accessible SVG/Canvas rotary potentiometers, VU meters, and tactile step sequencers for web audio makers.</p>
+            <div class="chip-row"><span class="chip">Vanilla JS</span><span class="chip">ARIA</span><span class="chip">Zero-Dep</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="schematic">
+        <div class="rack-head">
+          <h2>Service Log</h2>
+          <span class="spec-label">02 / ENGINEERING HISTORY</span>
+        </div>
+        <table class="log-table">
+          <thead>
+            <tr><th>Period</th><th>Role</th><th>Organization</th><th>Focus</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">2024 — NOW</td><td>Principal DSP Engineer</td><td>Sonora Instruments</td><td>AudioWorklet &amp; Embedded UI</td></tr>
+            <tr><td class="mono">2021 — 2024</td><td>Senior Systems Developer</td><td>Bauer Acoustics</td><td>Real-time FFT Telemetry</td></tr>
+            <tr><td class="mono">2019 — 2021</td><td>Firmware &amp; Web Engineer</td><td>Modula Audio</td><td>MIDI Hardware &amp; Configurators</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer id="terminal">
+      <span>TOMAS NOVAK · PHOSPHOR LAB · PRAGUE</span>
+      <span><a href="mailto:tomas@phosphor.audio">tomas@phosphor.audio</a> · SIGNAL LOCKED</span>
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("scope");
+    const ctx = canvas.getContext("2d");
+    const fa = document.getElementById("freq-a");
+    const fb = document.getElementById("freq-b");
+    const ph = document.getElementById("phase");
+    const va = document.getElementById("val-a");
+    const vb = document.getElementById("val-b");
+    const vp = document.getElementById("val-p");
+    const hz = document.getElementById("hz-readout");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function syncLabels() {
+      va.textContent = fa.value;
+      vb.textContent = fb.value;
+      vp.textContent = Number(ph.value).toFixed(1);
+      hz.textContent = `${110 * Number(fa.value)} Hz : ${110 * Number(fb.value)} Hz · SYNC`;
+    }
+    [fa, fb, ph].forEach((el) => el.addEventListener("input", syncLabels));
+    syncLabels();
+
+    let w = 0, h = 0, t = 0;
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    function draw() {
+      ctx.fillStyle = "rgba(10, 12, 9, 0.24)";
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle crosshair ticks
+      ctx.strokeStyle = "rgba(232, 160, 53, 0.1)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+      ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+      ctx.stroke();
+
+      const a = Number(fa.value);
+      const b = Number(fb.value);
+      const drift = Number(ph.value);
+
+      // Primary Lissajous curve
+      ctx.beginPath();
+      const steps = 420;
+      const rx = w * 0.36;
+      const ry = h * 0.35;
+      for (let i = 0; i <= steps; i++) {
+        const u = (i / steps) * Math.PI * 2;
+        const x = w / 2 + Math.sin(a * u + t * drift) * rx;
+        const y = h / 2 + Math.sin(b * u) * ry;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "#e8a035";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "rgba(232, 160, 53, 0.75)";
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      if (!reduce) { t += 0.02; requestAnimationFrame(draw); }
+    }
+    draw();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Signal · 10 Creative Editions Gallery</title>
+  <meta name="description" content="Exhibition gallery of 10 distinct creative portfolio designs inspired by Signal — spanning Swiss editorial, 3D WebGL, wabi-sabi ink, hardware DSP, Bauhaus, and 35mm cinema.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0b0c;
+      --surface: #141214;
+      --surface-2: #1c181b;
+      --text: #f3eff2;
+      --muted: #a69ea5;
+      --burgundy: #b83b62;
+      --line: rgba(243, 239, 242, 0.11);
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 2.2rem 2.2rem 5rem; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      padding-bottom: 1.8rem; border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Syne", sans-serif; font-weight: 800; font-size: 1rem;
+      letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text);
+    }
+    .brand span { color: var(--burgundy); }
+    .orig-links { display: flex; gap: 1.2rem; align-items: center; }
+    .orig-links a {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .orig-links a:hover { color: var(--text); border-color: var(--burgundy); }
+
+    .hero {
+      padding: 4.5rem 0 3.2rem;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2.5rem; align-items: end;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--burgundy);
+      margin-bottom: 0.9rem; display: block;
+    }
+    .hero h1 {
+      font-family: "Syne", sans-serif; font-weight: 800;
+      font-size: clamp(2.5rem, 5.6vw, 4.8rem); line-height: 0.98; letter-spacing: -0.03em;
+    }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 48ch; }
+
+    /* Filters */
+    .filters {
+      display: flex; gap: 0.55rem; flex-wrap: wrap;
+      padding: 1.4rem 0 2.4rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.6rem;
+    }
+    .f-btn {
+      font-family: "JetBrains Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.5rem 1.05rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .f-btn.active, .f-btn:hover {
+      background: var(--burgundy); color: #fff; border-color: var(--burgundy);
+    }
+
+    /* 10-card Gallery Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+      gap: 1.6rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      text-decoration: none; color: inherit;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card[hidden] { display: none; }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(184, 59, 98, 0.65);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+    }
+
+    .preview {
+      height: 168px; padding: 1.35rem 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; border-bottom: 1px solid var(--line);
+    }
+    .prev-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .prev-title {
+      font-size: 2rem; line-height: 1; letter-spacing: -0.02em; font-weight: 700;
+    }
+    .swatches { display: flex; gap: 6px; }
+    .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.35); }
+
+    .body { padding: 1.45rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .body h2 { font-family: "Syne", sans-serif; font-size: 1.25rem; font-weight: 700; }
+    .body p { font-size: 0.88rem; color: var(--muted); }
+    .card-foot {
+      margin-top: auto; padding-top: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+    }
+    .tech { color: var(--muted); }
+    .launch { color: var(--burgundy); font-weight: 500; }
+
+    footer {
+      margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--muted);
+    }
+    footer a { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 0 2rem; }
+      .wrap { padding: 1.4rem 1.25rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="#" class="brand">SIGNAL <span>· 10 EDITIONS</span></a>
+      <div class="orig-links">
+        <a href="../index.html">Original (NL)</a>
+        <a href="../en/index.html">Original (EN)</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Creative Collection · Branch creative-collection-10</span>
+        <h1>Ten distinct worlds, inspired by Signal.</h1>
+      </div>
+      <p>
+        Each edition is a complete, standalone HTML/CSS/JS portfolio with its own architecture, typography pairing,
+        curated palette, procedural 3D/Canvas art, and interactive micro-mechanics — built with zero build tools.
+      </p>
+    </section>
+
+    <div class="filters" role="tablist" aria-label="Filter editions">
+      <button class="f-btn active" data-filter="all" type="button">All (10)</button>
+      <button class="f-btn" data-filter="3d" type="button">3D / WebGL</button>
+      <button class="f-btn" data-filter="editorial" type="button">Editorial</button>
+      <button class="f-btn" data-filter="lab" type="button">Interactive Lab</button>
+      <button class="f-btn" data-filter="light" type="button">Warm / Light</button>
+      <button class="f-btn" data-filter="dark" type="button">Dark / Moody</button>
+    </div>
+
+    <main class="grid" id="gallery-grid">
+      <a class="card" href="./01-monolith/index.html" data-tags="editorial light">
+        <div class="preview" style="background:#f4f1ea;color:#121211;">
+          <div class="prev-top"><span>01 · SWISS EDITORIAL</span><div class="swatches"><span class="sw" style="background:#f4f1ea"></span><span class="sw" style="background:#121211"></span><span class="sw" style="background:#c83e2b"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;font-weight:400;">Monolith</div>
+        </div>
+        <div class="body">
+          <h2>01 · Monolith</h2>
+          <p>Asymmetric Swiss architectural monograph with sticky index rail, live dossier drawer, and cursor-warping topographic ink contours.</p>
+          <div class="card-foot"><span class="tech">Canvas 2D · Light/Dark</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./02-meridian/index.html" data-tags="3d dark">
+        <div class="preview" style="background:#081018;color:#f1ece2;">
+          <div class="prev-top"><span style="color:#cfa54f">02 · 3D CARTOGRAPHY</span><div class="swatches"><span class="sw" style="background:#081018"></span><span class="sw" style="background:#cfa54f"></span><span class="sw" style="background:#f2ede4"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;">Meridian</div>
+        </div>
+        <div class="body">
+          <h2>02 · Meridian</h2>
+          <p>Maritime navy &amp; brass portfolio featuring a rotating Three.js 3D wireframe astrolabe globe, live coordinates HUD, and expandable dossiers.</p>
+          <div class="card-foot"><span class="tech">Three.js r170 · Light/Dark</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./03-kuro/index.html" data-tags="editorial light">
+        <div class="preview" style="background:#ede8df;color:#1a1816;">
+          <div class="prev-top"><span style="color:#b53724">03 · WABI-SABI INK</span><div class="swatches"><span class="sw" style="background:#ede8df"></span><span class="sw" style="background:#1a1816"></span><span class="sw" style="background:#b53724"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;font-weight:400;">Kuro 黒</div>
+        </div>
+        <div class="body">
+          <h2>03 · Kuro</h2>
+          <p>Japanese washi paper &amp; sumi ink layout with vertical chapter marginalia, hanko seal motif, and click-to-bloom sumi-e ink ripples.</p>
+          <div class="card-foot"><span class="tech">Canvas 2D · Washi/Sumi</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./04-phosphor/index.html" data-tags="lab dark">
+        <div class="preview" style="background:#121311;color:#e8a035;">
+          <div class="prev-top"><span>04 · OSCILLOSCOPE LAB</span><div class="swatches"><span class="sw" style="background:#121311"></span><span class="sw" style="background:#e8a035"></span><span class="sw" style="background:#8f9486"></span></div></div>
+          <div class="prev-title" style="font-family:'Syne',sans-serif;">Phosphor</div>
+        </div>
+        <div class="body">
+          <h2>04 · Phosphor</h2>
+          <p>Braun-inspired hardware faceplate featuring a real-time dual-channel amber phosphor Lissajous oscilloscope with live frequency sliders.</p>
+          <div class="card-foot"><span class="tech">Interactive DSP Scope</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./05-atelier/index.html" data-tags="editorial light">
+        <div class="preview" style="background:#f6f2ec;color:#221a15;">
+          <div class="prev-top"><span style="color:#2d4233">05 · LOOKBOOK</span><div class="swatches"><span class="sw" style="background:#f6f2ec"></span><span class="sw" style="background:#2d4233"></span><span class="sw" style="background:#221a15"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;font-style:italic;font-weight:400;">Atelier</div>
+        </div>
+        <div class="body">
+          <h2>05 · Atelier</h2>
+          <p>High-fashion magazine cover &amp; staggered lookbook in limestone and forest olive with procedurally drawn editorial art plates.</p>
+          <div class="card-foot"><span class="tech">Generative Print Plates</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./06-kinetic/index.html" data-tags="3d dark">
+        <div class="preview" style="background:#090a0c;color:#e6eaef;">
+          <div class="prev-top"><span style="color:#d46a38">06 · 3D FLUID METAL</span><div class="swatches"><span class="sw" style="background:#090a0c"></span><span class="sw" style="background:#e6eaef"></span><span class="sw" style="background:#d46a38"></span></div></div>
+          <div class="prev-title" style="font-family:'Syne',sans-serif;">Kinetic</div>
+        </div>
+        <div class="body">
+          <h2>06 · Kinetic</h2>
+          <p>Obsidian &amp; molten copper showcase driven by a sculptural Three.js PBR metallic torus-knot, frosted case sheets, and kinetic marquee.</p>
+          <div class="card-foot"><span class="tech">Three.js PBR · WebGL</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./07-solstice/index.html" data-tags="lab light">
+        <div class="preview" style="background:#f3e7d7;color:#2b1d14;">
+          <div class="prev-top"><span style="color:#b84a27">07 · SOLAR TERRACOTTA</span><div class="swatches"><span class="sw" style="background:#f3e7d7"></span><span class="sw" style="background:#b84a27"></span><span class="sw" style="background:#2b1d14"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;font-weight:400;">Solstice</div>
+        </div>
+        <div class="body">
+          <h2>07 · Solstice</h2>
+          <p>Sun-baked desert terracotta &amp; arched frames with an interactive Dawn-to-Dusk solar dial that shifts lighting across the entire page.</p>
+          <div class="card-foot"><span class="tech">4-Phase Solar Dial</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./08-bauhaus/index.html" data-tags="lab light">
+        <div class="preview" style="background:#f5f2e8;color:#141413;">
+          <div class="prev-top"><span style="color:#1a468c">08 · CONSTRUCTIVIST</span><div class="swatches"><span class="sw" style="background:#1a468c"></span><span class="sw" style="background:#d13426"></span><span class="sw" style="background:#d99b1e"></span></div></div>
+          <div class="prev-title" style="font-family:'Syne',sans-serif;text-transform:uppercase;">Bauhaus 26</div>
+        </div>
+        <div class="body">
+          <h2>08 · Bauhaus 26</h2>
+          <p>Bold constructivist poster grid with 2px ink hairlines, primary color blocks, and a click-to-recompose Kandinsky physics canvas.</p>
+          <div class="card-foot"><span class="tech">Interactive Geometry</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./09-botanica/index.html" data-tags="editorial dark">
+        <div class="preview" style="background:#101d17;color:#f1ece0;">
+          <div class="prev-top"><span style="color:#c5a35e">09 · FIELD JOURNAL</span><div class="swatches"><span class="sw" style="background:#101d17"></span><span class="sw" style="background:#5c8a62"></span><span class="sw" style="background:#c5a35e"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;font-weight:400;">Botanica</div>
+        </div>
+        <div class="body">
+          <h2>09 · Botanica</h2>
+          <p>Naturalist field journal in spruce &amp; brass with a procedural golden-angle phyllotaxis specimen that grows organically on demand.</p>
+          <div class="card-foot"><span class="tech">Phyllotaxis · Spruce/Cream</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./10-nocturne/index.html" data-tags="editorial dark">
+        <div class="preview" style="background:#0a0a09;color:#e6e2da;">
+          <div class="prev-top"><span style="color:#d9822b">10 · 35MM CINEMA</span><div class="swatches"><span class="sw" style="background:#0a0a09"></span><span class="sw" style="background:#d9822b"></span><span class="sw" style="background:#e6e2da"></span></div></div>
+          <div class="prev-title" style="font-family:Georgia,serif;font-style:italic;font-weight:400;">Nocturne</div>
+        </div>
+        <div class="body">
+          <h2>10 · Nocturne</h2>
+          <p>2.39:1 widescreen letterbox director's reel with a live scrolling SMPTE timecode HUD, interactive scene monitor, and tungsten bokeh.</p>
+          <div class="card-foot"><span class="tech">SMPTE HUD · Cinema Reel</span><span class="launch">Open Design &rarr;</span></div>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      <span>SIGNAL CREATIVE COLLECTION · 10 STANDALONE EDITIONS</span>
+      <span><a href="../index.html">&larr; Back to original Signal template</a></span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll(".f-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".f-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#gallery-grid .card").forEach((c) => {
+          const tags = (c.dataset.tags || "").split(" ");
+          c.hidden = f !== "all" && !tags.includes(f);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
