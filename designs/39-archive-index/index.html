@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="39-archive-index">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDEX 99 — Lukas Meier | Systems Design &amp; Archival Directory</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #eff0ec;
+      --paper-alt: #e6e8e2;
+      --ink: #111214;
+      --ink-muted: #55595e;
+      --forest: #1f6f4a;
+      --forest-tint: rgba(31, 111, 74, 0.09);
+      --hairline: rgba(17, 18, 20, 0.18);
+      --hairline-strong: rgba(17, 18, 20, 0.42);
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Swiss Ledger Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(239, 240, 236, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline-strong);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-id span.code {
+      color: var(--forest);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      color: var(--ink-muted);
+      transition: color 160ms ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--forest);
+    }
+
+    .header-meta {
+      color: var(--ink-muted);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Typographic Masthead */
+    .masthead {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--hairline-strong);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .cat-line {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--forest);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--sans);
+      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .masthead-bio {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--hairline);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .masthead-stats {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Directory Controls */
+    .directory-section {
+      padding: 40px 0 72px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 460px;
+    }
+
+    .search-wrap label {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--forest);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      background: #f7f8f5;
+      border: 1px solid var(--hairline-strong);
+      padding: 10px 14px 10px 76px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 160ms ease;
+    }
+
+    #searchInput:focus {
+      border-color: var(--forest);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--hairline);
+      padding: 7px 12px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--paper);
+    }
+
+    .record-count {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-left: auto;
+    }
+
+    /* Directory Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.index-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 720px;
+    }
+
+    .index-table thead th {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+
+    .sort-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sort-btn:hover,
+    .sort-btn.active {
+      color: var(--forest);
+    }
+
+    .sort-arrow {
+      font-size: 0.72rem;
+    }
+
+    .record-row {
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+
+    .record-row:hover {
+      background: var(--paper-alt);
+    }
+
+    .record-row.expanded {
+      background: var(--forest-tint);
+      border-bottom-color: transparent;
+    }
+
+    .record-row td {
+      padding: 16px 14px;
+      vertical-align: middle;
+    }
+
+    .col-id {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      width: 82px;
+    }
+
+    .col-year {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--forest);
+      font-weight: 500;
+      width: 86px;
+    }
+
+    .col-title {
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .col-category {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .col-client {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .col-toggle {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-align: right;
+      color: var(--forest);
+      width: 72px;
+    }
+
+    /* Expandable Detail Row */
+    .detail-row {
+      display: none;
+      background: #f7f8f5;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .detail-row.open {
+      display: table-row;
+    }
+
+    .detail-cell {
+      padding: 0 14px 24px 96px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 0.7fr);
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--hairline);
+    }
+
+    .detail-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .detail-summary {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .detail-list {
+      list-style: none;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .empty-state {
+      padding: 40px 14px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* CV & Contact Ledger */
+    .ledger-grid {
+      padding: 64px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    .ledger-head {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cv-list {
+      list-style: none;
+    }
+
+    .cv-list li {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.9rem;
+    }
+
+    .cv-list span.yr {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .cv-list strong {
+      display: block;
+      font-weight: 500;
+    }
+
+    .cv-list em {
+      font-style: normal;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .contact-ledger p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+
+    .contact-rows {
+      border-top: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .contact-rows div {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      gap: 16px;
+    }
+
+    .contact-rows span {
+      color: var(--ink-muted);
+    }
+
+    .contact-rows a {
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .contact-rows a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      max-width: 1360px;
+      margin: 24px auto 0;
+      padding: 20px 28px 0;
+      border-top: 1px solid var(--hairline-strong);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .masthead,
+      .ledger-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .masthead-bio {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        padding-left: 0;
+        padding-top: 18px;
+      }
+      .header-meta {
+        display: none;
+      }
+      .detail-cell {
+        padding-left: 14px;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner,
+      main,
+      .site-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .header-nav {
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-id">
+        <span class="code">INDEX 99</span>
+        <span>LUKAS MEIER</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#directory">DIRECTORY</a>
+        <a href="#curriculum">CV</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <div class="header-meta">BASEL · CH · REV 2026.12</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="masthead" aria-label="Introduction">
+      <div>
+        <div class="cat-line">ARCHIVE DIRECTORY // SYSTEMS DESIGN &amp; EDITORIAL ENGINEERING</div>
+        <h1>Structured interfaces, type tools, and archival software.</h1>
+      </div>
+      <div class="masthead-bio">
+        <p>
+          Lukas Meier is an independent systems designer and front-end architect in Basel. This directory catalogs eight selected works and open research experiments built between 2021 and 2026.
+        </p>
+        <div class="masthead-stats">
+          <span>RECORDS: 08</span>
+          <span>UPTIME: 99.98%</span>
+          <span>LICENSE: INDEPENDENT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory-section" id="directory" aria-label="Searchable and sortable project directory">
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <label for="searchInput">FILTER:</label>
+          <input id="searchInput" type="search" placeholder="Search title, category, client, stack..." autocomplete="off">
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Category filter">
+          <button type="button" class="filter-btn" data-cat="ALL" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-cat="Design System" aria-pressed="false">Design System</button>
+          <button type="button" class="filter-btn" data-cat="Archive" aria-pressed="false">Archive</button>
+          <button type="button" class="filter-btn" data-cat="Tooling" aria-pressed="false">Tooling</button>
+          <button type="button" class="filter-btn" data-cat="Editorial" aria-pressed="false">Editorial</button>
+        </div>
+
+        <div class="record-count" id="recordCount" aria-live="polite">SHOWING 8 / 8 RECORDS</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="index-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col" aria-sort="descending" id="th-year">
+                <button type="button" class="sort-btn active" data-sort="year">
+                  Year <span class="sort-arrow" id="arrow-year">↓</span>
+                </button>
+              </th>
+              <th scope="col" aria-sort="none" id="th-title">
+                <button type="button" class="sort-btn" data-sort="title">
+                  Title <span class="sort-arrow" id="arrow-title">↕</span>
+                </button>
+              </th>
+              <th scope="col" aria-sort="none" id="th-category">
+                <button type="button" class="sort-btn" data-sort="category">
+                  Category <span class="sort-arrow" id="arrow-category">↕</span>
+                </button>
+              </th>
+              <th scope="col">Client / Context</th>
+              <th scope="col" style="text-align:right;">Detail</th>
+            </tr>
+          </thead>
+          <tbody id="directoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="ledger-grid" id="curriculum" aria-label="Curriculum Vitae and Contact">
+      <div>
+        <h2 class="ledger-head">02 // Curriculum Vitae</h2>
+        <ol class="cv-list">
+          <li>
+            <span class="yr">2023 — PRES</span>
+            <div><strong>Independent Systems Designer</strong><em>Studio Lukas Meier, Basel</em></div>
+          </li>
+          <li>
+            <span class="yr">2020 — 2023</span>
+            <div><strong>Staff Design Technologist</strong><em>Helvetia Digital Publishing, Zurich</em></div>
+          </li>
+          <li>
+            <span class="yr">2018 — 2020</span>
+            <div><strong>Interface Designer</strong><em>Atelier Norm &amp; Grid, Basel</em></div>
+          </li>
+          <li>
+            <span class="yr">2015 — 2018</span>
+            <div><strong>B.A. Visual Communication</strong><em>FHNW Academy of Art and Design, Basel</em></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="contact-ledger" id="contact">
+        <h2 class="ledger-head">03 // Direct Correspondence</h2>
+        <p>
+          Available for design-system audits, institutional digital archives, and bespoke typographic web engineering.
+        </p>
+        <div class="contact-rows">
+          <div><span>EMAIL</span><a href="mailto:lukas@index99.ch">lukas@index99.ch</a></div>
+          <div><span>LOCATION</span><strong>St. Alban-Vorstadt, Basel</strong></div>
+          <div><span>TIMEZONE</span><strong>CET / UTC+1</strong></div>
+          <div><span>AVAILABILITY</span><strong>Q2 2026</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 INDEX 99 — LUKAS MEIER</span>
+    <span>EDITION 39 · SWISS ARCHIVAL DATABASE</span>
+  </footer>
+
+  <script>
+    (function () {
+      const RECORDS = [
+        {
+          id: 'IDX-099',
+          year: 2026,
+          title: 'Kunsthalle Basel Digital Catalogue Raisonné',
+          category: 'Archive',
+          client: 'Kunsthalle Basel',
+          summary: 'Indexed 18,400 exhibition posters, essays, and installation photographs from 1872 to 2026 into an instant client-side faceted search engine with sub-40ms query latency.',
+          stack: ['TypeScript', 'SQLite WASM', 'IIIF Image API', 'CSS Grid'],
+          metrics: ['18,400 Records', '34ms Median Query', 'WCAG AAA Contrast']
+        },
+        {
+          id: 'IDX-098',
+          year: 2026,
+          title: 'Raster 4 — Swiss Typographic Scale Engine',
+          category: 'Tooling',
+          client: 'Open Source Experiment',
+          summary: 'Browser-based modular baseline grid and optical-size token generator exporting synchronized CSS custom properties and Figma token JSON.',
+          stack: ['Vanilla JS', 'CSS Custom Props', 'OpenType.js'],
+          metrics: ['4,200 Weekly Users', 'Zero Dependencies', '11 KB Gzipped']
+        },
+        {
+          id: 'IDX-097',
+          year: 2025,
+          title: 'SBB Cargo Freight Telemetry Design System',
+          category: 'Design System',
+          client: 'Swiss Rail Logistics',
+          summary: 'High-density operational table and dispatch component library engineered for 24/7 rail control rooms across three official languages.',
+          stack: ['Web Components', 'Design Tokens', 'ARIA Grid Patterns'],
+          metrics: ['64 Components', 'DE / FR / IT', '31% Fewer Input Errors']
+        },
+        {
+          id: 'IDX-096',
+          year: 2025,
+          title: 'Monograph No. 14 — Brutalism in Ticino',
+          category: 'Editorial',
+          client: 'Lars Müller Press (Digital Companion)',
+          summary: 'Dual-pane architectural essay reader pairing synchronized footnote margins, interactive elevation drawings, and print-ready CSS paged media stylesheets.',
+          stack: ['Semantic HTML5', 'CSS Paged Media', 'SVG Blueprints'],
+          metrics: ['98 Lighthouse Score', 'Print-to-PDF Native', '42,000 Readers']
+        },
+        {
+          id: 'IDX-095',
+          year: 2024,
+          title: 'ETH Architectural Material Library',
+          category: 'Archive',
+          client: 'ETH Zurich D-ARCH',
+          summary: 'Taxonomic database cataloging 3,100 timber, concrete, and stone specimens with physical density filters, thermal conductivity comparisons, and QR shelf labels.',
+          stack: ['PostgreSQL', 'Full-Text Search', 'ZPL Label Export'],
+          metrics: ['3,100 Specimens', '14 Facet Filters', 'Used by 1,200 Students']
+        },
+        {
+          id: 'IDX-094',
+          year: 2024,
+          title: 'Katalog — Offline-First Research Indexer',
+          category: 'Tooling',
+          client: 'Internal Studio Tool',
+          summary: 'Keyboard-driven local bibliography and PDF annotation directory built around Vim-like navigation and BibTeX round-trip synchronization.',
+          stack: ['IndexedDB', 'Web Workers', 'BibTeX Parser'],
+          metrics: ['100% Local-First', 'Sub-10ms Filter', 'Zero Cloud Sync']
+        },
+        {
+          id: 'IDX-093',
+          year: 2023,
+          title: 'Zürcher Kantonalbank Ledger UI Kit',
+          category: 'Design System',
+          client: 'ZKB Institutional',
+          summary: 'Tabular numeral typography system and strict financial statement patterns designed for institutional portfolio reporting and audit exports.',
+          stack: ['Tabular Numerals', 'React / Lit', 'Storybook Docs'],
+          metrics: ['140+ Screens', 'Tabular Alignment', 'Adopted by 9 Teams']
+        },
+        {
+          id: 'IDX-092',
+          year: 2022,
+          title: 'Typografische Monatsblätter Micro-Index',
+          category: 'Editorial',
+          client: 'Basel Typography Archive',
+          summary: 'Chronological issue index of twentieth-century Swiss graphic design periodicals with cover-grid inspection and designer cross-references.',
+          stack: ['Static JSON Index', 'Vanilla JS', 'Responsive Tables'],
+          metrics: ['480 Issues Indexed', '1933–1990 Span', 'Open Cultural Data']
+        }
+      ];
+
+      let sortKey = 'year';
+      let sortDir = 'desc';
+      let activeCat = 'ALL';
+      let searchTerm = '';
+      const expandedIds = new Set(['IDX-099']);
+
+      const tbody = document.getElementById('directoryBody');
+      const searchInput = document.getElementById('searchInput');
+      const countEl = document.getElementById('recordCount');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const sortBtns = document.querySelectorAll('.sort-btn');
+
+      function getFilteredSorted() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = RECORDS.filter(r => {
+          const catMatch = activeCat === 'ALL' || r.category === activeCat;
+          if (!catMatch) return false;
+          if (!q) return true;
+          const hay = [r.id, r.year, r.title, r.category, r.client, r.summary, ...r.stack].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        filtered.sort((a, b) => {
+          let cmp = 0;
+          if (sortKey === 'year') {
+            cmp = a.year - b.year || a.id.localeCompare(b.id);
+          } else {
+            cmp = String(a[sortKey]).localeCompare(String(b[sortKey]));
+          }
+          return sortDir === 'asc' ? cmp : -cmp;
+        });
+
+        return filtered;
+      }
+
+      function updateSortUI() {
+        ['year', 'title', 'category'].forEach(key => {
+          const th = document.getElementById(`th-${key}`);
+          const arrow = document.getElementById(`arrow-${key}`);
+          const btn = th.querySelector('.sort-btn');
+          if (key === sortKey) {
+            th.setAttribute('aria-sort', sortDir === 'asc' ? 'ascending' : 'descending');
+            arrow.textContent = sortDir === 'asc' ? '↑' : '↓';
+            btn.classList.add('active');
+          } else {
+            th.setAttribute('aria-sort', 'none');
+            arrow.textContent = '↕';
+            btn.classList.remove('active');
+          }
+        });
+      }
+
+      function render() {
+        const rows = getFilteredSorted();
+        countEl.textContent = `SHOWING ${rows.length} / ${RECORDS.length} RECORDS`;
+        tbody.innerHTML = '';
+
+        if (rows.length === 0) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td colspan="6" class="empty-state">NO MATCHING ARCHIVE RECORDS FOR "${searchTerm.replace(/</g, '&lt;')}"</td>`;
+          tbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach(item => {
+          const isOpen = expandedIds.has(item.id);
+
+          const tr = document.createElement('tr');
+          tr.className = 'record-row' + (isOpen ? ' expanded' : '');
+          tr.tabIndex = 0;
+          tr.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          tr.innerHTML = `
+            <td class="col-id">${item.id}</td>
+            <td class="col-year">${item.year}</td>
+            <td class="col-title">${item.title}</td>
+            <td class="col-category">${item.category}</td>
+            <td class="col-client">${item.client}</td>
+            <td class="col-toggle">${isOpen ? '[ − ]' : '[ + ]'}</td>
+          `;
+
+          const detailTr = document.createElement('tr');
+          detailTr.className = 'detail-row' + (isOpen ? ' open' : '');
+          detailTr.innerHTML = `
+            <td colspan="6" class="detail-cell">
+              <div class="detail-grid">
+                <div>
+                  <span class="detail-label">Specification &amp; Context</span>
+                  <p class="detail-summary">${item.summary}</p>
+                </div>
+                <div>
+                  <span class="detail-label">Architecture</span>
+                  <ul class="detail-list">${item.stack.map(s => `<li>— ${s}</li>`).join('')}</ul>
+                </div>
+                <div>
+                  <span class="detail-label">Measured Outcome</span>
+                  <ul class="detail-list">${item.metrics.map(m => `<li>· ${m}</li>`).join('')}</ul>
+                </div>
+              </div>
+            </td>
+          `;
+
+          const toggle = () => {
+            if (expandedIds.has(item.id)) {
+              expandedIds.delete(item.id);
+            } else {
+              expandedIds.add(item.id);
+            }
+            render();
+          };
+
+          tr.addEventListener('click', toggle);
+          tr.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+
+          tbody.appendChild(tr);
+          tbody.appendChild(detailTr);
+        });
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        render();
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          filterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          render();
+        });
+      });
+
+      sortBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sort;
+          if (sortKey === key) {
+            sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            sortKey = key;
+            sortDir = key === 'year' ? 'desc' : 'asc';
+          }
+          updateSortUI();
+          render();
+        });
+      });
+
+      updateSortUI();
+      render();
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

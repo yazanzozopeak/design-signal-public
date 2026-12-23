@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="33-typewriter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOLIO 68 — Maren Lindqvist, Investigative Desk & Literary Dispatches</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --newsprint: #f3efe6;
+      --newsprint-alt: #eae4d7;
+      --ink: #1d1b18;
+      --red-pen: #b92b27;
+      --slate: #666057;
+      --rule: rgba(29, 27, 24, 0.22);
+      --font-type: 'Courier Prime', 'Courier New', monospace;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--newsprint);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--newsprint);
+      color: var(--ink);
+      line-height: 1.68;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 100% - 44px);
+      margin-inline: auto;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      border-bottom: 3px double var(--ink);
+      background: var(--newsprint);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .masthead-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 16px 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-type);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links a:hover {
+      color: var(--red-pen);
+    }
+
+    /* Interactive Editor's Red Pen Toggle */
+    .red-pen-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 9px 16px;
+      border: 1.5px solid var(--red-pen);
+      background: transparent;
+      color: var(--red-pen);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .red-pen-toggle[aria-pressed="true"] {
+      background: var(--red-pen);
+      color: var(--newsprint);
+    }
+
+    /* Red Pen Annotation System */
+    .margin-note {
+      display: none;
+      font-family: var(--font-type);
+      font-style: italic;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--red-pen);
+      border-left: 2px solid var(--red-pen);
+      padding: 6px 12px;
+      margin-top: 12px;
+      background: rgba(185, 43, 39, 0.05);
+    }
+
+    .red-strike {
+      transition: color 0.15s ease;
+    }
+
+    body.red-pen-on .margin-note {
+      display: block;
+    }
+
+    body.red-pen-on .red-underline {
+      text-decoration: underline wavy var(--red-pen);
+      text-underline-offset: 4px;
+    }
+
+    body.red-pen-on .red-circle {
+      border: 1.5px solid var(--red-pen);
+      border-radius: 50%;
+      padding: 1px 8px;
+      color: var(--red-pen);
+    }
+
+    /* Hero Lead Story */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 3px double var(--ink);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .dateline {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero-deck {
+      font-size: 1.2rem;
+      color: var(--slate);
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+
+    .byline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--slate);
+    }
+
+    .desk-card {
+      background: var(--newsprint-alt);
+      border: 1px solid var(--ink);
+      padding: 24px;
+    }
+
+    .desk-card h2 {
+      font-family: var(--font-type);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .desk-stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--rule);
+      font-family: var(--font-type);
+      font-size: 0.86rem;
+    }
+
+    .desk-stat:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Dispatches Section (Newspaper Columns) */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-type);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .dispatches-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .dispatch {
+      padding: 28px 26px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dispatch:nth-child(3n) {
+      border-right: none;
+    }
+
+    .dispatch-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red-pen);
+      margin-bottom: 10px;
+    }
+
+    .dispatch h3 {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .dispatch p {
+      font-size: 0.96rem;
+      color: var(--slate);
+      margin-bottom: 18px;
+    }
+
+    .dispatch-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      border-top: 1px dashed var(--rule);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Bio & Career Ledger */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .bio-copy p {
+      font-size: 1.04rem;
+      margin-bottom: 18px;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 3.4rem;
+      line-height: 0.85;
+      padding-right: 10px;
+      padding-top: 4px;
+      font-weight: 600;
+    }
+
+    .career-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-type);
+      font-size: 0.88rem;
+    }
+
+    .career-table td {
+      padding: 16px 12px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    .career-table td:first-child {
+      width: 115px;
+      color: var(--slate);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .career-table strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    /* Contact / Encrypted Tips */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .tips-box {
+      background: var(--newsprint-alt);
+      border: 1px solid var(--ink);
+      padding: 28px;
+      font-family: var(--font-type);
+      font-size: 0.9rem;
+    }
+
+    .tips-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--rule);
+      gap: 12px;
+    }
+
+    .tips-row:last-child {
+      border-bottom: none;
+    }
+
+    .tips-row a {
+      color: var(--red-pen);
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      padding: 28px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .dispatches-grid,
+      .ledger-grid,
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dispatch {
+        border-right: none;
+        padding: 24px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="red-pen-on">
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <span>VOL. LXVIII · NO. 14 · LONDON &amp; STOCKHOLM</span>
+        <span>MAREN LINDQVIST · INVESTIGATIVE REPORTER &amp; FEATURE EDITOR</span>
+      </div>
+      <div class="masthead-main">
+        <a href="#top" class="brand-title">FOLIO 68</a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#dispatches">Dispatches</a></li>
+            <li><a href="#dossier">Dossier</a></li>
+            <li><a href="#tips">Tips Desk</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="red-pen-toggle" id="redPenBtn" aria-pressed="true">
+          <span>✎ Editor's Red Pen: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="dateline">LONDON BUREAU · LONG-FORM &amp; CROSS-BORDER INVESTIGATIONS</p>
+          <h1>Following paper trails across <span class="red-underline">maritime borders</span> and public ledgers.</h1>
+          <p class="hero-deck">
+            Twelve years reporting on European shipping registries, municipal infrastructure procurement, and energy supply chains for print quarterlies and public broadcasters.
+          </p>
+          <div class="byline-bar">
+            <span>BY MAREN LINDQVIST</span>
+            <span>FOIA &amp; OPEN-SOURCE ARCHIVES</span>
+            <span><span class="red-circle">4</span> EUROPEAN PRESS SHORTLISTS</span>
+          </div>
+          <aside class="margin-note">
+            [ED. NOTE — Keep deck tight at 22 words. Every claim in this folio is backed by court filings, customs manifests, or on-the-record interviews.]
+          </aside>
+        </div>
+
+        <aside class="desk-card" aria-label="Editorial desk metrics">
+          <h2>Desk Filing Summary</h2>
+          <div class="desk-stat"><span>Published Features</span><strong>68</strong></div>
+          <div class="desk-stat"><span>FOIA Disclosures Won</span><strong>142</strong></div>
+          <div class="desk-stat"><span>Languages Reported</span><strong>EN · SV · DE</strong></div>
+          <div class="desk-stat"><span>Current Beat</span><strong>Subsea &amp; Port Law</strong></div>
+          <aside class="margin-note">
+            [PROOF — Verify FOIA count against 2025 Swedish administrative court docket before going to print.]
+          </aside>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="dispatches">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected Dispatches</h2>
+          <span class="section-tag">PRINT &amp; DIGITAL INVESTIGATIONS · 2021 – 2026</span>
+        </div>
+
+        <div class="dispatches-grid">
+          <article class="dispatch">
+            <div>
+              <p class="dispatch-kicker">MARITIME · 9,400 WORDS</p>
+              <h3>The Shadow Hulls of the Baltic</h3>
+              <p>
+                An eight-month investigation tracking forty-one decommissioned bulk carriers reflagged under shell registries to transit winter ice lanes without valid hull insurance.
+              </p>
+              <aside class="margin-note">
+                [CRAFT NOTE — Cross-referenced AIS transponder dark periods with Sentinel-2 SAR imagery and Estonian pilot logs.]
+              </aside>
+            </div>
+            <div class="dispatch-meta">
+              <span>THE NORDIC REVIEW</span>
+              <span>NOV 2025</span>
+            </div>
+          </article>
+
+          <article class="dispatch">
+            <div>
+              <p class="dispatch-kicker">INFRASTRUCTURE · 7,200 WORDS</p>
+              <h3>Concrete Promises Beneath the Thames</h3>
+              <p>
+                Auditing twelve years of subcontractor change orders on municipal flood-barrier contracts, uncovering how three consulting consortia billed twice for identical geotechnical surveys.
+              </p>
+              <aside class="margin-note">
+                [CRAFT NOTE — Prompted a Parliamentary Public Accounts Committee review within six weeks of publication.]
+              </aside>
+            </div>
+            <div class="dispatch-meta">
+              <span>LONDON LONGFORM</span>
+              <span>MAY 2024</span>
+            </div>
+          </article>
+
+          <article class="dispatch">
+            <div>
+              <p class="dispatch-kicker">ENERGY · 6,800 WORDS</p>
+              <h3>Where the Copper Cables Land</h3>
+              <p>
+                Reporting from rural North Sea landing stations where high-voltage interconnectors meet coastal fishing towns, examining grid pricing formulas and local compensation treaties.
+              </p>
+              <aside class="margin-note">
+                [CRAFT NOTE — Spent three weeks on-site in Esbjerg and Blyth interviewing substation engineers and trawler skippers.]
+              </aside>
+            </div>
+            <div class="dispatch-meta">
+              <span>EUROPA DISPATCH</span>
+              <span>OCT 2023</span>
+            </div>
+          </article>
+
+          <article class="dispatch">
+            <div>
+              <p class="dispatch-kicker">ARCHIVES · 5,600 WORDS</p>
+              <h3>The Municipal Ledger Vanished</h3>
+              <p>
+                When a northern Swedish timber town migrated sixty years of land-use deeds to a private cloud vendor, public access slowed to a halt. A look at digital preservation law.
+              </p>
+              <aside class="margin-note">
+                [CRAFT NOTE — Filed 19 freedom-of-information requests to reconstruct the original software procurement bid.]
+              </aside>
+            </div>
+            <div class="dispatch-meta">
+              <span>DAGENS ESSÄ</span>
+              <span>FEB 2023</span>
+            </div>
+          </article>
+
+          <article class="dispatch">
+            <div>
+              <p class="dispatch-kicker">AVIATION · 8,100 WORDS</p>
+              <h3>Night Freight Over Leipzig</h3>
+              <p>
+                Inside the nocturnal logistics corridors that move pharmaceutical cold-chain cargo across Europe between 01:00 and 05:00, and the municipal noise-curfew exemptions that keep them airborne.
+              </p>
+              <aside class="margin-note">
+                [CRAFT NOTE — Built a custom flight-track parser covering 14,000 nocturnal departures over 18 months.]
+              </aside>
+            </div>
+            <div class="dispatch-meta">
+              <span>ZEIT DOSSIER</span>
+              <span>SEP 2022</span>
+            </div>
+          </article>
+
+          <article class="dispatch">
+            <div>
+              <p class="dispatch-kicker">ESSAY · 4,900 WORDS</p>
+              <h3>Notes on the Paper Margin</h3>
+              <p>
+                Why investigative editors still print 8,000-word drafts on legal-sized paper before fact-checking: an oral history of line editors who caught libel traps with a red pencil.
+              </p>
+              <aside class="margin-note">
+                [CRAFT NOTE — The origin of Folio 68's red-pen annotation standard used across this site.]
+              </aside>
+            </div>
+            <div class="dispatch-meta">
+              <span>FOLIO 68 ANNUAL</span>
+              <span>DEC 2021</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dossier">
+      <div class="container ledger-grid">
+        <div class="bio-copy">
+          <div class="section-head" style="margin-bottom: 24px;">
+            <h2>Reporter Dossier</h2>
+          </div>
+          <p class="dropcap">
+            Maren Lindqvist is an independent investigative journalist and contributing editor dividing her time between London and Stockholm. She specializes in document-driven reporting that pairs corporate registry forensics with patient, literary narrative.
+          </p>
+          <p>
+            Before launching Folio 68 as an independent editorial desk, she spent six years on the European investigations team in London and trained as a research fellow in Freedom of Information law in Gothenburg.
+          </p>
+          <aside class="margin-note">
+            [ED. NOTE — Available for 3-to-6 month editorial fellowships, print magazine commissions, and investigative story editing.]
+          </aside>
+        </div>
+
+        <div>
+          <table class="career-table" aria-label="Career chronology">
+            <tr>
+              <td>2022 — NOW</td>
+              <td>
+                <strong>Principal Editor, Folio 68 Desk</strong>
+                Independent long-form commissions and cross-border investigative collaborations.
+              </td>
+            </tr>
+            <tr>
+              <td>2024</td>
+              <td>
+                <strong>European Press Prize — Shortlist</strong>
+                Recognized in the Investigative Reporting category for municipal procurement coverage.
+              </td>
+            </tr>
+            <tr>
+              <td>2018 — 2022</td>
+              <td>
+                <strong>Senior Staff Writer, London Longform</strong>
+                Covered maritime trade, infrastructure finance, and regulatory oversight.
+              </td>
+            </tr>
+            <tr>
+              <td>2015 — 2018</td>
+              <td>
+                <strong>Nordic Correspondent, Stockholm</strong>
+                Reported on Baltic energy policy and municipal transparency archives.
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips" style="border-bottom: none;">
+      <div class="container tips-grid">
+        <div>
+          <div class="section-head" style="margin-bottom: 20px;">
+            <h2>Tips &amp; Commissions</h2>
+          </div>
+          <p style="font-size: 1rem; color: var(--slate);">
+            For editorial commissions, syndication rights, or confidential source documents, use the direct desk channels. Sensitive records should never be sent from workplace devices.
+          </p>
+          <aside class="margin-note">
+            [SOURCE PROTOCOL — PGP key fingerprint verified on Keyoxide and printed on the masthead of every physical issue.]
+          </aside>
+        </div>
+
+        <div class="tips-box">
+          <div class="tips-row">
+            <span>EDITORIAL DESK</span>
+            <a href="mailto:maren@folio68.press">maren@folio68.press</a>
+          </div>
+          <div class="tips-row">
+            <span>SIGNAL / TIPS</span>
+            <span>@mlindqvist.68</span>
+          </div>
+          <div class="tips-row">
+            <span>PGP FINGERPRINT</span>
+            <span>4F8A 91C2 77D0 E31B</span>
+          </div>
+          <div class="tips-row">
+            <span>POSTAL DROP</span>
+            <span>PO Box 418, EC1R 5DF London</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 FOLIO 68 — MAREN LINDQVIST</span>
+    <span>SET IN NEWSREADER &amp; COURIER PRIME · PRINTED ELECTRONICALLY</span>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("redPenBtn");
+      const label = btn.querySelector("span");
+      let active = true;
+
+      btn.addEventListener("click", () => {
+        active = !active;
+        document.body.classList.toggle("red-pen-on", active);
+        btn.setAttribute("aria-pressed", String(active));
+        label.textContent = active ? "✎ Editor's Red Pen: ON" : "✎ Editor's Red Pen: OFF";
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

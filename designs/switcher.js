@@ -1,15 +1,45 @@
 (() => {
   const EDITIONS = [
-    { id: "01-monolith", num: "01", name: "Monolith", tag: "Brutalist Editorial" },
-    { id: "02-meridian", num: "02", name: "Meridian", tag: "3D Cartography" },
-    { id: "03-kuro", num: "03", name: "Kuro", tag: "Wabi-Sabi Ink" },
-    { id: "04-phosphor", num: "04", name: "Phosphor", tag: "Oscilloscope Lab" },
-    { id: "05-atelier", num: "05", name: "Atelier", tag: "Editorial Lookbook" },
-    { id: "06-kinetic", num: "06", name: "Kinetic", tag: "3D Fluid Metal" },
-    { id: "07-solstice", num: "07", name: "Solstice", tag: "Solar Terracotta" },
-    { id: "08-bauhaus", num: "08", name: "Bauhaus 26", tag: "Constructivist" },
-    { id: "09-botanica", num: "09", name: "Botanica", tag: "Field Journal" },
-    { id: "10-nocturne", num: "10", name: "Nocturne", tag: "35mm Cinema" }
+    { id: "01-monolith", num: "01", name: "Monolith" },
+    { id: "02-meridian", num: "02", name: "Meridian" },
+    { id: "03-kuro", num: "03", name: "Kuro" },
+    { id: "04-phosphor", num: "04", name: "Phosphor" },
+    { id: "05-atelier", num: "05", name: "Atelier" },
+    { id: "06-kinetic", num: "06", name: "Kinetic" },
+    { id: "07-solstice", num: "07", name: "Solstice" },
+    { id: "08-bauhaus", num: "08", name: "Bauhaus 26" },
+    { id: "09-botanica", num: "09", name: "Botanica" },
+    { id: "10-nocturne", num: "10", name: "Nocturne" },
+    { id: "11-vellum", num: "11", name: "Vellum" },
+    { id: "12-nordic-ice", num: "12", name: "Fjord" },
+    { id: "13-verdigris", num: "13", name: "Verdigris" },
+    { id: "14-carbon-gt", num: "14", name: "Carbon GT" },
+    { id: "15-kyoto-bamboo", num: "15", name: "Take" },
+    { id: "16-cobalt-press", num: "16", name: "Cobalt Press" },
+    { id: "17-alchemist", num: "17", name: "Alchemist" },
+    { id: "18-terrazzo", num: "18", name: "Terrazzo" },
+    { id: "19-monochrome-ink", num: "19", name: "Chrome 00" },
+    { id: "20-sonar", num: "20", name: "Sonar" },
+    { id: "21-papercut", num: "21", name: "Origami" },
+    { id: "22-espresso", num: "22", name: "Roastery" },
+    { id: "23-teletext", num: "23", name: "Teletext 84" },
+    { id: "24-amber-vinyl", num: "24", name: "Groove 33" },
+    { id: "25-blueprint", num: "25", name: "Cyanotype" },
+    { id: "26-saffron", num: "26", name: "Saffron" },
+    { id: "27-mercury", num: "27", name: "Mercury" },
+    { id: "28-forest-cabin", num: "28", name: "Timber" },
+    { id: "29-pendulum", num: "29", name: "Pendulum" },
+    { id: "30-prism-paper", num: "30", name: "Spectrum" },
+    { id: "31-brutalist-concrete", num: "31", name: "Beton" },
+    { id: "32-cinnabar", num: "32", name: "Cinnabar" },
+    { id: "33-typewriter", num: "33", name: "Folio 68" },
+    { id: "34-aurora-borealis", num: "34", name: "Polar" },
+    { id: "35-ceramic", num: "35", name: "Kiln" },
+    { id: "36-flightdeck", num: "36", name: "Avionics" },
+    { id: "37-marigold", num: "37", name: "Marigold" },
+    { id: "38-basalt", num: "38", name: "Basalt" },
+    { id: "39-archive-index", num: "39", name: "Index 99" },
+    { id: "40-zenith", num: "40", name: "Zenith" }
   ];
 
   const currentId = document.documentElement.dataset.edition || "";
@@ -26,7 +56,7 @@
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       z-index: 9999; display: flex; align-items: center; gap: 6px;
       padding: 6px 8px; border-radius: 999px;
-      background: rgba(14, 14, 15, 0.86); color: #f3f1ed;
+      background: rgba(14, 14, 15, 0.88); color: #f3f1ed;
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -56,10 +86,10 @@
   nav.className = "sig-dock";
   nav.setAttribute("aria-label", "Design collection switcher");
   nav.innerHTML = `
-    <a href="../index.html" title="All 10 Designs Gallery">&#9638; <span class="sig-label">Gallery</span></a>
+    <a href="../index.html" title="All 40 Designs Gallery">&#9638; <span class="sig-label">Gallery</span></a>
     <span class="sig-sep" aria-hidden="true"></span>
     <a href="../${prev.id}/index.html" title="Previous: ${prev.num} ${prev.name}">&larr; <span class="sig-label">${prev.num}</span></a>
-    <span class="sig-curr"><strong>${curr.num}</strong> / 10 · ${curr.name}</span>
+    <span class="sig-curr"><strong>${curr.num}</strong> / 40 · ${curr.name}</span>
     <a href="../${next.id}/index.html" title="Next: ${next.num} ${next.name}"><span class="sig-label">${next.num}</span> &rarr;</a>
   `;
   document.body.appendChild(nav);

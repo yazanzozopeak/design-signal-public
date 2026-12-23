@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="13-verdigris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDIGRIS — Henrik Vestergaard · Industrial Foundry &amp; Architectural Metalwork</title>
+  <meta name="description" content="Oxidized copper and industrial foundry portfolio of Henrik Vestergaard, industrial design director and architectural metalwork technologist.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --patina: #0f1816;
+      --patina-panel: #15221f;
+      --patina-inset: #1b2c28;
+      --verdigris: #4fa38e;
+      --copper: #c87544;
+      --bone: #e8ebe9;
+      --bone-muted: #98a8a3;
+      --rule: rgba(232, 235, 233, 0.13);
+      --rule-copper: rgba(200, 117, 68, 0.42);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--patina);
+      color: var(--bone);
+      font-family: "Work Sans", system-ui, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    #copper-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Foundry Header */
+    .foundry-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 24, 22, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .foundry-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.95rem 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .stamp-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--bone);
+    }
+    .stamp-brand strong {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+    }
+    .serial-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      color: var(--copper);
+      border: 1px solid var(--rule-copper);
+      padding: 0.2rem 0.5rem;
+    }
+    .foundry-nav {
+      display: flex;
+      gap: 1.8rem;
+    }
+    .foundry-nav a {
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .foundry-nav a:hover { color: var(--verdigris); }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 2.2rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: min(86vh, 760px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 4.5rem 0 4rem;
+    }
+    .hero-copy {
+      max-width: 620px;
+    }
+    .alloy-code {
+      font-family: "Space Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--verdigris);
+      margin-bottom: 1.35rem;
+    }
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.85rem, 6.2vw, 5.2rem);
+      line-height: 0.97;
+      letter-spacing: -0.025em;
+      color: var(--bone);
+      margin-bottom: 1.65rem;
+    }
+    h1 span {
+      color: var(--copper);
+    }
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--bone-muted);
+      max-width: 50ch;
+      margin-bottom: 2.2rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-copper {
+      background: var(--copper);
+      color: var(--patina);
+      text-decoration: none;
+      font-family: "Space Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.55rem;
+      transition: filter 0.2s ease;
+    }
+    .btn-copper:hover { filter: brightness(1.1); }
+    .btn-patina {
+      background: rgba(21, 34, 31, 0.78);
+      border: 1px solid var(--rule);
+      color: var(--bone);
+      text-decoration: none;
+      font-family: "Space Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.88rem 1.45rem;
+    }
+    .btn-patina:hover { border-color: var(--verdigris); color: var(--verdigris); }
+
+    /* Stamped Serial Plate beside 3D object */
+    .hero-plate-wrap {
+      align-self: end;
+      justify-self: end;
+      width: min(360px, 100%);
+    }
+    .serial-plate {
+      background: rgba(21, 34, 31, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+      position: relative;
+    }
+    .serial-plate::before, .serial-plate::after {
+      content: "+";
+      position: absolute;
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--copper);
+    }
+    .serial-plate::before { top: 6px; left: 9px; }
+    .serial-plate::after { bottom: 6px; right: 9px; }
+    .plate-title {
+      font-family: "Space Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--verdigris);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.7rem;
+      margin-bottom: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .spec-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      font-family: "Space Mono", monospace;
+    }
+    .spec-mini dt {
+      font-size: 0.62rem;
+      color: var(--bone-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .spec-mini dd {
+      font-size: 0.84rem;
+      color: var(--bone);
+      margin-top: 0.15rem;
+    }
+
+    /* Section Headings */
+    .foundry-section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+    .sec-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--copper);
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+    .sec-head h2 {
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.08;
+    }
+
+    /* Alloy Filter Tabs */
+    .alloy-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .alloy-tab {
+      appearance: none;
+      background: var(--patina-panel);
+      border: 1px solid var(--rule);
+      color: var(--bone-muted);
+      font-family: "Space Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .alloy-tab.active {
+      background: var(--verdigris);
+      border-color: var(--verdigris);
+      color: var(--patina);
+      font-weight: 700;
+    }
+
+    /* Foundry Catalog Cards */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+    .cast-card {
+      background: rgba(21, 34, 31, 0.9);
+      border: 1px solid var(--rule);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: border-color 0.25s ease;
+    }
+    .cast-card:hover { border-color: var(--copper); }
+    .cast-card[hidden] { display: none; }
+    .cast-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: "Space Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cast-serial { color: var(--copper); }
+    .cast-alloy { color: var(--verdigris); }
+    .cast-card h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .cast-card p {
+      color: var(--bone-muted);
+      font-size: 0.96rem;
+    }
+    .metallurgy-sheet {
+      background: var(--patina-inset);
+      border: 1px solid var(--rule);
+      padding: 1rem 1.15rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      font-family: "Space Mono", monospace;
+    }
+    .metallurgy-sheet dt {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--bone-muted);
+      margin-bottom: 0.2rem;
+    }
+    .metallurgy-sheet dd {
+      font-size: 0.78rem;
+      color: var(--bone);
+    }
+
+    /* Practice & Timeline */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .practice-bio p {
+      color: var(--bone-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .practice-bio strong { color: var(--bone); font-weight: 600; }
+    .foundry-log {
+      border-top: 1px solid var(--rule);
+    }
+    .log-entry {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 1.5rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .log-period {
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--copper);
+    }
+    .log-entry h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 0.25rem;
+    }
+    .log-entry p {
+      font-size: 0.92rem;
+      color: var(--bone-muted);
+    }
+
+    /* Contact Stamp */
+    .contact-foundry {
+      background: rgba(21, 34, 31, 0.92);
+      border: 1px solid var(--rule-copper);
+      padding: 2.75rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .contact-foundry h2 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      margin-bottom: 0.85rem;
+    }
+    .contact-foundry p { color: var(--bone-muted); max-width: 44ch; }
+    .contact-spec {
+      list-style: none;
+      font-family: "Space Mono", monospace;
+      font-size: 0.78rem;
+    }
+    .contact-spec li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .contact-spec li:last-child { border-bottom: 0; }
+    .contact-spec span { color: var(--verdigris); text-transform: uppercase; }
+    .contact-spec a { color: var(--bone); text-decoration: none; }
+    .contact-spec a:hover { color: var(--copper); }
+
+    footer.foundry-footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: "Space Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero, .catalog-grid, .practice-grid, .contact-foundry {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 3.5rem 0 3rem; min-height: auto; }
+      .hero-plate-wrap { justify-self: start; }
+      .foundry-nav { display: none; }
+    }
+    @media (max-width: 580px) {
+      .foundry-bar-inner, main { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .metallurgy-sheet { grid-template-columns: 1fr 1fr; }
+      .log-entry { grid-template-columns: 1fr; gap: 0.35rem; }
+      .contact-foundry { padding: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="copper-canvas" aria-hidden="true"></canvas>
+
+  <header class="foundry-bar">
+    <div class="foundry-bar-inner">
+      <a class="stamp-brand" href="#top">
+        <strong>VERDIGRIS</strong>
+        <span class="serial-tag">FOUNDRY NO. 13</span>
+      </a>
+      <nav class="foundry-nav" aria-label="Foundry sections">
+        <a href="#catalog">01 Catalog</a>
+        <a href="#practice">02 Metallurgy</a>
+        <a href="#contact">03 Commissions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy">
+        <p class="alloy-code">HENRIK VESTERGAARD · GOTHENBURG / ZURICH · CU-99.4</p>
+        <h1>Oxidized Copper &amp; <span>Industrial</span> Systems.</h1>
+        <p class="hero-desc">Industrial design director and architectural metalwork technologist building cast-bronze enclosures, weathered copper facades, and precision CAD-to-web inspection tools.</p>
+        <div class="hero-actions">
+          <a class="btn-copper" href="#catalog">Inspect Foundry Catalog &rarr;</a>
+          <a class="btn-patina" href="#contact">Request Spec Sheet</a>
+        </div>
+      </div>
+
+      <aside class="hero-plate-wrap" aria-label="Specimen Plate">
+        <div class="serial-plate">
+          <div class="plate-title">
+            <span>SPECIMEN // ICOSA-13</span>
+            <span>LIVE WEBGL</span>
+          </div>
+          <dl class="spec-mini">
+            <div><dt>Alloy Grade</dt><dd>C11000 ETP Cu</dd></div>
+            <div><dt>Patina State</dt><dd>Brochantite 18mo</dd></div>
+            <div><dt>Melting Pt.</dt><dd>1,085 °C</dd></div>
+            <div><dt>Density</dt><dd>8.96 g/cm³</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <section id="catalog" class="foundry-section" aria-labelledby="catalog-heading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">01 / FOUNDRY CATALOG &amp; METALLURGY SPECS</span>
+          <h2 id="catalog-heading">Castings, Hardware &amp; Facades</h2>
+        </div>
+        <div class="alloy-filters" role="group" aria-label="Filter projects by discipline">
+          <button type="button" class="alloy-tab active" data-filter="all" aria-pressed="true">All (4)</button>
+          <button type="button" class="alloy-tab" data-filter="hardware" aria-pressed="false">Hardware</button>
+          <button type="button" class="alloy-tab" data-filter="architecture" aria-pressed="false">Architecture</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid">
+        <article class="cast-card" data-category="hardware">
+          <div>
+            <div class="cast-header">
+              <span class="cast-serial">CAST-01 // SN-4092</span>
+              <span class="cast-alloy">PHOSPHOR BRONZE C510</span>
+            </div>
+            <h3>Klangwerk Modular Preamp Chassis</h3>
+            <p>Sand-cast and five-axis milled bronze instrument housing engineered for RF shielding, thermal dissipation, and lifetime patina acquisition in mastering studios.</p>
+          </div>
+          <dl class="metallurgy-sheet">
+            <div><dt>Method</dt><dd>Sand Cast + CNC</dd></div>
+            <div><dt>Wall Gauge</dt><dd>4.8 mm</dd></div>
+            <div><dt>Mass</dt><dd>6.4 kg</dd></div>
+          </dl>
+        </article>
+
+        <article class="cast-card" data-category="architecture">
+          <div>
+            <div class="cast-header">
+              <span class="cast-serial">CAST-02 // SN-4118</span>
+              <span class="cast-alloy">PRE-OXIDIZED CU-DHP</span>
+            </div>
+            <h3>Göta Canal Maritime Lock Cladding</h3>
+            <p>Interlocking standing-seam copper rain-screen panels calibrated to transition from burnished ochre to deep marine verdigris over a 36-month salt-mist cycle.</p>
+          </div>
+          <dl class="metallurgy-sheet">
+            <div><dt>Coverage</dt><dd>1,840 m²</dd></div>
+            <div><dt>Gauge</dt><dd>1.2 mm Sheet</dd></div>
+            <div><dt>Seam Pitch</dt><dd>520 mm</dd></div>
+          </dl>
+        </article>
+
+        <article class="cast-card" data-category="hardware">
+          <div>
+            <div class="cast-header">
+              <span class="cast-serial">CAST-03 // SN-4155</span>
+              <span class="cast-alloy">SILICON BRONZE C655</span>
+            </div>
+            <h3>Aethel Barometric Desk Chronometer</h3>
+            <p>Heavy-gauge machined aneroid barometer and brass dial assembly paired with a browser-based interactive tolerance &amp; assembly configurator for Swiss watchmakers.</p>
+          </div>
+          <dl class="metallurgy-sheet">
+            <div><dt>Tolerance</dt><dd>±0.015 mm</dd></div>
+            <div><dt>Finish</dt><dd>Bead-Blast Raw</dd></div>
+            <div><dt>Batch Run</dt><dd>250 Units</dd></div>
+          </dl>
+        </article>
+
+        <article class="cast-card" data-category="architecture">
+          <div>
+            <div class="cast-header">
+              <span class="cast-serial">CAST-04 // SN-4201</span>
+              <span class="cast-alloy">MUNTZ BRASS C280</span>
+            </div>
+            <h3>Kunsthalle Basel Threshold Doors</h3>
+            <p>Four-meter pivot gallery doors fabricated from folded brass plate with counterweighted concealed hinges and custom stamped foundry maker's marks.</p>
+          </div>
+          <dl class="metallurgy-sheet">
+            <div><dt>Leaf Height</dt><dd>4,150 mm</dd></div>
+            <div><dt>Leaf Mass</dt><dd>310 kg</dd></div>
+            <div><dt>Patina</dt><dd>Waxed Sulfur</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" class="foundry-section" aria-labelledby="practice-heading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">02 / METALLURGY &amp; RECORD</span>
+          <h2 id="practice-heading">Material Permanence</h2>
+        </div>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-bio">
+          <p><strong>Henrik Vestergaard</strong> bridges industrial foundry engineering with digital fabrication tooling. Trained in mechanical metallurgy at Chalmers University of Technology and industrial design in Zurich, he directs projects where raw metal ages honestly rather than hiding behind synthetic coatings.</p>
+          <p>Each commission is documented with full chemical alloy certifications, CNC toolpaths, and WebGL assembly viewers for fabricators and clients.</p>
+        </div>
+        <div class="foundry-log">
+          <div class="log-entry">
+            <span class="log-period">2020 — NOW</span>
+            <div>
+              <h3>Director, Verdigris Foundry Studio (Gothenburg)</h3>
+              <p>Architectural metalwork, acoustic hardware enclosures, and interactive 3D industrial catalogs.</p>
+            </div>
+          </div>
+          <div class="log-entry">
+            <span class="log-period">2017 — 2020</span>
+            <div>
+              <h3>Senior Industrial Designer, Helvetia Precision Systems</h3>
+              <p>Zurich · Led chassis engineering and surface metallurgy for laboratory and audio instrumentation.</p>
+            </div>
+          </div>
+          <div class="log-entry">
+            <span class="log-period">2014 — 2017</span>
+            <div>
+              <h3>Metallurgical Fabrication Lead, Skandia Gjuteri</h3>
+              <p>Malmö · Directed non-ferrous sand casting and chemical patination trials for Nordic public architecture.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="foundry-section" aria-labelledby="contact-heading">
+      <div class="contact-foundry">
+        <div>
+          <span class="sec-kicker">03 / COMMISSIONS &amp; FOUNDRY DESK</span>
+          <h2 id="contact-heading">Commission a Casting or System</h2>
+          <p>Accepting architectural metalwork specifications, hardware enclosure programs, and bespoke 3D industrial web catalogs for Q2–Q4 2026.</p>
+        </div>
+        <ul class="contact-spec">
+          <li><span>Dispatch</span><a href="mailto:henrik@verdigris-foundry.se">henrik@verdigris-foundry.se</a></li>
+          <li><span>Foundry</span><span>Lindholmsallén 28, Gothenburg</span></li>
+          <li><span>Zurich Office</span><span>Limmatstrasse 114, 8005 ZH</span></li>
+          <li><span>Lead Time</span><span>6–10 Weeks Prototype</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foundry-footer">
+      <span>VERDIGRIS · EDITION XIII · HENRIK VESTERGAARD</span>
+      <span>CU 99.4% · OXIDIZED PATINA CATALOG</span>
+    </footer>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module">
+    // Catalog filter
+    const tabs = document.querySelectorAll(".alloy-tab");
+    const cards = document.querySelectorAll(".cast-card");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach((t) => {
+          const active = t.dataset.filter === filter;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-pressed", String(active));
+        });
+        cards.forEach((c) => {
+          c.hidden = filter !== "all" && c.dataset.category !== filter;
+        });
+      });
+    });
+
+    // Three.js r170 rotating metallic copper icosahedron with verdigris + copper lights
+    const canvas = document.getElementById("copper-canvas");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    try {
+      const THREE = await import("three");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 8.6);
+
+      const group = new THREE.Group();
+      const coreGeo = new THREE.IcosahedronGeometry(2.05, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0xc87544,
+        metalness: 0.9,
+        roughness: 0.28,
+        flatShading: true
+      });
+      const icosa = new THREE.Mesh(coreGeo, coreMat);
+      group.add(icosa);
+
+      // Oxidized patina wireframe cage around icosahedron
+      const wireGeo = new THREE.IcosahedronGeometry(2.38, 0);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x4fa38e,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.34
+      });
+      const cage = new THREE.Mesh(wireGeo, wireMat);
+      group.add(cage);
+
+      function positionGroup() {
+        group.position.x = window.innerWidth > 920 ? 2.15 : 0;
+        group.position.y = window.innerWidth > 920 ? 0.35 : 0.8;
+      }
+      positionGroup();
+      scene.add(group);
+
+      // Verdigris + Copper industrial foundry lighting
+      const copperKey = new THREE.PointLight(0xd97d48, 85, 28);
+      copperKey.position.set(5.2, 3.8, 5.2);
+      scene.add(copperKey);
+
+      const verdigrisFill = new THREE.PointLight(0x4fa38e, 72, 26);
+      verdigrisFill.position.set(-4.8, -2.6, 4.4);
+      scene.add(verdigrisFill);
+
+      const boneRim = new THREE.DirectionalLight(0xe8ebe9, 1.45);
+      boneRim.position.set(0, 6, -4);
+      scene.add(boneRim);
+
+      const ambient = new THREE.AmbientLight(0x1e332e, 0.9);
+      scene.add(ambient);
+
+      let tx = 0, ty = 0, px = 0, py = 0;
+      window.addEventListener("pointermove", (e) => {
+        tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      }, { passive: true });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        const t = clock.getElapsedTime();
+        px += (tx - px) * 0.045;
+        py += (ty - py) * 0.045;
+
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollRatio = window.scrollY / maxScroll;
+
+        icosa.rotation.y = (reducedMotion ? 0.4 : t * 0.28) + px * 0.55 + scrollRatio * 2.1;
+        icosa.rotation.x = (reducedMotion ? 0.25 : t * 0.16) + py * 0.38;
+        cage.rotation.y = -icosa.rotation.y * 0.55;
+        cage.rotation.z = icosa.rotation.x * 0.45;
+
+        renderer.render(scene, camera);
+        if (!reducedMotion) requestAnimationFrame(animate);
+      }
+
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        positionGroup();
+        if (reducedMotion) renderer.render(scene, camera);
+      });
+    } catch {
+      // Graceful fallback if WebGL is unavailable
+    }
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

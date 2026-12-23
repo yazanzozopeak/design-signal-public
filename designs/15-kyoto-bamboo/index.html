@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="15-kyoto-bamboo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAKE (竹) — Haruka Morimoto · Botanical Woodblock &amp; Editorial Web</title>
+  <meta name="description" content="Botanical woodblock and vertical scroll portfolio of Haruka Morimoto, landscape digital craftsman and editorial web architect in Kyoto, Japan.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --matcha: #eff0e6;
+      --paper: #f6f7f0;
+      --ink: #1a241b;
+      --ink-muted: #4d5b4e;
+      --bamboo: #4c6b48;
+      --ochre: #a87b3e;
+      --rule: rgba(26, 36, 27, 0.16);
+      --rule-strong: rgba(26, 36, 27, 0.42);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--matcha);
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.66;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    #bamboo-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Woodblock Top Bar */
+    .scroll-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(239, 240, 230, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .scroll-header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0.95rem 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .kanji-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .hanko {
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--ochre);
+      color: var(--ochre);
+      display: grid;
+      place-items: center;
+      font-family: "Shippori Mincho", serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .brand-name {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+    .scroll-nav {
+      display: flex;
+      gap: 1.85rem;
+    }
+    .scroll-nav a {
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .scroll-nav a:hover { color: var(--bamboo); }
+    .season-note {
+      font-family: "DM Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--ochre);
+      text-transform: uppercase;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 2.5rem 2.2rem 3rem;
+    }
+
+    /* Woodblock Framed Hero */
+    .woodblock-hero {
+      border: 1px solid var(--rule-strong);
+      background: rgba(246, 247, 240, 0.76);
+      backdrop-filter: blur(6px);
+      padding: 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: stretch;
+      margin-bottom: 4.5rem;
+      position: relative;
+    }
+    .woodblock-hero::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid var(--rule);
+      pointer-events: none;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.2rem;
+    }
+    .hero-kicker {
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bamboo);
+    }
+    h1 {
+      font-family: "Shippori Mincho", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.6rem, 5.8vw, 4.9rem);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+    h1 span {
+      color: var(--bamboo);
+    }
+    .hero-copy {
+      max-width: 48ch;
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+    }
+    .hero-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .btn-bamboo {
+      background: var(--ink);
+      color: var(--matcha);
+      text-decoration: none;
+      font-family: "DM Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.88rem 1.5rem;
+      transition: background-color 0.2s ease;
+    }
+    .btn-bamboo:hover { background: var(--bamboo); }
+    .wind-cue {
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* Vertical Scroll Cartouche */
+    .vertical-cartouche {
+      border-left: 1px solid var(--rule);
+      padding-left: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .tategaki {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.32em;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+    .tategaki-sub {
+      writing-mode: vertical-rl;
+      font-family: "DM Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--ochre);
+      text-transform: uppercase;
+    }
+
+    /* Framed Horizontal Triptych Projects */
+    .wood-section {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .sec-head h2 {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 500;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    }
+    .sec-tag {
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .triptych-frame {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      padding: 1.25rem;
+    }
+    .triptych-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .triptych-panel {
+      border: 1px solid var(--rule);
+      background: var(--matcha);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 390px;
+      position: relative;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .triptych-panel:hover {
+      border-color: var(--bamboo);
+      transform: translateY(-3px);
+    }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "DM Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--ochre);
+      text-transform: uppercase;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 1.5rem;
+    }
+    .panel-kanji {
+      font-family: "Shippori Mincho", serif;
+      font-size: 2.8rem;
+      color: var(--bamboo);
+      line-height: 1;
+      margin-bottom: 1.15rem;
+      opacity: 0.82;
+    }
+    .triptych-panel h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.42rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+    .triptych-panel p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+    }
+    .panel-foot {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-family: "DM Mono", monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Manifesto Band */
+    .manifesto-band {
+      margin: 4.5rem 0;
+      background: var(--ink);
+      color: var(--matcha);
+      padding: 4rem 3.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+      border: 1px solid var(--ink);
+    }
+    .manifesto-seal {
+      width: 68px;
+      height: 68px;
+      border: 1.5px solid var(--ochre);
+      color: var(--ochre);
+      display: grid;
+      place-items: center;
+      font-family: "Shippori Mincho", serif;
+      font-size: 2rem;
+    }
+    .manifesto-band blockquote {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      line-height: 1.45;
+      font-weight: 400;
+      max-width: 38ch;
+      margin-bottom: 0.9rem;
+    }
+    .manifesto-attr {
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    /* Bio & Chronicle */
+    .chronicle-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .bio-prose p {
+      color: var(--ink-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+    .bio-prose strong { color: var(--ink); font-weight: 600; }
+    .scroll-timeline {
+      border-top: 1px solid var(--rule);
+    }
+    .scroll-entry {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 1.5rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .scroll-year {
+      font-family: "DM Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--bamboo);
+    }
+    .scroll-entry h3 {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .scroll-entry p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Contact Correspondence */
+    .tea-contact {
+      border: 1px solid var(--rule-strong);
+      background: rgba(246, 247, 240, 0.85);
+      padding: 2.8rem 3rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .tea-contact h2 {
+      font-family: "Shippori Mincho", serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .tea-contact p { color: var(--ink-muted); max-width: 44ch; }
+    .tea-list {
+      list-style: none;
+      font-family: "DM Mono", monospace;
+      font-size: 0.76rem;
+    }
+    .tea-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .tea-list li:last-child { border-bottom: 0; }
+    .tea-list span { color: var(--ochre); text-transform: uppercase; }
+    .tea-list a { color: var(--ink); text-decoration: none; }
+    .tea-list a:hover { color: var(--bamboo); text-decoration: underline; }
+
+    footer.take-footer {
+      margin-top: 4rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: "DM Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 940px) {
+      .triptych-grid, .chronicle-grid, .tea-contact { grid-template-columns: 1fr; }
+      .woodblock-hero { grid-template-columns: 1fr; padding: 2.4rem 1.8rem; }
+      .vertical-cartouche {
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 1.5rem;
+        flex-direction: row;
+      }
+      .tategaki, .tategaki-sub { writing-mode: horizontal-tb; }
+      .manifesto-band { grid-template-columns: 1fr; padding: 2.6rem 2rem; gap: 1.5rem; }
+      .scroll-nav, .season-note { display: none; }
+    }
+    @media (max-width: 580px) {
+      .scroll-header-inner, main { padding-left: 1.15rem; padding-right: 1.15rem; }
+      .scroll-entry { grid-template-columns: 1fr; gap: 0.35rem; }
+      .tea-contact { padding: 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bamboo-canvas" aria-hidden="true"></canvas>
+
+  <header class="scroll-header">
+    <div class="scroll-header-inner">
+      <a class="kanji-brand" href="#top">
+        <span class="hanko" aria-hidden="true">竹</span>
+        <span class="brand-name">TAKE</span>
+      </a>
+      <nav class="scroll-nav" aria-label="Scroll sections">
+        <a href="#triptych">01 Triptych</a>
+        <a href="#manifesto">02 Manifesto</a>
+        <a href="#chronicle">03 Chronicle</a>
+        <a href="#contact">04 Studio</a>
+      </nav>
+      <span class="season-note">KYOTO · 35.0116° N</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="woodblock-hero" aria-label="Introduction">
+      <div class="hero-main">
+        <p class="hero-kicker">HARUKA MORIMOTO · LANDSCAPE DIGITAL CRAFTSMAN · KYOTO</p>
+        <h1>Flexible as <span>bamboo</span>, quiet as cedar woodblock.</h1>
+        <p class="hero-copy">Independent editorial web architect crafting slow-reading cultural journals, botanical archives, and tactile digital monographs shaped by Kyoto's seasonal intervals and woodblock print proportions.</p>
+        <div class="hero-foot">
+          <a class="btn-bamboo" href="#triptych">View Triptych Works &rarr;</a>
+          <span class="wind-cue">Sweep pointer across screen to stir the bamboo grove</span>
+        </div>
+      </div>
+
+      <aside class="vertical-cartouche" aria-label="Woodblock Vertical Seal">
+        <span class="tategaki">竹風静寂・京都製作</span>
+        <span class="tategaki-sub">EDITION XV · MMXXVI</span>
+      </aside>
+    </section>
+
+    <section id="triptych" class="wood-section" aria-labelledby="triptych-title">
+      <div class="sec-head">
+        <h2 id="triptych-title">Framed Horizontal Triptych</h2>
+        <span class="sec-tag">01 / THREE WOODBLOCK STUDIES</span>
+      </div>
+
+      <div class="triptych-frame">
+        <div class="triptych-grid">
+          <article class="triptych-panel">
+            <div>
+              <div class="panel-top">
+                <span>PANEL I · ARASHIYAMA</span>
+                <span>2025</span>
+              </div>
+              <div class="panel-kanji" aria-hidden="true">林</div>
+              <h3>Sagano Acoustic Grove</h3>
+              <p>Bilingual field-recording monograph mapping wind harmonics through Arashiyama bamboo stands across twenty-four micro-seasons, set in vertical-scroll reading rooms.</p>
+            </div>
+            <div class="panel-foot">
+              <span>Editorial Web</span>
+              <span>Web Audio · Canvas</span>
+            </div>
+          </article>
+
+          <article class="triptych-panel">
+            <div>
+              <div class="panel-top">
+                <span>PANEL II · NARA CRAFT</span>
+                <span>2024</span>
+              </div>
+              <div class="panel-kanji" aria-hidden="true">紙</div>
+              <h3>Kurotani Washi Ledger</h3>
+              <p>Archival digital catalog for an eighth-generation kozo mulberry papermaking village, documenting fiber weights, deckle textures, and conservation provenance.</p>
+            </div>
+            <div class="panel-foot">
+              <span>Digital Archive</span>
+              <span>Craft · Typography</span>
+            </div>
+          </article>
+
+          <article class="triptych-panel">
+            <div>
+              <div class="panel-top">
+                <span>PANEL III · UJI TEA</span>
+                <span>2024</span>
+              </div>
+              <div class="panel-kanji" aria-hidden="true">茶</div>
+              <h3>Ippodo Harvest Almanac</h3>
+              <p>Seasonal publication pairing stone-mill cultivar notes with botanical woodcut illustrations and calm, distraction-free tea preparation timers.</p>
+            </div>
+            <div class="panel-foot">
+              <span>Publication</span>
+              <span>Art Direction</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto" class="manifesto-band" aria-label="Design Manifesto">
+      <div class="manifesto-seal" aria-hidden="true">竹</div>
+      <div>
+        <blockquote>&ldquo;An interface should yield to wind like a green culm — rooted in structural discipline, hollow of excess, and unhurried in every transition.&rdquo;</blockquote>
+        <p class="manifesto-attr">HARUKA MORIMOTO · STUDIO TAKE MANIFESTO · KYOTO</p>
+      </div>
+    </section>
+
+    <section id="chronicle" class="wood-section" aria-labelledby="chronicle-title">
+      <div class="sec-head">
+        <h2 id="chronicle-title">Studio Chronicle</h2>
+        <span class="sec-tag">02 / PRACTICE &amp; LINEAGE</span>
+      </div>
+      <div class="chronicle-grid">
+        <div class="bio-prose">
+          <p><strong>Haruka Morimoto</strong> trained in visual communication at Kyoto City University of Arts before working with independent bookbinders and museums across Kansai and Tokyo.</p>
+          <p>In 2020 she established Studio Take in Sakyo Ward, focusing on lightweight, long-lived web editions that honor Japanese spatial interval (<em>ma</em>) and botanical illustration traditions.</p>
+        </div>
+        <div class="scroll-timeline">
+          <div class="scroll-entry">
+            <span class="scroll-year">2020 — NOW</span>
+            <div>
+              <h3>Founder &amp; Web Architect, Studio Take (Kyoto)</h3>
+              <p>Cultural archives, museum monographs, and craft-focused digital flagships.</p>
+            </div>
+          </div>
+          <div class="scroll-entry">
+            <span class="scroll-year">2017 — 2020</span>
+            <div>
+              <h3>Senior Editorial Designer, Shinkenchiku Digital</h3>
+              <p>Tokyo · Designed bilingual architectural journals and retrospective exhibition microsites.</p>
+            </div>
+          </div>
+          <div class="scroll-entry">
+            <span class="scroll-year">2014 — 2017</span>
+            <div>
+              <h3>Print &amp; Interaction Designer, Kamogawa Press</h3>
+              <p>Kyoto · Produced woodblock-proportioned art catalogues and companion web essays.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wood-section" aria-labelledby="contact-title">
+      <div class="tea-contact">
+        <div>
+          <h2 id="contact-title">Correspondence &amp; Commissions</h2>
+          <p>Welcoming cultural institutions, craft ateliers, publishers, and botanical gardens seeking calm, enduring digital publications.</p>
+        </div>
+        <ul class="tea-list">
+          <li><span>Electronic Mail</span><a href="mailto:haruka@take-kyoto.jp">haruka@take-kyoto.jp</a></li>
+          <li><span>Atelier</span><span>Sakyo-ku, Kyoto 606-8344</span></li>
+          <li><span>Languages</span><span>Japanese · English</span></li>
+          <li><span>Availability</span><span>Autumn 2026</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="take-footer">
+      <span>TAKE (竹) · EDITION XV · HARUKA MORIMOTO</span>
+      <span>KYOTO WOODBLOCK &amp; BOTANICAL SCROLL</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // Canvas 2D swaying minimalist bamboo stalks bending with mouse wind velocity
+      const canvas = document.getElementById("bamboo-canvas");
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let width = 0, height = 0, dpr = 1;
+      let lastX = null;
+      let windTarget = 0;
+      let wind = 0;
+
+      const stalks = [
+        { xFrac: 0.05, width: 8, segments: 7, alpha: 0.16, phase: 0.2, lean: 0.1 },
+        { xFrac: 0.095, width: 5, segments: 6, alpha: 0.12, phase: 1.5, lean: -0.05 },
+        { xFrac: 0.89, width: 6, segments: 7, alpha: 0.13, phase: 2.3, lean: 0.08 },
+        { xFrac: 0.935, width: 10, segments: 8, alpha: 0.18, phase: 0.9, lean: -0.04 },
+        { xFrac: 0.97, width: 5, segments: 6, alpha: 0.11, phase: 3.1, lean: 0.06 }
+      ];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        if (lastX !== null) {
+          const vx = (e.clientX - lastX) * 0.65;
+          windTarget = Math.max(-75, Math.min(75, windTarget + vx * 0.45));
+        }
+        lastX = e.clientX;
+      }, { passive: true });
+
+      function drawLeaf(x, y, angle, size, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(size * 0.48, -size * 0.22, size, 0);
+        ctx.quadraticCurveTo(size * 0.48, size * 0.22, 0, 0);
+        ctx.fillStyle = `rgba(76, 107, 72, ${alpha.toFixed(3)})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStalk(s, t) {
+        const baseX = s.xFrac * width;
+        const baseY = height + 10;
+        const totalH = height * 1.04;
+        const segH = totalH / s.segments;
+        const breeze = reducedMotion ? 0 : Math.sin(t * 0.0011 + s.phase) * 14;
+        const bendTotal = breeze + wind + s.lean * 22;
+
+        let prevX = baseX;
+        let prevY = baseY;
+
+        for (let i = 1; i <= s.segments; i++) {
+          const ratio = i / s.segments;
+          const nextX = baseX + bendTotal * ratio * ratio;
+          const nextY = baseY - segH * i;
+          const thickness = s.width * (1 - ratio * 0.45);
+
+          // Bamboo culm segment
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+          ctx.lineTo(nextX, nextY);
+          ctx.strokeStyle = `rgba(76, 107, 72, ${s.alpha.toFixed(3)})`;
+          ctx.lineWidth = thickness;
+          ctx.lineCap = "butt";
+          ctx.stroke();
+
+          // Bamboo node ring
+          ctx.beginPath();
+          ctx.moveTo(nextX - thickness * 0.72, nextY);
+          ctx.lineTo(nextX + thickness * 0.72, nextY);
+          ctx.strokeStyle = `rgba(26, 36, 27, ${(s.alpha * 1.25).toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          // Sparse woodblock leaves on upper nodes
+          if (i >= 3) {
+            const side = i % 2 === 0 ? 1 : -1;
+            const leafAngle = (side > 0 ? -0.42 : Math.PI + 0.42) + (bendTotal * 0.004);
+            drawLeaf(nextX, nextY, leafAngle, 26 + s.width * 1.4, s.alpha * 1.15);
+            drawLeaf(nextX, nextY + 3, leafAngle + side * 0.34, 19 + s.width, s.alpha * 0.9);
+          }
+
+          prevX = nextX;
+          prevY = nextY;
+        }
+      }
+
+      function render(t) {
+        ctx.clearRect(0, 0, width, height);
+        wind += (windTarget - wind) * 0.06;
+        windTarget *= 0.94;
+
+        for (const s of stalks) drawStalk(s, t);
+        if (!reducedMotion) requestAnimationFrame(render);
+      }
+
+      resize();
+      render(0);
+      window.addEventListener("resize", () => { resize(); if (reducedMotion) render(0); });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

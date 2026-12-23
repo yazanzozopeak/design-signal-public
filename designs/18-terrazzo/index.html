@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="18-terrazzo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERRAZZO — Studio Cortile · Mediterranean Architecture & Material Systems</title>
+  <meta name="description" content="Studio Cortile is a Mediterranean architectural and tactile digital practice based in Milan and Palermo." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --slab: #ebe4d9;
+      --slab-light: #faf7f2;
+      --espresso: #231f1c;
+      --espresso-muted: rgba(35, 31, 28, 0.68);
+      --border: rgba(35, 31, 28, 0.14);
+      --terracotta: #c75b39;
+      --sage: #637a65;
+      --ochre: #d4a24c;
+      --accent: #c75b39;
+      --font-display: "DM Serif Display", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--espresso);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--espresso);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-loc {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--espresso-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Moodboard */
+    .hero {
+      padding: 64px 0 56px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--slab-light);
+      border: 1px solid var(--border);
+      padding: 42px 38px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 22px;
+      color: var(--espresso);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--espresso-muted);
+      max-width: 48ch;
+      margin-bottom: 32px;
+    }
+
+    /* Material Swatch Selector */
+    .swatch-panel {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .swatch-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso-muted);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .swatch-btn {
+      text-align: left;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--espresso);
+      background: var(--slab-light);
+    }
+
+    .swatch-chip {
+      display: block;
+      width: 100%;
+      height: 28px;
+      margin-bottom: 8px;
+    }
+
+    .swatch-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .swatch-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--espresso-muted);
+    }
+
+    /* Terrazzo Slab Canvas Card */
+    .terrazzo-slab-card {
+      background: var(--slab);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .canvas-frame {
+      position: relative;
+      flex-grow: 1;
+      min-height: 360px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #ece5da;
+    }
+
+    #terrazzo-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slab-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 16px;
+    }
+
+    .slab-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--espresso-muted);
+    }
+
+    .cast-btn {
+      padding: 10px 18px;
+      background: var(--espresso);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .cast-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Section Structure */
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--espresso-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Stone Slab Project Cards */
+    .slab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-slab {
+      background: var(--slab-light);
+      border: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-slab:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .slab-bar {
+      height: 8px;
+      width: 56px;
+      margin-bottom: 22px;
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--espresso-muted);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .project-desc {
+      font-size: 15px;
+      color: var(--espresso-muted);
+      margin-bottom: 24px;
+    }
+
+    .project-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .spec-k {
+      display: block;
+      color: var(--espresso-muted);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .spec-v {
+      font-weight: 500;
+      color: var(--espresso);
+    }
+
+    /* Studio Practice & Timeline */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .practice-card {
+      background: var(--slab);
+      border: 1px solid var(--border);
+      padding: 34px;
+    }
+
+    .practice-card h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .practice-card p {
+      font-size: 15px;
+      color: var(--espresso-muted);
+      margin-bottom: 16px;
+    }
+
+    .milestone-list {
+      list-style: none;
+    }
+
+    .milestone-item {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .milestone-item:first-child { padding-top: 0; }
+    .milestone-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .milestone-year {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .milestone-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .milestone-detail {
+      font-size: 13px;
+      color: var(--espresso-muted);
+    }
+
+    /* Contact Band */
+    .contact-slab {
+      background: var(--espresso);
+      color: var(--bg);
+      padding: 52px 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .contact-slab h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .contact-slab p {
+      color: rgba(244, 239, 232, 0.76);
+      max-width: 46ch;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .contact-details a {
+      color: var(--ochre);
+      border-bottom: 1px solid rgba(212, 162, 76, 0.35);
+      padding-bottom: 4px;
+      width: fit-content;
+    }
+
+    .contact-details a:hover {
+      color: var(--bg);
+      border-color: var(--bg);
+    }
+
+    .site-footer {
+      padding: 28px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--espresso-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .slab-grid, .practice-grid, .contact-slab {
+        grid-template-columns: 1fr;
+      }
+      .swatch-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-copy {
+        padding: 28px 24px;
+      }
+      .canvas-frame {
+        min-height: 300px;
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .site-footer {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .project-slab, .swatch-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-name">Studio Cortile</span>
+        <span class="brand-loc">Milan · Palermo</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#works">Works</a>
+        <a href="#practice">Practice</a>
+        <a href="#contact">Inquiries</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Mediterranean Architectural Studio · Est. 2019</p>
+          <h1 id="hero-title">Spaces shaped in <em>lime, stone</em> &amp; afternoon light.</h1>
+          <p class="hero-lead">
+            Founded by architects Matteo Bellini and Elena Costa, Studio Cortile crafts residential courtyards, hospitality pavilions, and bespoke mineral surfaces rooted in Southern Italian craft.
+          </p>
+        </div>
+
+        <div class="swatch-panel">
+          <div class="swatch-header">
+            <span>Material Sample Library</span>
+            <span id="active-swatch-label">Cotto Siciliano · #C75B39</span>
+          </div>
+          <div class="swatch-grid" role="group" aria-label="Select architectural material swatch">
+            <button type="button" class="swatch-btn active" data-palette="terracotta" data-accent="#c75b39" data-label="Cotto Siciliano · #C75B39">
+              <span class="swatch-chip" style="background:#c75b39;"></span>
+              <span class="swatch-name">Cotto</span>
+              <span class="swatch-code">TC-01</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="sage" data-accent="#637a65" data-label="Verde Alpi · #637A65">
+              <span class="swatch-chip" style="background:#637a65;"></span>
+              <span class="swatch-name">Verde Alpi</span>
+              <span class="swatch-code">SG-04</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="ochre" data-accent="#d4a24c" data-label="Ocra di Siena · #D4A24C">
+              <span class="swatch-chip" style="background:#d4a24c;"></span>
+              <span class="swatch-name">Ocra Siena</span>
+              <span class="swatch-code">OC-07</span>
+            </button>
+            <button type="button" class="swatch-btn" data-palette="espresso" data-accent="#231f1c" data-label="Basalto Etna · #231F1C">
+              <span class="swatch-chip" style="background:#231f1c;"></span>
+              <span class="swatch-name">Basalto</span>
+              <span class="swatch-code">BS-12</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="terrazzo-slab-card">
+        <div class="canvas-frame">
+          <canvas id="terrazzo-canvas" aria-label="Procedural Mediterranean terrazzo stone aggregate sample"></canvas>
+        </div>
+        <div class="slab-controls">
+          <div class="slab-meta" id="slab-seed-readout">CAST #0418 · TRAVERTINE BINDER · 190 AGGREGATES</div>
+          <button type="button" class="cast-btn" id="regenerate-btn">Cast New Slab</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section" aria-labelledby="works-heading">
+      <div class="section-header">
+        <h2 id="works-heading" class="section-title">Selected Spatial Works</h2>
+        <span class="section-note">2021 — 2026 · Built &amp; Monograph</span>
+      </div>
+
+      <div class="slab-grid">
+        <article class="project-slab">
+          <div>
+            <div class="slab-bar" style="background: var(--terracotta);"></div>
+            <div class="project-index">01 / RESIDENTIAL PAVILION</div>
+            <h3 class="project-title">Casa Baglio, Noto</h3>
+            <p class="project-desc">
+              Restoration of a nineteenth-century limestone olive press into a wind-cooled summer residence organized around a sunken terracotta courtyard and monolithic cistern bench.
+            </p>
+          </div>
+          <div class="project-specs">
+            <div><span class="spec-k">Area</span><span class="spec-v">340 m²</span></div>
+            <div><span class="spec-k">Aggregate</span><span class="spec-v">Caltagirone Clay</span></div>
+            <div><span class="spec-k">Year</span><span class="spec-v">2026</span></div>
+          </div>
+        </article>
+
+        <article class="project-slab">
+          <div>
+            <div class="slab-bar" style="background: var(--sage);"></div>
+            <div class="project-index">02 / CULTURAL GALLERY</div>
+            <h3 class="project-title">Fondazione Pietra, Milan</h3>
+            <p class="project-desc">
+              Adaptive reuse of a former printing foundry in Porta Romana featuring hand-troweled lime walls, Verde Alpi terrazzo plinths, and north-facing clerestory baffles.
+            </p>
+          </div>
+          <div class="project-specs">
+            <div><span class="spec-k">Area</span><span class="spec-v">610 m²</span></div>
+            <div><span class="spec-k">Aggregate</span><span class="spec-v">Verde Alpi Marble</span></div>
+            <div><span class="spec-k">Year</span><span class="spec-v">2025</span></div>
+          </div>
+        </article>
+
+        <article class="project-slab">
+          <div>
+            <div class="slab-bar" style="background: var(--ochre);"></div>
+            <div class="project-index">03 / HOSPITALITY</div>
+            <h3 class="project-title">Albergo Marechiaro, Salina</h3>
+            <p class="project-desc">
+              Twelve-room coastal retreat built with local volcanic tuff and ochre lime-wash, pairing shaded loggias with cast-in-place terrazzo washbasins and woven chestnut shutters.
+            </p>
+          </div>
+          <div class="project-specs">
+            <div><span class="spec-k">Area</span><span class="spec-v">890 m²</span></div>
+            <div><span class="spec-k">Aggregate</span><span class="spec-v">Giallo Siena</span></div>
+            <div><span class="spec-k">Year</span><span class="spec-v">2024</span></div>
+          </div>
+        </article>
+
+        <article class="project-slab">
+          <div>
+            <div class="slab-bar" style="background: var(--espresso);"></div>
+            <div class="project-index">04 / MATERIAL SYSTEM</div>
+            <h3 class="project-title">Archivio Terrazzo Monograph</h3>
+            <p class="project-desc">
+              Bespoke digital material index and physical sample box documenting forty-eight reclaimed quarry stone blends for European interior architects and conservation studios.
+            </p>
+          </div>
+          <div class="project-specs">
+            <div><span class="spec-k">Editions</span><span class="spec-v">48 Blends</span></div>
+            <div><span class="spec-k">Aggregate</span><span class="spec-v">Reclaimed Basalt</span></div>
+            <div><span class="spec-k">Year</span><span class="spec-v">2023</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" class="section" aria-labelledby="practice-heading">
+      <div class="section-header">
+        <h2 id="practice-heading" class="section-title">Practice &amp; Lineage</h2>
+        <span class="section-note">Material-First Architecture</span>
+      </div>
+
+      <div class="practice-grid">
+        <div class="practice-card">
+          <h3>Tactile Permanence</h3>
+          <p>
+            Every commission begins in the quarry and the kiln. Before drawing a floor plan, we assemble a physical tray of local stone dust, fired clay shards, and mineral pigments that govern how the building ages under Mediterranean sun and salt air.
+          </p>
+          <p>
+            Our studio operates across architectural design, custom furniture casting, and tactile digital archives for cultural institutions.
+          </p>
+        </div>
+
+        <div class="practice-card">
+          <h3>Studio Chronicle</h3>
+          <ol class="milestone-list">
+            <li class="milestone-item">
+              <span class="milestone-year">2026</span>
+              <div>
+                <div class="milestone-title">Palermo Material Workshop Opened</div>
+                <div class="milestone-detail">In-house terrazzo casting bench and quarry archive in Kalsa district.</div>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">2024</span>
+              <div>
+                <div class="milestone-title">Premio Architettura Mediterranea</div>
+                <div class="milestone-detail">Shortlisted for Albergo Marechiaro passive thermal courtyard design.</div>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">2021</span>
+              <div>
+                <div class="milestone-title">Venice Architecture Biennale Collateral</div>
+                <div class="milestone-detail">Exhibited twelve cast-lime thermal wall prototypes at Arsenale Nord.</div>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <span class="milestone-year">2019</span>
+              <div>
+                <div class="milestone-title">Studio Cortile Founded in Milan</div>
+                <div class="milestone-detail">Established by Matteo Bellini (Politecnico di Milano) &amp; Elena Costa (IUAV Venice).</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="contact-slab">
+        <div>
+          <h2 id="contact-heading">Commission a space or request a stone sample tray.</h2>
+          <p>
+            We take on four architectural and spatial identity commissions per year across Italy, Spain, Greece, and Northern Europe.
+          </p>
+        </div>
+        <div class="contact-details">
+          <a href="mailto:ciao@studiocortile.it">ciao@studiocortile.it</a>
+          <span>Via Solferino 18, 20121 Milano</span>
+          <span>Via Alloro 64, 90133 Palermo</span>
+          <span>+39 02 8941 2033</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 STUDIO CORTILE · TERRAZZO EDITION XVIII</span>
+    <span>ALL AGGREGATES GENERATED PROCEDURALLY</span>
+  </footer>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("terrazzo-canvas");
+      const regenBtn = document.getElementById("regenerate-btn");
+      const seedReadout = document.getElementById("slab-seed-readout");
+      const swatchBtns = document.querySelectorAll(".swatch-btn");
+      const activeSwatchLabel = document.getElementById("active-swatch-label");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let currentPaletteKey = "terracotta";
+      let seed = 418;
+
+      const PALETTES = {
+        terracotta: {
+          binder: "#efe8dc",
+          chips: [
+            { color: "#c75b39", weight: 0.34 },
+            { color: "#d4a24c", weight: 0.2 },
+            { color: "#637a65", weight: 0.14 },
+            { color: "#231f1c", weight: 0.14 },
+            { color: "#d7c9b6", weight: 0.18 }
+          ]
+        },
+        sage: {
+          binder: "#eceae1",
+          chips: [
+            { color: "#637a65", weight: 0.38 },
+            { color: "#3d4f3f", weight: 0.16 },
+            { color: "#d4a24c", weight: 0.14 },
+            { color: "#c75b39", weight: 0.12 },
+            { color: "#d8d1c4", weight: 0.2 }
+          ]
+        },
+        ochre: {
+          binder: "#f3ece0",
+          chips: [
+            { color: "#d4a24c", weight: 0.38 },
+            { color: "#c75b39", weight: 0.2 },
+            { color: "#8f6a32", weight: 0.14 },
+            { color: "#231f1c", weight: 0.12 },
+            { color: "#ded4c3", weight: 0.16 }
+          ]
+        },
+        espresso: {
+          binder: "#e8e2d8",
+          chips: [
+            { color: "#231f1c", weight: 0.34 },
+            { color: "#574e47", weight: 0.22 },
+            { color: "#c75b39", weight: 0.16 },
+            { color: "#d4a24c", weight: 0.12 },
+            { color: "#cfc6b8", weight: 0.16 }
+          ]
+        }
+      };
+
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function pickColor(rand, chips) {
+        const r = rand();
+        let acc = 0;
+        for (const c of chips) {
+          acc += c.weight;
+          if (r <= acc) return c.color;
+        }
+        return chips[0].color;
+      }
+
+      function drawTerrazzo() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(280, Math.round(rect.width));
+        const h = Math.max(300, Math.round(rect.height));
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const pal = PALETTES[currentPaletteKey];
+        const rand = mulberry32(seed);
+
+        // Travertine lime binder base
+        ctx.fillStyle = pal.binder;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle mineral grain
+        for (let i = 0; i < 650; i++) {
+          const gx = rand() * w;
+          const gy = rand() * h;
+          const gr = 0.5 + rand() * 1.4;
+          ctx.fillStyle = rand() > 0.5 ? "rgba(35,31,28,0.06)" : "rgba(255,255,255,0.28)";
+          ctx.beginPath();
+          ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Polygonal stone aggregates (large -> medium -> fine)
+        const count = 190;
+        for (let i = 0; i < count; i++) {
+          const cx = rand() * w;
+          const cy = rand() * h;
+          const tier = rand();
+          const radius = tier < 0.14 ? 18 + rand() * 20 : tier < 0.48 ? 8 + rand() * 11 : 3 + rand() * 5;
+          const sides = 4 + Math.floor(rand() * 4);
+          const rot = rand() * Math.PI * 2;
+
+          ctx.beginPath();
+          for (let s = 0; s < sides; s++) {
+            const ang = rot + (s / sides) * Math.PI * 2 + (rand() - 0.5) * 0.45;
+            const r = radius * (0.62 + rand() * 0.52);
+            const px = cx + Math.cos(ang) * r;
+            const py = cy + Math.sin(ang) * r;
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = pickColor(rand, pal.chips);
+          ctx.fill();
+
+          // Subtle bevel edge on larger marble pieces
+          if (radius > 13) {
+            ctx.strokeStyle = "rgba(35, 31, 28, 0.08)";
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        seedReadout.textContent = `CAST #${String(seed).padStart(4, "0")} · ${currentPaletteKey.toUpperCase()} MIX · ${count} AGGREGATES`;
+      }
+
+      regenBtn.addEventListener("click", () => {
+        seed = Math.floor(100 + Math.random() * 8900);
+        drawTerrazzo();
+      });
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          swatchBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentPaletteKey = btn.dataset.palette;
+          document.documentElement.style.setProperty("--accent", btn.dataset.accent);
+          activeSwatchLabel.textContent = btn.dataset.label;
+          drawTerrazzo();
+        });
+      });
+
+      window.addEventListener("resize", drawTerrazzo);
+      drawTerrazzo();
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

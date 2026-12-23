@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="38-basalt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BASALT — Halldór Jónsson | Volcanic Architecture &amp; Spatial Form</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --basalt: #111112;
+      --ash: #242426;
+      --ash-deep: #19191b;
+      --chalk: #f0efec;
+      --chalk-dim: #9e9d99;
+      --ember: #e0522b;
+      --line: rgba(240, 239, 236, 0.12);
+      --display: 'Unbounded', sans-serif;
+      --sans: 'Instrument Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--basalt);
+      color: var(--chalk);
+      font-family: var(--sans);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--basalt);
+      color: var(--chalk);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Monolithic Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 17, 18, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-slash {
+      color: var(--ember);
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .brand-name {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--chalk-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .site-nav a {
+      color: var(--chalk-dim);
+      transition: color 180ms ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--ember);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Sculptural Hero */
+    .hero {
+      padding: 56px 0 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-block {
+      background: var(--ash-deep);
+      border: 1px solid var(--line);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+    }
+
+    .geo-stamp {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--chalk-dim);
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .geo-stamp strong {
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 5.2vw, 4.9rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--chalk);
+    }
+
+    h1 span {
+      color: var(--ember);
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--chalk-dim);
+      max-width: 520px;
+      line-height: 1.72;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      font-family: var(--mono);
+    }
+
+    .hero-stats span {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--chalk-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .hero-stats strong {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--chalk);
+    }
+
+    /* Three.js Volcanic Dodecahedron Stage */
+    .monolith-stage {
+      position: relative;
+      background: var(--ash);
+      border: 1px solid var(--line);
+      min-height: 460px;
+      overflow: hidden;
+      clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px);
+    }
+
+    #basaltCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-overlay-top {
+      position: absolute;
+      top: 18px;
+      left: 34px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--chalk-dim);
+      pointer-events: none;
+    }
+
+    .stage-overlay-top strong {
+      color: var(--ember);
+      font-weight: 500;
+    }
+
+    .stage-overlay-bottom {
+      position: absolute;
+      bottom: 18px;
+      left: 22px;
+      right: 34px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--chalk-dim);
+      pointer-events: none;
+    }
+
+    /* Sections */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .section-index {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ember);
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .section-desc {
+      max-width: 360px;
+      font-size: 0.92rem;
+      color: var(--chalk-dim);
+    }
+
+    /* Architectural Stone Blocks */
+    .stone-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .stone-card {
+      background: var(--ash-deep);
+      border: 1px solid var(--line);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+      transition: background-color 220ms ease, transform 240ms ease;
+    }
+
+    .stone-card:hover {
+      background: var(--ash);
+      transform: translateY(-4px);
+    }
+
+    .stone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    .ember-num {
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ember);
+      line-height: 1;
+    }
+
+    .stone-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--chalk-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .stone-title {
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.18;
+      text-transform: uppercase;
+    }
+
+    .stone-text {
+      font-size: 0.94rem;
+      color: var(--chalk-dim);
+      line-height: 1.7;
+    }
+
+    .stone-specs {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--chalk);
+    }
+
+    /* Practice & Chronology */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .architect-note {
+      background: var(--ash-deep);
+      border: 1px solid var(--line);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+    }
+
+    .architect-note p {
+      font-size: 0.96rem;
+      color: var(--chalk-dim);
+      line-height: 1.78;
+    }
+
+    .material-bars {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+
+    .material-bars span {
+      display: block;
+      color: var(--ember);
+      font-size: 0.64rem;
+      margin-bottom: 3px;
+    }
+
+    .chronology {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .chronology li {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) 120px;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .ch-year {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    .ch-title {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .ch-sub {
+      font-size: 0.88rem;
+      color: var(--chalk-dim);
+    }
+
+    .ch-loc {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--chalk-dim);
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    /* Contact */
+    .contact-block {
+      padding: 80px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .contact-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.04;
+      margin-bottom: 24px;
+    }
+
+    .ember-btn {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: var(--ember);
+      color: var(--basalt);
+      padding: 15px 26px;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .ember-btn:hover {
+      background: var(--chalk);
+      color: var(--basalt);
+    }
+
+    .office-meta {
+      background: var(--ash-deep);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--chalk-dim);
+    }
+
+    .office-meta strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--chalk);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .site-footer {
+      max-width: 1360px;
+      margin: 24px auto 0;
+      padding: 20px 32px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--chalk-dim);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .stone-grid,
+      .practice-grid,
+      .contact-block {
+        grid-template-columns: 1fr;
+      }
+      .monolith-stage {
+        min-height: 360px;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner,
+      main,
+      .site-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .brand-name {
+        display: none;
+      }
+      .hero-block {
+        padding: 24px;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .chronology li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .ch-loc {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title">BASALT</span>
+        <span class="brand-slash">/</span>
+        <span class="brand-name">HALLDÓR JÓNSSON ARCHITECTS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#monoliths">Works</a>
+        <a href="#practice">Practice</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Architectural practice overview and interactive volcanic sculpture">
+      <div class="hero-block">
+        <div class="geo-stamp">
+          <span>64.1466° N · 21.9426° W</span>
+          <strong>EDITION 38 · BASALT</strong>
+        </div>
+        <h1>Carved from <span>volcanic</span> mass and shadow.</h1>
+        <p class="hero-lead">
+          Halldór Jónsson is an Icelandic structural architect crafting monolithic civic shelters, geothermal bathhouses, and cast-basalt cultural pavilions across the North Atlantic and Central Europe.
+        </p>
+        <div class="hero-stats">
+          <div>
+            <span>BUILT WORKS</span>
+            <strong>19</strong>
+          </div>
+          <div>
+            <span>PRIMARY STONE</span>
+            <strong>COLUMNAR</strong>
+          </div>
+          <div>
+            <span>STUDIOS</span>
+            <strong>RVK / BER</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="monolith-stage">
+        <canvas id="basaltCanvas" aria-label="Interactive Three.js rotating volcanic dodecahedron lit by a moving magma ember light"></canvas>
+        <div class="stage-overlay-top">
+          <span>GEOMETRY // DODECAHEDRON-12</span>
+          <strong>MAGMA POINT LIGHT · 1180°C</strong>
+        </div>
+        <div class="stage-overlay-bottom">
+          <span>THREE.JS R170 · FLAT-SHADED BASALT</span>
+          <span>POINTER ORBITS EMBER</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="monoliths" aria-labelledby="monoliths-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 // BUILT &amp; IN PROGRESS</span>
+          <h2 id="monoliths-heading">Monolithic Works</h2>
+        </div>
+        <p class="section-desc">
+          Structures engineered for sub-arctic wind loads, raw concrete honesty, and geothermal permanence.
+        </p>
+      </div>
+
+      <div class="stone-grid">
+        <article class="stone-card">
+          <div class="stone-top">
+            <span class="ember-num">01</span>
+            <span class="stone-meta">REYKJANES · 2026</span>
+          </div>
+          <h3 class="stone-title">Eldhraun Geothermal Pavilion</h3>
+          <p class="stone-text">
+            A 1,400 m² cantilevered black-concrete bathhouse anchored directly into a basalt lava ridge. Narrow zenithal slits channel low winter sun across steaming mineral pools.
+          </p>
+          <div class="stone-specs">
+            <span>BASALT AGGREGATE</span>
+            <span>1,400 M²</span>
+            <span>COMPLETED</span>
+          </div>
+        </article>
+
+        <article class="stone-card">
+          <div class="stone-top">
+            <span class="ember-num">02</span>
+            <span class="stone-meta">BERLIN · 2025</span>
+          </div>
+          <h3 class="stone-title">Klangbunker Acoustic Archive</h3>
+          <p class="stone-text">
+            Adaptive reuse of a brutalist electrical substation into a subterranean sound-art hall using faceted volcanic tuff baffles to absorb low-frequency resonance.
+          </p>
+          <div class="stone-specs">
+            <span>VOLCANIC TUFF</span>
+            <span>2,850 M²</span>
+            <span>EU MIES NOMINEE</span>
+          </div>
+        </article>
+
+        <article class="stone-card">
+          <div class="stone-top">
+            <span class="ember-num">03</span>
+            <span class="stone-meta">VÍK Í MÝRDAL · 2024</span>
+          </div>
+          <h3 class="stone-title">Black Sand Coastal Observatory</h3>
+          <p class="stone-text">
+            Storm-rated public wind shelter and glaciological monitoring tower shaped with 35-degree chamfered walls to deflect North Atlantic gale gusts.
+          </p>
+          <div class="stone-specs">
+            <span>WEATHERED STEEL</span>
+            <span>420 M²</span>
+            <span>BUILT</span>
+          </div>
+        </article>
+
+        <article class="stone-card">
+          <div class="stone-top">
+            <span class="ember-num">04</span>
+            <span class="stone-meta">OSLO · 2024</span>
+          </div>
+          <h3 class="stone-title">Nordmarka Quarry Chapel</h3>
+          <p class="stone-text">
+            Unheated ceremonial hall cut into a decommissioned stone quarry, pairing dry-stacked dark granite piers with a single bronze-framed skylight.
+          </p>
+          <div class="stone-specs">
+            <span>DRY-STACKED STONE</span>
+            <span>680 M²</span>
+            <span>NORDIC PRIZE</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="practice" aria-labelledby="practice-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 // PRACTICE &amp; RECORD</span>
+          <h2 id="practice-heading">Geological Method</h2>
+        </div>
+        <p class="section-desc">
+          Architecture treated as an extension of local bedrock rather than an applied facade.
+        </p>
+      </div>
+
+      <div class="practice-grid">
+        <div class="architect-note">
+          <p>
+            Trained at the Royal Danish Academy in Copenhagen and ETH Zurich, Halldór Jónsson founded BASALT in 2018 to investigate heavy thermal mass, volcanic aggregate concrete, and low-energy passive resilience in extreme climates.
+          </p>
+          <div class="material-bars">
+            <div><span>STRUCTURAL</span>Cast Basalt Concrete</div>
+            <div><span>THERMAL</span>Geothermal Hydronics</div>
+            <div><span>ACOUSTIC</span>Porous Lava Tuff</div>
+            <div><span>DETAILING</span>Raw Patinated Bronze</div>
+          </div>
+        </div>
+
+        <ol class="chronology">
+          <li>
+            <span class="ch-year">2026</span>
+            <div>
+              <div class="ch-title">Venice Architecture Biennale — Nordic Collateral</div>
+              <div class="ch-sub">Installation: Pressure, Cooling, Mass</div>
+            </div>
+            <span class="ch-loc">Venice</span>
+          </li>
+          <li>
+            <span class="ch-year">2024</span>
+            <div>
+              <div class="ch-title">Visiting Professor of Tectonics</div>
+              <div class="ch-sub">Universität der Künste (UdK)</div>
+            </div>
+            <span class="ch-loc">Berlin</span>
+          </li>
+          <li>
+            <span class="ch-year">2021</span>
+            <div>
+              <div class="ch-title">Icelandic Design Award — Architecture</div>
+              <div class="ch-sub">Húsavík Marine Research Station</div>
+            </div>
+            <span class="ch-loc">Reykjavík</span>
+          </li>
+          <li>
+            <span class="ch-year">2018</span>
+            <div>
+              <div class="ch-title">Founded BASALT Architects</div>
+              <div class="ch-sub">Independent Civic &amp; Cultural Practice</div>
+            </div>
+            <span class="ch-loc">Reykjavík</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact-block" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <span class="section-index">03 // COMMISSIONS</span>
+        <h2 class="contact-title" id="contact-heading">Cultural, civic, and site-specific architectural inquiries.</h2>
+        <a class="ember-btn" href="mailto:studio@basalt-jonsson.is">STUDIO@BASALT-JONSSON.IS</a>
+      </div>
+      <div class="office-meta">
+        <div>
+          <strong>Reykjavík</strong>
+          Grandagarður 16<br>
+          101 Reykjavík, Iceland
+        </div>
+        <div>
+          <strong>Berlin</strong>
+          Linienstraße 142<br>
+          10115 Berlin, Germany
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 BASALT — HALLDÓR JÓNSSON</span>
+    <span>EDITION 38 · VOLCANIC BRUTAL DARK</span>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    const canvas = document.getElementById('basaltCanvas');
+    const container = canvas.parentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0, 5.2);
+
+    // Low-poly volcanic basalt dodecahedron
+    const geometry = new THREE.DodecahedronGeometry(1.68, 0);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0x1b1b1e,
+      roughness: 0.78,
+      metalness: 0.18,
+      flatShading: true
+    });
+    const monolith = new THREE.Mesh(geometry, material);
+    scene.add(monolith);
+
+    // Sharp facet edges in subtle ash-chalk
+    const edges = new THREE.EdgesGeometry(geometry);
+    const edgeMat = new THREE.LineBasicMaterial({
+      color: 0xf0efec,
+      transparent: true,
+      opacity: 0.14
+    });
+    const edgeLines = new THREE.LineSegments(edges, edgeMat);
+    monolith.add(edgeLines);
+
+    // Subtle ambient + cool rim light
+    scene.add(new THREE.AmbientLight(0x2d2d32, 0.9));
+
+    const rimLight = new THREE.DirectionalLight(0xd8d6d0, 0.65);
+    rimLight.position.set(-4, 4, 3);
+    scene.add(rimLight);
+
+    // Moving magma-ember point light
+    const emberLight = new THREE.PointLight(0xe0522b, 22, 14, 1.5);
+    emberLight.position.set(2.4, 1.2, 2.6);
+    scene.add(emberLight);
+
+    // Small glowing ember core indicator
+    const emberMarker = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.08, 0),
+      new THREE.MeshBasicMaterial({ color: 0xe0522b })
+    );
+    scene.add(emberMarker);
+
+    let pointerX = 0;
+    let pointerY = 0;
+
+    container.addEventListener('pointermove', (e) => {
+      const rect = container.getBoundingClientRect();
+      pointerX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    });
+
+    function resize() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    const clock = new THREE.Clock();
+
+    function renderFrame() {
+      const t = clock.getElapsedTime();
+
+      if (!reducedMotion) {
+        monolith.rotation.y = t * 0.24 + pointerX * 0.45;
+        monolith.rotation.x = t * 0.14 - pointerY * 0.35;
+
+        const angle = t * 0.75 + pointerX * 1.1;
+        const ex = Math.cos(angle) * 2.9;
+        const ey = Math.sin(angle * 0.7) * 1.7 + pointerY * 1.0;
+        const ez = Math.sin(angle) * 2.2 + 1.8;
+        emberLight.position.set(ex, ey, ez);
+        emberMarker.position.set(ex * 0.88, ey * 0.88, ez * 0.88);
+        emberMarker.rotation.y = t * 1.4;
+      } else {
+        monolith.rotation.set(0.4, 0.6, 0.1);
+        emberLight.position.set(2.4, 1.1, 2.5);
+        emberMarker.position.set(2.1, 0.95, 2.2);
+      }
+
+      renderer.render(scene, camera);
+      if (!reducedMotion) {
+        requestAnimationFrame(renderFrame);
+      }
+    }
+
+    renderFrame();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

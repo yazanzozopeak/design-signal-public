@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="25-blueprint">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYANOTYPE — Claire Beaumont · Structural &amp; Pavilion Architecture</title>
+  <meta name="description" content="CYANOTYPE architectural portfolio of Claire Beaumont, structural and pavilion architect in Lyon and Geneva.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0d2b52;
+      --indigo: #081d38;
+      --chalk: #f4f7fb;
+      --sky: #8cb4e0;
+      --line: rgba(244, 247, 251, 0.28);
+      --line-strong: rgba(244, 247, 251, 0.72);
+      --line-faint: rgba(140, 180, 224, 0.22);
+      --display: "Archivo", sans-serif;
+      --sans: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 92px;
+      background-color: var(--indigo);
+      color: var(--chalk);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--chalk);
+      text-decoration: underline;
+      text-decoration-color: var(--sky);
+      text-underline-offset: 4px;
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--sky);
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--chalk);
+      outline-offset: 2px;
+    }
+
+    /* Blueprint Drawing Sheet */
+    .sheet {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: var(--blue);
+      border: 2px solid var(--line-strong);
+      padding: 8px;
+      position: relative;
+    }
+
+    .sheet-inner {
+      border: 1px solid var(--line);
+      padding: 24px 28px 28px;
+    }
+
+    /* Top Sheet Bar */
+    .sheet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+
+    .sheet-nav {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sheet-nav a {
+      text-decoration: none;
+      color: var(--chalk);
+    }
+
+    .sheet-nav a:hover {
+      color: var(--sky);
+    }
+
+    /* Hero Drawing Plate */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      padding: 36px 0 40px;
+      border-bottom: 1px solid var(--line-strong);
+      align-items: stretch;
+    }
+
+    .hero-copy-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .dim-callout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--sky);
+    }
+
+    .dim-callout::before,
+    .dim-callout::after {
+      content: "";
+      height: 1px;
+      background: var(--line-strong);
+      flex: 1;
+      max-width: 44px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 5.8vw, 4.7rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      margin: 10px 0 18px;
+      color: var(--chalk);
+    }
+
+    .lead {
+      font-size: 16.5px;
+      color: rgba(244, 247, 251, 0.88);
+      max-width: 50ch;
+      margin: 0;
+    }
+
+    /* Architectural Title Block */
+    .title-block {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(8, 29, 56, 0.45);
+    }
+
+    .tb-cell {
+      padding: 10px 12px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tb-cell:nth-child(3n) { border-right: none; }
+    .tb-cell:nth-last-child(-n+3) { border-bottom: none; }
+
+    .tb-label {
+      display: block;
+      font-size: 9.5px;
+      color: var(--sky);
+      letter-spacing: 0.1em;
+      margin-bottom: 3px;
+    }
+
+    .tb-val {
+      font-weight: 600;
+      color: var(--chalk);
+    }
+
+    /* Blueprint Canvas Plate */
+    .plate-box {
+      border: 1px solid var(--line-strong);
+      background: var(--indigo);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sky);
+    }
+
+    .plate-modes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      color: var(--sky);
+    }
+
+    .mode-btn.is-active {
+      background: var(--chalk);
+      color: var(--indigo);
+      border-color: var(--chalk);
+      font-weight: 600;
+    }
+
+    #blueprintCanvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 4;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .plate-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sky);
+      border-top: 1px solid var(--line-faint);
+      padding-top: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    section.section-block {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .sec-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--sky);
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      margin: 4px 0 0;
+      letter-spacing: -0.015em;
+    }
+
+    /* Drawing Plates Grid (Projects) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .drawing-card {
+      border: 1px solid var(--line);
+      background: rgba(8, 29, 56, 0.32);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .drawing-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sky);
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 8px;
+    }
+
+    .drawing-card h3 {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      margin: 0;
+      color: var(--chalk);
+    }
+
+    .drawing-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(244, 247, 251, 0.84);
+    }
+
+    .dim-bar {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-faint);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .dim-bar span {
+      color: var(--sky);
+      display: block;
+      font-size: 10px;
+    }
+
+    .dim-bar strong {
+      color: var(--chalk);
+      font-weight: 500;
+    }
+
+    /* Practice & Schedule */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .spec-table th {
+      color: var(--sky);
+      font-weight: 500;
+      width: 110px;
+    }
+
+    .spec-table td strong {
+      display: block;
+      font-family: var(--sans);
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .spec-table td span {
+      font-family: var(--sans);
+      font-size: 13.5px;
+      color: rgba(244, 247, 251, 0.78);
+    }
+
+    /* Contact & Consultation */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .bp-form {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      padding: 22px;
+      background: rgba(8, 29, 56, 0.35);
+    }
+
+    .bp-form label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+
+    .bp-form input, .bp-form textarea {
+      width: 100%;
+      background: var(--indigo);
+      border: 1px solid var(--line);
+      color: var(--chalk);
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .bp-btn {
+      justify-self: start;
+      padding: 11px 20px;
+      background: var(--chalk);
+      color: var(--indigo);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .bp-btn:hover {
+      background: var(--sky);
+    }
+
+    .bp-status {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--sky);
+      margin: 0;
+      min-height: 18px;
+    }
+
+    /* Sheet Footer Title Strip */
+    .sheet-footer {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sky);
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .projects-grid, .practice-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .title-block {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sheet-inner {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="sheet-inner">
+      <header class="sheet-bar">
+        <span>SHEET A-01 // CYANOTYPE ARCHIVE · SCALE 1:100</span>
+        <nav aria-label="Sheet sections">
+          <ul class="sheet-nav">
+            <li><a href="#plates">01. PLATES</a></li>
+            <li><a href="#practice">02. PRACTICE</a></li>
+            <li><a href="#commission">03. COMMISSION</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-label="Architectural sun-print overview">
+          <div class="hero-copy-col">
+            <div>
+              <div class="dim-callout">DATUM +45.7640° N · 4.8357° E · LYON / GENEVA</div>
+              <h1>CYANOTYPE</h1>
+              <p class="lead">
+                Claire Beaumont is a structural and pavilion architect designing long-span timber conservatories, coastal observatories, and daylight-calibrated public structures across France and Switzerland.
+              </p>
+            </div>
+
+            <div class="title-block" aria-label="Engineering drawing title block">
+              <div class="tb-cell"><span class="tb-label">ARCHITECT</span><span class="tb-val">C. BEAUMONT, DPLG</span></div>
+              <div class="tb-cell"><span class="tb-label">DRAWING NO.</span><span class="tb-val">CB-2026-A01</span></div>
+              <div class="tb-cell"><span class="tb-label">PROJECTION</span><span class="tb-val">FIRST ANGLE (ISO)</span></div>
+              <div class="tb-cell"><span class="tb-label">PRIMARY MATERIAL</span><span class="tb-val">GLULAM &amp; STEEL</span></div>
+              <div class="tb-cell"><span class="tb-label">STUDIO</span><span class="tb-val">LYON · GENEVA</span></div>
+              <div class="tb-cell"><span class="tb-label">REVISION</span><span class="tb-val">REV 04 // 2026</span></div>
+            </div>
+          </div>
+
+          <div class="plate-box">
+            <div class="plate-head">
+              <span>FIG 1.0 // COMPASS &amp; ELEVATION STUDY</span>
+              <div class="plate-modes" role="group" aria-label="Blueprint drawing mode">
+                <button class="mode-btn is-active" data-mode="elevation">ELEVATION</button>
+                <button class="mode-btn" data-mode="compass">COMPASS</button>
+                <button class="mode-btn" data-mode="solar">SOLAR ARC</button>
+              </div>
+            </div>
+            <canvas id="blueprintCanvas" width="520" height="416" aria-label="Interactive architectural compass and elevation curves"></canvas>
+            <div class="plate-foot">
+              <span id="bearingReadout">AZIMUTH: 042.0° NE</span>
+              <span>SPAN: 28,400 MM · APEX +9.6M</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="plates">
+          <div class="sec-header">
+            <div>
+              <span class="sec-tag">SECTION 01 // BUILT &amp; IN-PROGRESS PLATES</span>
+              <h2>Selected Structural Works</h2>
+            </div>
+            <span class="sec-tag">TOLERANCE ±2.0 MM // METRIC</span>
+          </div>
+
+          <div class="projects-grid">
+            <article class="drawing-card">
+              <div class="drawing-meta"><span>PLATE A-101 · COMPLETED 2025</span><span>GENEVA, CH</span></div>
+              <h3>Conservatoire du Lac</h3>
+              <p>A 34-meter laminated larch and tension-rod botanical pavilion oriented to capture winter solstice light across Lake Geneva without mechanical cooling.</p>
+              <div class="dim-bar">
+                <div><span>CLEAR SPAN</span><strong>34,000 MM</strong></div>
+                <div><span>APEX HEIGHT</span><strong>11.4 M</strong></div>
+                <div><span>CLIENT</span><strong>VILLE DE GENÈVE</strong></div>
+              </div>
+            </article>
+
+            <article class="drawing-card">
+              <div class="drawing-meta"><span>PLATE A-102 · COMPLETED 2024</span><span>LA ROCHELLE, FR</span></div>
+              <h3>Pointe des Minimes Tide House</h3>
+              <p>Marine-grade galvanized steel frame and precast limestone plinth housing oceanographic instruments and a public wind-sheltered viewing gallery.</p>
+              <div class="dim-bar">
+                <div><span>FOOTPRINT</span><strong>420 M²</strong></div>
+                <div><span>WIND LOAD</span><strong>185 KM/H</strong></div>
+                <div><span>CLIENT</span><strong>SHOM MARINE</strong></div>
+              </div>
+            </article>
+
+            <article class="drawing-card">
+              <div class="drawing-meta"><span>PLATE A-103 · COMPLETED 2023</span><span>LYON, FR</span></div>
+              <h3>Passerelle de la Confluence</h3>
+              <p>Lightweight parabolic pedestrian footbridge crossing the Saône basin with integrated acoustic baffles and hand-drawn brass handrail markers.</p>
+              <div class="dim-bar">
+                <div><span>BRIDGE LENGTH</span><strong>68,500 MM</strong></div>
+                <div><span>DECK WIDTH</span><strong>4,200 MM</strong></div>
+                <div><span>CLIENT</span><strong>GRAND LYON</strong></div>
+              </div>
+            </article>
+
+            <article class="drawing-card">
+              <div class="drawing-meta"><span>PLATE A-104 · IN CONSTRUCTION</span><span>ANNECY, FR</span></div>
+              <h3>Atelier Solstices</h3>
+              <p>Sawtooth north-light restoration studio and archival print room built from locally harvested Alpine spruce and lime-hemp thermal panels.</p>
+              <div class="dim-bar">
+                <div><span>DAYLIGHT FACTOR</span><strong>6.8% MIN</strong></div>
+                <div><span>FLOOR AREA</span><strong>780 M²</strong></div>
+                <div><span>CLIENT</span><strong>FONDATION ALPE</strong></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block" id="practice">
+          <div class="sec-header">
+            <div>
+              <span class="sec-tag">SECTION 02 // METHODOLOGY &amp; CHRONOLOGY</span>
+              <h2>Drawing as Structural Truth</h2>
+            </div>
+          </div>
+
+          <div class="practice-grid">
+            <div>
+              <p style="margin-top:0;">
+                Every project begins as a 1:50 hand-inked section and sun-path diagram. By resolving structural load paths, ventilation stacks, and solar angles directly in geometry, buildings require fewer mechanical compensations and age with quiet dignity.
+              </p>
+              <p style="color:rgba(244,247,251,0.82);">
+                Claire Beaumont is a licensed DPLG architect and visiting professor of timber tectonics at ENSA Lyon. Her work has been published in <em>El Croquis</em>, <em>Werk, Bauen + Wohnen</em>, and exhibited at the Pavillon de l'Arsenal in Paris.
+              </p>
+            </div>
+
+            <table class="spec-table" aria-label="Career chronology">
+              <tr>
+                <th>2020–2026</th>
+                <td><strong>Principal, Atelier Beaumont (Lyon &amp; Geneva)</strong><span>Founded independent practice focused on public pavilions, timber bridges, and cultural architecture.</span></td>
+              </tr>
+              <tr>
+                <th>2016–2020</th>
+                <td><strong>Associate Structural Architect, Herzog &amp; Partner (Basel)</strong><span>Led façade geometry and long-span roof engineering for civic museum commissions.</span></td>
+              </tr>
+              <tr>
+                <th>2013–2016</th>
+                <td><strong>Project Architect, Studio Bréguet (Paris)</strong><span>Developed prefabricated glulam school buildings and coastal research stations.</span></td>
+              </tr>
+              <tr>
+                <th>2008–2013</th>
+                <td><strong>Diplôme d'État d'Architecte, EPFL Lausanne</strong><span>Honors thesis on parametric thin-shell timber vaults and daylight optics.</span></td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block" id="commission" style="border-bottom:none; padding-bottom:16px;">
+          <div class="sec-header">
+            <div>
+              <span class="sec-tag">SECTION 03 // CONSULTATION &amp; SPECIFICATIONS</span>
+              <h2>Initiate a Feasibility Study</h2>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div>
+              <p style="margin-top:0;">
+                We collaborate with municipalities, cultural foundations, and private estates from early site surveying through full construction administration.
+              </p>
+              <table class="spec-table">
+                <tr><th>EMAIL</th><td><a href="mailto:atelier@cyanotype-arch.eu">atelier@cyanotype-arch.eu</a></td></tr>
+                <tr><th>LYON</th><td>18 Quai Saint-Vincent, 69001 Lyon</td></tr>
+                <tr><th>GENEVA</th><td>Rue des Bains 35, 1205 Genève</td></tr>
+                <tr><th>TELEPHONE</th><td>+33 4 72 55 01 25</td></tr>
+              </table>
+            </div>
+
+            <form class="bp-form" id="bpForm" novalidate>
+              <div>
+                <label for="bpName">01 // NAME OR INSTITUTION</label>
+                <input id="bpName" name="name" type="text" placeholder="e.g. Marc Delacroix, Musée de Lyon" required>
+              </div>
+              <div>
+                <label for="bpEmail">02 // RETURN EMAIL</label>
+                <input id="bpEmail" name="email" type="email" placeholder="m.delacroix@institution.fr" required>
+              </div>
+              <div>
+                <label for="bpBrief">03 // SITE, SCALE &amp; SCHEDULE</label>
+                <textarea id="bpBrief" name="brief" rows="4" placeholder="Location, approximate footprint, and target completion year..." required></textarea>
+              </div>
+              <button type="submit" class="bp-btn">Register Specification &rarr;</button>
+              <p class="bp-status" id="bpStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="sheet-footer">
+        <span>ATELIER CLAIRE BEAUMONT // CYANOTYPE EDITION 25</span>
+        <span>DO NOT SCALE FROM PRINT · ALL DIMENSIONS IN MILLIMETERS</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("blueprintCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("bearingReadout");
+      const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let mode = "elevation";
+      let pointerAngle = 0.73; // radians
+      let targetAngle = 0.73;
+      let phase = 0;
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.mode;
+          modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        const cx = canvas.width * 0.5;
+        const cy = canvas.height * 0.54;
+        targetAngle = Math.atan2(y - cy, x - cx);
+      });
+
+      function drawCrosshair(x, y, size) {
+        ctx.beginPath();
+        ctx.moveTo(x - size, y);
+        ctx.lineTo(x + size, y);
+        ctx.moveTo(x, y - size);
+        ctx.lineTo(x, y + size);
+        ctx.stroke();
+      }
+
+      function render() {
+        if (!reducedMotion) {
+          phase += 0.008;
+        }
+        pointerAngle += (targetAngle - pointerAngle) * 0.12;
+
+        const deg = (((pointerAngle * 180) / Math.PI) + 450) % 360;
+        const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+        const cardinal = dirs[Math.round(deg / 45) % 8];
+        readout.textContent = `AZIMUTH: ${deg.toFixed(1).padStart(5, "0")}° ${cardinal}`;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w * 0.5;
+        const cy = h * 0.54;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Registration corner ticks
+        ctx.strokeStyle = "rgba(140, 180, 224, 0.45)";
+        ctx.lineWidth = 1;
+        [[16, 16], [w - 16, 16], [16, h - 16], [w - 16, h - 16]].forEach(([x, y]) => drawCrosshair(x, y, 6));
+
+        // Datum baseline
+        const baseY = h * 0.78;
+        ctx.strokeStyle = "rgba(244, 247, 251, 0.75)";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(32, baseY);
+        ctx.lineTo(w - 32, baseY);
+        ctx.stroke();
+
+        // Compass rose rings (always subtly present, emphasized in compass mode)
+        const compassAlpha = mode === "compass" ? 0.85 : 0.34;
+        const rOuter = 136;
+        ctx.strokeStyle = `rgba(140, 180, 224, ${compassAlpha})`;
+        ctx.lineWidth = 1;
+        [rOuter, rOuter * 0.72, rOuter * 0.44].forEach((r) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // Degree ticks around outer compass circle
+        for (let i = 0; i < 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          const isMajor = i % 9 === 0;
+          const len = isMajor ? 10 : 5;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (rOuter - len), cy + Math.sin(a) * (rOuter - len));
+          ctx.lineTo(cx + Math.cos(a) * rOuter, cy + Math.sin(a) * rOuter);
+          ctx.strokeStyle = isMajor ? `rgba(244, 247, 251, ${compassAlpha})` : `rgba(140, 180, 224, ${compassAlpha * 0.7})`;
+          ctx.stroke();
+        }
+
+        // Geometric elevation parabolic curves (emphasized in elevation mode)
+        if (mode === "elevation" || mode === "solar") {
+          const curves = 5;
+          for (let c = 0; c < curves; c++) {
+            const lift = 68 + c * 26 + (reducedMotion ? 0 : Math.sin(phase + c * 0.6) * 4);
+            const span = 185 - c * 14;
+            ctx.beginPath();
+            ctx.moveTo(cx - span, baseY);
+            ctx.quadraticCurveTo(cx, baseY - lift * 1.9, cx + span, baseY);
+            ctx.strokeStyle = c === curves - 1 ? "#f4f7fb" : "rgba(140, 180, 224, 0.55)";
+            ctx.lineWidth = c === curves - 1 ? 2 : 1;
+            ctx.stroke();
+          }
+
+          // Vertical structural ribs
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(244, 247, 251, 0.32)";
+          ctx.lineWidth = 1;
+          for (let x = cx - 150; x <= cx + 150; x += 50) {
+            ctx.beginPath();
+            ctx.moveTo(x, baseY);
+            ctx.lineTo(x, baseY - 175);
+            ctx.stroke();
+          }
+          ctx.setLineDash([]);
+        }
+
+        // Solar altitude arc
+        if (mode === "solar") {
+          const sunAngle = -Math.PI * 0.85 + ((Math.sin(phase * 0.8) + 1) * 0.5) * Math.PI * 0.7;
+          const sx = cx + Math.cos(sunAngle) * 165;
+          const sy = baseY + Math.sin(sunAngle) * 165;
+          ctx.strokeStyle = "#f4f7fb";
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.arc(cx, baseY, 165, Math.PI, 0);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.moveTo(cx, baseY);
+          ctx.lineTo(sx, sy);
+          ctx.strokeStyle = "rgba(244, 247, 251, 0.7)";
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+          ctx.fillStyle = "#f4f7fb";
+          ctx.fill();
+        }
+
+        // Interactive bearing compass needle
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(pointerAngle);
+        ctx.strokeStyle = "#f4f7fb";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-rOuter * 0.5, 0);
+        ctx.lineTo(rOuter * 0.92, 0);
+        ctx.stroke();
+
+        // Arrowhead
+        ctx.beginPath();
+        ctx.moveTo(rOuter * 0.92, 0);
+        ctx.lineTo(rOuter * 0.82, -5);
+        ctx.lineTo(rOuter * 0.82, 5);
+        ctx.closePath();
+        ctx.fillStyle = "#f4f7fb";
+        ctx.fill();
+        ctx.restore();
+
+        // Dimension callout labels
+        ctx.fillStyle = "#8cb4e0";
+        ctx.font = "500 10px 'IBM Plex Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("N 000°", cx, cy - rOuter - 8);
+        ctx.fillText("DATUM +0.00M", cx, baseY + 18);
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+
+      const form = document.getElementById("bpForm");
+      const status = document.getElementById("bpStatus");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.email.value.trim() || !form.brief.value.trim()) {
+          status.textContent = "INCOMPLETE SPECIFICATION — ALL FIELDS REQUIRED.";
+          return;
+        }
+        status.textContent = `LOGGED // DOSSIER OPENED FOR ${form.name.value.trim().toUpperCase()}.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

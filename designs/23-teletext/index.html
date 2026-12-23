@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="23-teletext">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TELETEXT 84 — Hendrik Vermeer · Broadcast Systems &amp; Typography</title>
+  <meta name="description" content="Portfolio and broadcast archive of Hendrik Vermeer, Dutch broadcast systems and typography designer.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101214;
+      --surface: #16191d;
+      --surface-alt: #1c2026;
+      --cream: #f2f0e6;
+      --cream-dim: #a9a79d;
+      --yellow: #f0c419;
+      --cyan: #38bdf8;
+      --red: #ef4444;
+      --rule: rgba(242, 240, 230, 0.16);
+      --rule-strong: rgba(242, 240, 230, 0.34);
+      --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: 92px;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 2px;
+    }
+
+    .frame {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 36px;
+    }
+
+    /* Top Broadcast Status Header */
+    .tx-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 3px solid var(--yellow);
+      border-bottom: 1px solid var(--rule-strong);
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .tx-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tx-page-readout {
+      background: var(--yellow);
+      color: var(--bg);
+      font-weight: 700;
+      padding: 2px 8px;
+      min-width: 62px;
+      text-align: center;
+    }
+
+    .tx-channel {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .tx-header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--yellow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tx-clock {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    /* Masthead */
+    .tx-masthead {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding: 26px 0 22px;
+      border-bottom: 2px solid var(--cream);
+    }
+
+    .tx-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--cream);
+    }
+
+    h1 .accent-num {
+      color: var(--yellow);
+    }
+
+    .tx-subtitle {
+      margin: 10px 0 0;
+      color: var(--cream-dim);
+      font-size: 15px;
+      max-width: 56ch;
+    }
+
+    /* Mosaic Teletext Signal Block */
+    .tx-mosaic {
+      display: grid;
+      grid-template-columns: repeat(8, 12px);
+      grid-template-rows: repeat(4, 12px);
+      gap: 3px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+
+    .tx-mosaic span {
+      display: block;
+      width: 12px;
+      height: 12px;
+    }
+
+    .m-y { background: var(--yellow); }
+    .m-c { background: var(--cyan); }
+    .m-r { background: var(--red); }
+    .m-w { background: var(--cream); }
+    .m-d { background: var(--surface-alt); }
+
+    /* Primary Page Switcher Bar */
+    .tx-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+
+    .tx-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--rule-strong);
+      font-family: var(--mono);
+      font-size: 13px;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tx-nav-btn .pcode {
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .tx-nav-btn .plabel {
+      color: var(--cream-dim);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .tx-nav-btn[data-color="red"] { border-left-color: var(--red); }
+    .tx-nav-btn[data-color="yellow"] { border-left-color: var(--yellow); }
+    .tx-nav-btn[data-color="cyan"] { border-left-color: var(--cyan); }
+    .tx-nav-btn[data-color="cream"] { border-left-color: var(--cream); }
+
+    .tx-nav-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .tx-nav-btn[aria-selected="true"] {
+      background: var(--cream);
+      color: var(--bg);
+      border-color: var(--cream);
+    }
+
+    .tx-nav-btn[aria-selected="true"] .plabel {
+      color: var(--bg);
+      font-weight: 700;
+    }
+
+    .tx-nav-btn[aria-selected="true"][data-color="red"] {
+      background: var(--red);
+      color: var(--cream);
+      border-color: var(--red);
+    }
+    .tx-nav-btn[aria-selected="true"][data-color="red"] .plabel { color: var(--cream); }
+
+    .tx-nav-btn[aria-selected="true"][data-color="yellow"] {
+      background: var(--yellow);
+      color: var(--bg);
+      border-color: var(--yellow);
+    }
+
+    .tx-nav-btn[aria-selected="true"][data-color="cyan"] {
+      background: var(--cyan);
+      color: var(--bg);
+      border-color: var(--cyan);
+    }
+
+    /* Screen Container */
+    .tx-screen {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      padding: 26px;
+      min-height: 520px;
+      position: relative;
+    }
+
+    .tx-screen.is-tuning {
+      opacity: 0.72;
+    }
+
+    .tx-page {
+      display: none;
+    }
+
+    .tx-page.is-active {
+      display: block;
+    }
+
+    .tx-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      margin-bottom: 22px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .band-yellow { background: var(--yellow); color: var(--bg); }
+    .band-cyan { background: var(--cyan); color: var(--bg); }
+    .band-red { background: var(--red); color: var(--cream); }
+    .band-cream { background: var(--cream); color: var(--bg); }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      margin: 0 0 14px;
+      color: var(--yellow);
+      letter-spacing: 0.02em;
+    }
+
+    h3 {
+      font-family: var(--mono);
+      font-size: 1rem;
+      margin: 0 0 6px;
+      color: var(--cream);
+    }
+
+    /* P100 INDEX Layout */
+    .index-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+    }
+
+    .lead-copy {
+      font-size: 16px;
+      color: var(--cream);
+      margin: 0 0 18px;
+    }
+
+    .directory-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .directory-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dir-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 8px;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 14px;
+      transition: background-color 0.14s ease;
+    }
+
+    .dir-row:hover {
+      background: var(--surface-alt);
+    }
+
+    .dir-num {
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .dir-title {
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    .dir-meta {
+      color: var(--cyan);
+      font-size: 12px;
+    }
+
+    .bulletin-box {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .bulletin-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--red);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .stat-table tr {
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    .stat-table td {
+      padding: 8px 0;
+    }
+
+    .stat-table td:last-child {
+      text-align: right;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* P200 WORKS Layout */
+    .works-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .filter-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--rule-strong);
+      color: var(--cream-dim);
+      background: var(--bg);
+    }
+
+    .filter-btn.is-active {
+      background: var(--cyan);
+      color: var(--bg);
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .work-card {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--yellow);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+    }
+
+    .work-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--cream-dim);
+    }
+
+    .work-specs {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    /* P300 BIO Layout */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 2px solid var(--cyan);
+    }
+
+    .timeline li {
+      padding: 0 0 18px 18px;
+      position: relative;
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline .yr {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .timeline p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--cream-dim);
+    }
+
+    .spec-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .spec-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spec-list span:first-child { color: var(--cream-dim); }
+    .spec-list span:last-child { color: var(--cream); text-align: right; }
+
+    /* P400 CONTACT Layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+    }
+
+    .tx-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .tx-field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--yellow);
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .tx-field input,
+    .tx-field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--rule-strong);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+
+    .tx-submit {
+      justify-self: start;
+      background: var(--yellow);
+      color: var(--bg);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      padding: 11px 20px;
+      text-transform: uppercase;
+    }
+
+    .tx-submit:hover {
+      background: var(--cream);
+    }
+
+    .tx-form-status {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--cyan);
+      min-height: 20px;
+      margin: 0;
+    }
+
+    /* Fastext Bottom Bar */
+    .tx-fastext {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .fastext-key {
+      padding: 9px 10px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-top: 4px solid transparent;
+      background: var(--surface);
+      color: var(--cream);
+    }
+
+    .fastext-key.k-red { border-top-color: var(--red); }
+    .fastext-key.k-yellow { border-top-color: var(--yellow); }
+    .fastext-key.k-cyan { border-top-color: var(--cyan); }
+    .fastext-key.k-cream { border-top-color: var(--cream); }
+
+    .fastext-key:hover {
+      background: var(--surface-alt);
+    }
+
+    .tx-footer-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cream-dim);
+    }
+
+    @media (max-width: 820px) {
+      .tx-masthead {
+        grid-template-columns: 1fr;
+      }
+      .tx-mosaic {
+        justify-self: start;
+      }
+      .tx-nav, .tx-fastext {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .index-grid, .works-grid, .bio-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .tx-screen {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="tx-header" aria-label="Broadcast telemetry header">
+      <div class="tx-header-left">
+        <span class="tx-page-readout" id="pageReadout" aria-live="polite">P100</span>
+        <span class="tx-channel">NOS-ARCHIEF 84 // HILVERSUM</span>
+      </div>
+      <div class="tx-header-right">
+        <span id="txDate">TUE 22 DEC</span>
+        <span class="tx-clock" id="txClock">00:00:00 UTC</span>
+      </div>
+    </header>
+
+    <section class="tx-masthead">
+      <div>
+        <p class="tx-kicker">EUROPEAN BROADCAST ARCHIVE &amp; INFORMATION DESIGN</p>
+        <h1>TELETEXT <span class="accent-num">84</span></h1>
+        <p class="tx-subtitle">Hendrik Vermeer — Principal Broadcast Systems &amp; Typography Designer. Building legible, resilient public-service interfaces from Hilversum to Zurich.</p>
+      </div>
+      <div class="tx-mosaic" aria-hidden="true" title="Broadcast color bars">
+        <span class="m-w"></span><span class="m-y"></span><span class="m-y"></span><span class="m-c"></span><span class="m-c"></span><span class="m-r"></span><span class="m-r"></span><span class="m-w"></span>
+        <span class="m-y"></span><span class="m-d"></span><span class="m-y"></span><span class="m-c"></span><span class="m-d"></span><span class="m-r"></span><span class="m-d"></span><span class="m-c"></span>
+        <span class="m-y"></span><span class="m-y"></span><span class="m-y"></span><span class="m-c"></span><span class="m-c"></span><span class="m-r"></span><span class="m-r"></span><span class="m-y"></span>
+        <span class="m-d"></span><span class="m-w"></span><span class="m-d"></span><span class="m-w"></span><span class="m-d"></span><span class="m-w"></span><span class="m-d"></span><span class="m-w"></span>
+      </div>
+    </section>
+
+    <nav class="tx-nav" role="tablist" aria-label="Teletext page selector">
+      <button class="tx-nav-btn" role="tab" id="tab-100" aria-controls="page-100" aria-selected="true" data-page="100" data-color="red">
+        <span><span class="pcode">P100</span>INDEX</span>
+        <span class="plabel">HOME</span>
+      </button>
+      <button class="tx-nav-btn" role="tab" id="tab-200" aria-controls="page-200" aria-selected="false" data-page="200" data-color="yellow">
+        <span><span class="pcode">P200</span>WORKS</span>
+        <span class="plabel">06 ITEMS</span>
+      </button>
+      <button class="tx-nav-btn" role="tab" id="tab-300" aria-controls="page-300" aria-selected="false" data-page="300" data-color="cyan">
+        <span><span class="pcode">P300</span>BIO</span>
+        <span class="plabel">PROFILE</span>
+      </button>
+      <button class="tx-nav-btn" role="tab" id="tab-400" aria-controls="page-400" aria-selected="false" data-page="400" data-color="cream">
+        <span><span class="pcode">P400</span>CONTACT</span>
+        <span class="plabel">TELEX</span>
+      </button>
+    </nav>
+
+    <main class="tx-screen" id="txScreen">
+      <!-- P100 INDEX -->
+      <article class="tx-page is-active" id="page-100" role="tabpanel" aria-labelledby="tab-100">
+        <div class="tx-band band-red">
+          <span>PAGE 100 // MAIN DIRECTORY</span>
+          <span>CARRIER: 625-LINE PAL / WEB</span>
+        </div>
+
+        <div class="index-grid">
+          <div>
+            <h2>PUBLIC-SERVICE CLARITY AT 40 COLUMNS</h2>
+            <p class="lead-copy">
+              For fourteen years I have designed real-time broadcast graphics, municipal transit displays, and low-bandwidth emergency information systems across Northern Europe. My practice translates the strict economy of 1980s Ceefax and NOS Teletekst into modern web and studio hardware.
+            </p>
+            <ul class="directory-list">
+              <li>
+                <button class="dir-row" data-jump="200">
+                  <span class="dir-num">P200</span>
+                  <span class="dir-title">SELECTED BROADCAST &amp; SYSTEM WORKS</span>
+                  <span class="dir-meta">6 ARCHIVES &rarr;</span>
+                </button>
+              </li>
+              <li>
+                <button class="dir-row" data-jump="300">
+                  <span class="dir-num">P300</span>
+                  <span class="dir-title">PRACTICE BIOGRAPHY &amp; TIMELINE</span>
+                  <span class="dir-meta">2012–2026 &rarr;</span>
+                </button>
+              </li>
+              <li>
+                <button class="dir-row" data-jump="400">
+                  <span class="dir-num">P400</span>
+                  <span class="dir-title">COMMISSIONS, STUDIO DESK &amp; TELEX</span>
+                  <span class="dir-meta">UTRECHT NL &rarr;</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="bulletin-box" aria-label="Studio status bulletin">
+            <div>
+              <p class="bulletin-label">TRANSMISSION BULLETIN // Q1 2026</p>
+              <h3>STUDIO AVAILABILITY</h3>
+              <p style="margin:6px 0 0; font-size:14px; color:var(--cream-dim);">
+                Currently accepting Q2 advisory commissions for broadcast graphics packages, rail departure boards, and high-legibility tabular typefaces.
+              </p>
+            </div>
+            <table class="stat-table" aria-label="Practice telemetry">
+              <tr><td>BASE LOCATION</td><td>UTRECHT, NL</td></tr>
+              <tr><td>ACTIVE SYSTEMS</td><td>19 LIVE FEEDS</td></tr>
+              <tr><td>PRIMARY GRID</td><td>40 &times; 24 CHAR</td></tr>
+              <tr><td>KEYBOARD NAV</td><td>KEYS 1 / 2 / 3 / 4</td></tr>
+            </table>
+          </aside>
+        </div>
+      </article>
+
+      <!-- P200 WORKS -->
+      <article class="tx-page" id="page-200" role="tabpanel" aria-labelledby="tab-200">
+        <div class="tx-band band-yellow">
+          <span>PAGE 200 // SELECTED ARCHIVE</span>
+          <span>2019–2026</span>
+        </div>
+
+        <div class="works-filter" role="group" aria-label="Filter projects by discipline">
+          <button class="filter-btn is-active" data-filter="all">ALL (06)</button>
+          <button class="filter-btn" data-filter="broadcast">BROADCAST</button>
+          <button class="filter-btn" data-filter="transit">TRANSIT</button>
+          <button class="filter-btn" data-filter="type">TYPE DESIGN</button>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <section class="work-card" data-cat="broadcast">
+            <div class="work-top"><span>P201 // NOS ELECTION DESK</span><span>2025</span></div>
+            <h3>Live Parliamentary Seat Telemetry</h3>
+            <p class="work-desc">Real-time lower-thirds, municipal vote swing tables, and zero-latency studio wall graphics built for Dutch national election night coverage.</p>
+            <div class="work-specs"><span>CLIENT: NOS HILVERSUM</span><span>ROLE: LEAD SYSTEMS</span></div>
+          </section>
+
+          <section class="work-card" data-cat="transit">
+            <div class="work-top"><span>P202 // PRO-RAIL PLATFORM OLED</span><span>2024</span></div>
+            <h3>High-Contrast Departure Signalling</h3>
+            <p class="work-desc">Redesigned platform departure matrices for 38 regional stations, improving glance recognition at 18 meters under direct winter glare.</p>
+            <div class="work-specs"><span>CLIENT: NS / PRORAIL</span><span>ROLE: INFO DESIGN</span></div>
+          </section>
+
+          <section class="work-card" data-cat="type">
+            <div class="work-top"><span>P203 // BEDFORD MONO PRO</span><span>2024</span></div>
+            <h3>Broadcast Tabular Type Family</h3>
+            <p class="work-desc">A 4-weight monospaced typeface engineered for broadcast subtitles, marine weather bulletins, and high-density financial tickers.</p>
+            <div class="work-specs"><span>FOUNDRY: VERMEER TYPE</span><span>WEIGHTS: 4 + CYRILLIC</span></div>
+          </section>
+
+          <section class="work-card" data-cat="broadcast">
+            <div class="work-top"><span>P204 // EBU EUROVISION SCORING</span><span>2023</span></div>
+            <h3>Multilingual Jury &amp; Televote Engine</h3>
+            <p class="work-desc">Modular broadcast graphic templates supporting 37 national broadcasters with deterministic fallback states and instant RTL switching.</p>
+            <div class="work-specs"><span>CLIENT: EBU GENEVA</span><span>ROLE: ART DIRECTION</span></div>
+          </section>
+
+          <section class="work-card" data-cat="transit">
+            <div class="work-top"><span>P205 // NORTH SEA MARITIME FAX</span><span>2022</span></div>
+            <h3>Coastal Gale &amp; Tide Information Portal</h3>
+            <p class="work-desc">Ultra-lightweight 14 KB web and VHF text service delivering synoptic pressure charts and harbor closures to commercial fishing crews.</p>
+            <div class="work-specs"><span>CLIENT: KNMI DE BILT</span><span>ROLE: UX &amp; FRONTEND</span></div>
+          </section>
+
+          <section class="work-card" data-cat="type">
+            <div class="work-top"><span>P206 // VRT ARCHIVE INDEXER</span><span>2021</span></div>
+            <h3>Flemish Public Broadcast Catalog</h3>
+            <p class="work-desc">Keyboard-first archival search interface indexing 45 years of Belgian television newsreels, subtitle tracks, and studio rundowns.</p>
+            <div class="work-specs"><span>CLIENT: VRT BRUSSELS</span><span>ROLE: INTERFACE DESIGN</span></div>
+          </section>
+        </div>
+      </article>
+
+      <!-- P300 BIO -->
+      <article class="tx-page" id="page-300" role="tabpanel" aria-labelledby="tab-300">
+        <div class="tx-band band-cyan">
+          <span>PAGE 300 // PRACTICE &amp; BIOGRAPHY</span>
+          <span>HENDRIK VERMEER</span>
+        </div>
+
+        <div class="bio-grid">
+          <div>
+            <h2>DESIGN UNDER STRICT BANDWIDTH</h2>
+            <p class="lead-copy" style="font-size:15px;">
+              Trained in graphic design at the Royal Academy of Art (KABK) in The Hague, Hendrik Vermeer began his career maintaining on-air news graphics at the Media Park in Hilversum.
+            </p>
+            <p style="font-size:14px; color:var(--cream-dim); margin:0 0 18px;">
+              Every system produced in the studio follows three broadcast rules: zero decorative noise, unambiguous numeric hierarchy, and immediate legibility across both 4K studio walls and constrained mobile connections.
+            </p>
+            <ul class="spec-list">
+              <li><span>DISCIPLINES</span><span>Broadcast UI, Signage, Type</span></li>
+              <li><span>RECOGNITION</span><span>Dutch Design Awards (2023)</span></li>
+              <li><span>TEACHING</span><span>Guest Critic, KABK The Hague</span></li>
+              <li><span>LANGUAGES</span><span>NL / EN / DE</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2>CHRONOLOGY</h2>
+            <ol class="timeline">
+              <li>
+                <span class="yr">2021 – PRESENT</span>
+                <h3>Founder, Vermeer Broadcast &amp; Type (Utrecht)</h3>
+                <p>Independent consultancy serving European public broadcasters, meteorological institutes, and rail operators.</p>
+              </li>
+              <li>
+                <span class="yr">2017 – 2021</span>
+                <h3>Senior Motion &amp; Information Designer, NOS Hilversum</h3>
+                <p>Directed real-time newsroom graphics, sports telemetry overlays, and the 40th-anniversary Teletekst archival exhibition.</p>
+              </li>
+              <li>
+                <span class="yr">2014 – 2017</span>
+                <h3>Information Designer, Studio Dumbar / Dept (Rotterdam)</h3>
+                <p>Contributed to national civic identity systems, wayfinding manuals, and kinetic typographic identities.</p>
+              </li>
+              <li>
+                <span class="yr">2012 – 2014</span>
+                <h3>BA Graphic Design, KABK The Hague</h3>
+                <p>Thesis on fixed-width matrix legibility in European vertical blanking interval (VBI) teletext broadcasts.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- P400 CONTACT -->
+      <article class="tx-page" id="page-400" role="tabpanel" aria-labelledby="tab-400">
+        <div class="tx-band band-cream">
+          <span>PAGE 400 // STUDIO DESK &amp; TELEX</span>
+          <span>DIRECT LINE</span>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <h2>TRANSMIT AN INQUIRY</h2>
+            <p style="font-size:14px; color:var(--cream-dim); margin:0 0 18px;">
+              For broadcast packages, public signage audits, or custom monospaced type licensing, send a brief below or write directly to the studio desk.
+            </p>
+            <ul class="spec-list">
+              <li><span>ELECTRONIC MAIL</span><span><a href="mailto:desk@teletext84.nl">desk@teletext84.nl</a></span></li>
+              <li><span>STUDIO ADDRESS</span><span>Oudegracht 142, Utrecht</span></li>
+              <li><span>TELEPHONE</span><span>+31 30 555 0184</span></li>
+              <li><span>PGP / ARCHIVE</span><span>0x84F0 C419 38BD</span></li>
+            </ul>
+          </div>
+
+          <form class="tx-form" id="txForm" novalidate>
+            <div class="tx-field">
+              <label for="senderName">01 // SENDER CALLSIGN OR NAME</label>
+              <input id="senderName" name="name" type="text" placeholder="e.g. Clara Lindqvist, SVT Stockholm" required>
+            </div>
+            <div class="tx-field">
+              <label for="senderEmail">02 // RETURN ADDRESS</label>
+              <input id="senderEmail" name="email" type="email" placeholder="name@broadcaster.eu" required>
+            </div>
+            <div class="tx-field">
+              <label for="senderMsg">03 // TRANSMISSION BRIEF</label>
+              <textarea id="senderMsg" name="message" rows="4" placeholder="Scope, target broadcast window, and system constraints..." required></textarea>
+            </div>
+            <button type="submit" class="tx-submit">SEND TRANSMISSION &rarr;</button>
+            <p class="tx-form-status" id="txFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </article>
+    </main>
+
+    <!-- Fastext 4-color shortcut strip -->
+    <div class="tx-fastext" aria-label="Fastext color shortcuts">
+      <button class="fastext-key k-red" data-jump="100">INDEX (100)</button>
+      <button class="fastext-key k-yellow" data-jump="200">WORKS (200)</button>
+      <button class="fastext-key k-cyan" data-jump="300">BIO (300)</button>
+      <button class="fastext-key k-cream" data-jump="400">CONTACT (400)</button>
+    </div>
+
+    <footer class="tx-footer-meta">
+      <span>TELETEXT 84 // HENDRIK VERMEER STUDIO · UTRECHT, NETHERLANDS</span>
+      <span>SUBPAGE 01/04 · PRESS 1–4 TO SWITCH CHANNELS</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const clockEl = document.getElementById("txClock");
+      const dateEl = document.getElementById("txDate");
+      const readoutEl = document.getElementById("pageReadout");
+      const screenEl = document.getElementById("txScreen");
+      const tabs = Array.from(document.querySelectorAll(".tx-nav-btn"));
+      const pages = Array.from(document.querySelectorAll(".tx-page"));
+      const jumps = Array.from(document.querySelectorAll("[data-jump]"));
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+      function updateClock() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const day = DAYS[now.getUTCDay()];
+        const dd = pad(now.getUTCDate());
+        const mon = MONTHS[now.getUTCMonth()];
+        const hh = pad(now.getUTCHours());
+        const mm = pad(now.getUTCMinutes());
+        const ss = pad(now.getUTCSeconds());
+        dateEl.textContent = `${day} ${dd} ${mon}`;
+        clockEl.textContent = `${hh}:${mm}:${ss} UTC`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      let currentPage = "100";
+      let tuneTimer = null;
+
+      function switchPage(targetPage) {
+        if (!["100", "200", "300", "400"].includes(targetPage)) return;
+        if (targetPage === currentPage) return;
+
+        clearTimeout(tuneTimer);
+        const applyPage = () => {
+          currentPage = targetPage;
+          readoutEl.textContent = `P${targetPage}`;
+          tabs.forEach((btn) => {
+            btn.setAttribute("aria-selected", btn.dataset.page === targetPage ? "true" : "false");
+          });
+          pages.forEach((panel) => {
+            panel.classList.toggle("is-active", panel.id === `page-${targetPage}`);
+          });
+          screenEl.classList.remove("is-tuning");
+        };
+
+        if (reducedMotion) {
+          applyPage();
+          return;
+        }
+
+        screenEl.classList.add("is-tuning");
+        let step = 0;
+        const rolls = ["P142", "P268", `P${targetPage}`];
+        const tick = () => {
+          readoutEl.textContent = rolls[step];
+          step += 1;
+          if (step < rolls.length) {
+            tuneTimer = setTimeout(tick, 45);
+          } else {
+            applyPage();
+          }
+        };
+        tick();
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => switchPage(btn.dataset.page));
+      });
+
+      jumps.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchPage(btn.dataset.jump);
+          screenEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+        });
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target.matches("input, textarea")) return;
+        const map = { "1": "100", "2": "200", "3": "300", "4": "400" };
+        if (map[e.key]) switchPage(map[e.key]);
+      });
+
+      // Works filter
+      const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
+      const workCards = Array.from(document.querySelectorAll(".work-card"));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          workCards.forEach((card) => {
+            card.style.display = f === "all" || card.dataset.cat === f ? "flex" : "none";
+          });
+        });
+      });
+
+      // Contact form feedback
+      const form = document.getElementById("txForm");
+      const statusEl = document.getElementById("txFormStatus");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const msg = form.message.value.trim();
+        if (!name || !email || !msg) {
+          statusEl.textContent = "ERR 402 // PLEASE COMPLETE ALL TRANSMISSION FIELDS.";
+          statusEl.style.color = "var(--red)";
+          return;
+        }
+        statusEl.textContent = `ACK 200 // DISPATCH QUEUED FOR ${name.toUpperCase()} — REPLY WITHIN 24H.`;
+        statusEl.style.color = "var(--cyan)";
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

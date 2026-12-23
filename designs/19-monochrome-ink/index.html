@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="19-monochrome-ink">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHROME 00 — Kaspar Lindholm · Swiss Editorial & Monochrome Systems</title>
+  <meta name="description" content="Kaspar Lindholm — Editorial art director and monochrome systems typographer based in Basel and Berlin." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --black: #0a0a0a;
+      --grey: #666666;
+      --rule: #d9d9d9;
+      --red: #e11d48;
+      --font-display: "Unbounded", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.55;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Swiss Masthead */
+    .masthead {
+      border-bottom: 2px solid var(--black);
+      padding: 18px 0;
+    }
+
+    .masthead-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .red-square {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav a:hover {
+      color: var(--red);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 56px;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .issue-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 18px;
+    }
+
+    .issue-line strong {
+      color: var(--red);
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-colophon {
+      border-left: 2px solid var(--black);
+      padding-left: 24px;
+    }
+
+    .hero-colophon p {
+      font-size: 15px;
+      color: var(--grey);
+      margin-bottom: 18px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-meta-grid span {
+      display: block;
+      color: var(--grey);
+    }
+
+    /* Moire Optical Plate */
+    .moire-plate {
+      border: 2px solid var(--black);
+      background: var(--white);
+      position: relative;
+    }
+
+    #moire-canvas {
+      display: block;
+      width: 100%;
+      height: 410px;
+      cursor: crosshair;
+    }
+
+    .plate-bar {
+      border-top: 2px solid var(--black);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .pitch-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pitch-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--black);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .pitch-btn.active,
+    .pitch-btn:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* Works Index with Giant Index Numbers */
+    .index-section {
+      padding: 64px 0;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 14px;
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--grey);
+    }
+
+    .essay-row {
+      display: grid;
+      grid-template-columns: 160px 1.2fr 1fr 140px;
+      gap: 28px;
+      align-items: start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--black);
+      transition: background 0.2s ease;
+    }
+
+    .essay-row:hover {
+      background: #fafafa;
+    }
+
+    .giant-num {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 5.5vw, 4.8rem);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--black);
+    }
+
+    .essay-row:hover .giant-num {
+      color: var(--red);
+    }
+
+    .essay-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .essay-client {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--grey);
+    }
+
+    .essay-desc {
+      font-size: 14px;
+      color: var(--grey);
+    }
+
+    .essay-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .essay-year {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .essay-format {
+      color: var(--grey);
+      font-size: 11px;
+    }
+
+    /* Inverted Dark Manifesto Band */
+    .manifesto-band {
+      background: var(--black);
+      color: var(--white);
+      padding: 84px 0;
+    }
+
+    .manifesto-inner {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .manifesto-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      border-top: 2px solid var(--red);
+      padding-top: 12px;
+    }
+
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .manifesto-sub {
+      color: #b5b5b5;
+      max-width: 62ch;
+      font-size: 15px;
+    }
+
+    /* Chronology & Bio */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 48px;
+      padding: 64px 0;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .bio-copy h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .bio-copy p {
+      font-size: 15px;
+      color: var(--grey);
+      margin-bottom: 16px;
+    }
+
+    .cv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .cv-table tr {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cv-table tr:first-child {
+      border-top: 2px solid var(--black);
+    }
+
+    .cv-table td {
+      padding: 14px 8px;
+      vertical-align: top;
+    }
+
+    .cv-year {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      width: 110px;
+      color: var(--black);
+      font-weight: 500;
+    }
+
+    .cv-role {
+      font-weight: 600;
+    }
+
+    .cv-org {
+      color: var(--grey);
+      font-size: 13px;
+    }
+
+    /* Contact */
+    .contact-block {
+      padding: 64px 0 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .contact-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--grey);
+      margin-bottom: 12px;
+    }
+
+    .contact-link {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      border-bottom: 3px solid var(--black);
+      padding-bottom: 4px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .contact-link:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .contact-right {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: right;
+      color: var(--grey);
+      line-height: 1.8;
+    }
+
+    .footer-line {
+      border-top: 1px solid var(--rule);
+      padding: 18px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--grey);
+    }
+
+    @media (max-width: 920px) {
+      .hero-top, .manifesto-inner, .bio-grid, .contact-block {
+        grid-template-columns: 1fr;
+      }
+      .hero-colophon {
+        border-left: none;
+        border-top: 2px solid var(--black);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+      .essay-row {
+        grid-template-columns: 96px 1fr;
+        gap: 16px;
+      }
+      .essay-desc {
+        grid-column: 1 / -1;
+      }
+      .essay-meta {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+      .contact-right {
+        text-align: left;
+      }
+      #moire-canvas {
+        height: 310px;
+      }
+      .footer-line {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand-mark">
+        <span class="red-square" aria-hidden="true"></span>
+        <span>CHROME 00</span>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#index">01 Index</a>
+        <a href="#manifesto">02 Manifesto</a>
+        <a href="#biography">03 Biography</a>
+        <a href="#contact">04 Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <p class="issue-line">EDITION <strong>19</strong> · SWISS PHOTO-ESSAY &amp; EDITORIAL SYSTEMS</p>
+            <h1 id="hero-heading">KASPAR<br />LINDHOLM</h1>
+          </div>
+          <div class="hero-colophon">
+            <p>
+              Editorial art director and typographic engineer designing high-contrast monographs, exhibition catalogues, and optical digital publications from Basel and Berlin.
+            </p>
+            <div class="hero-meta-grid">
+              <div><span>BASE</span>BASEL / BERLIN</div>
+              <div><span>DISCIPLINE</span>EDITORIAL / OPTICAL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="moire-plate">
+          <canvas id="moire-canvas" aria-label="Interactive kinetic moire interference pattern responding to pointer movement"></canvas>
+          <div class="plate-bar">
+            <span id="moire-status">PLATE 00 · MOIRÉ INTERFERENCE FIELD · MOVE POINTER TO SHIFT PHASE</span>
+            <div class="pitch-controls" role="group" aria-label="Ring pitch density">
+              <span>PITCH:</span>
+              <button type="button" class="pitch-btn" data-pitch="12">COARSE</button>
+              <button type="button" class="pitch-btn active" data-pitch="8">STANDARD</button>
+              <button type="button" class="pitch-btn" data-pitch="5.5">FINE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="index" class="index-section" aria-labelledby="index-heading">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 id="index-heading" class="section-label">Selected Monograph Index</h2>
+          <span class="section-count">04 WORKS · 2022–2026</span>
+        </div>
+
+        <article class="essay-row">
+          <div class="giant-num">01</div>
+          <div>
+            <h3 class="essay-title">Lichtbild / Concrete</h3>
+            <div class="essay-client">Fotostiftung Schweiz · Winterthur</div>
+          </div>
+          <p class="essay-desc">
+            Digital photo-essay and 320-page hardcover exhibition monograph indexing Brutalist Alpine infrastructure through high-contrast silver-gelatin contact sheets and strict 12-column grids.
+          </p>
+          <div class="essay-meta">
+            <div class="essay-year">2026</div>
+            <div class="essay-format">PRINT + WEB ESSAY</div>
+          </div>
+        </article>
+
+        <article class="essay-row">
+          <div class="giant-num">02</div>
+          <div>
+            <h3 class="essay-title">Raster &amp; Signal 1968</h3>
+            <div class="essay-client">Haus der Elektronischen Künste · Basel</div>
+          </div>
+          <p class="essay-desc">
+            Interactive archival exhibition documenting early Swiss plotter graphics and optical moiré posters, rebuilt with real-time vector interference engines and zero raster compression.
+          </p>
+          <div class="essay-meta">
+            <div class="essay-year">2025</div>
+            <div class="essay-format">EXHIBITION SYSTEM</div>
+          </div>
+        </article>
+
+        <article class="essay-row">
+          <div class="giant-num">03</div>
+          <div>
+            <h3 class="essay-title">Katalog Nullpunkt</h3>
+            <div class="essay-client">Spector Books · Leipzig</div>
+          </div>
+          <p class="essay-desc">
+            Complete typographic identity and online catalogue for an independent architecture press, stripping navigation down to stark tabular indices and single-signal red annotations.
+          </p>
+          <div class="essay-meta">
+            <div class="essay-year">2024</div>
+            <div class="essay-format">PUBLISHING PLATFORM</div>
+          </div>
+        </article>
+
+        <article class="essay-row">
+          <div class="giant-num">04</div>
+          <div>
+            <h3 class="essay-title">Monolith Type Foundry</h3>
+            <div class="essay-client">Zurich Independent Foundry</div>
+          </div>
+          <p class="essay-desc">
+            Variable-axis specimen website and optical-size testing laboratory for grotesque display families, featuring live ink-trap magnification and print-ready PDF proof generation.
+          </p>
+          <div class="essay-meta">
+            <div class="essay-year">2023</div>
+            <div class="essay-format">TYPE SPECIMEN</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="manifesto" class="manifesto-band" aria-labelledby="manifesto-heading">
+      <div class="wrap manifesto-inner">
+        <div class="manifesto-kicker" id="manifesto-heading">MANIFESTO · 00</div>
+        <div>
+          <p class="manifesto-quote">
+            Eliminate decoration until only proportion, contrast, and optical tension remain. Color is never ambience; it is an alarm.
+          </p>
+          <p class="manifesto-sub">
+            Working strictly in pure black, pure white, and a single calibrated red signal forces every typographic hierarchy, negative space, and kinetic transition to justify its presence mathematically.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="biography" aria-labelledby="bio-heading">
+      <div class="wrap bio-grid">
+        <div class="bio-copy">
+          <h2 id="bio-heading">Practice &amp; Chronology</h2>
+          <p>
+            Kaspar Lindholm studied visual communication at the Basel School of Design before leading editorial digital systems in Berlin. His work bridges Swiss book architecture and browser-native kinetic typography.
+          </p>
+          <p>
+            Guest lecturer in Systematic Typography at FHNW Basel and regular contributor to European design monographs.
+          </p>
+        </div>
+        <div>
+          <table class="cv-table" aria-label="Career chronology">
+            <tbody>
+              <tr>
+                <td class="cv-year">2023—2026</td>
+                <td><div class="cv-role">Principal, Studio Chrome 00</div><div class="cv-org">Basel &amp; Berlin</div></td>
+              </tr>
+              <tr>
+                <td class="cv-year">2020—2023</td>
+                <td><div class="cv-role">Senior Editorial Director</div><div class="cv-org">Norma &amp; Partner, Berlin</div></td>
+              </tr>
+              <tr>
+                <td class="cv-year">2018—2020</td>
+                <td><div class="cv-role">Interaction Designer</div><div class="cv-org">Kunsthalle Zürich Digital Lab</div></td>
+              </tr>
+              <tr>
+                <td class="cv-year">2014—2018</td>
+                <td><div class="cv-role">B.A. Visual Communication</div><div class="cv-org">Basel School of Design (FHNW)</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="contact-block">
+          <div>
+            <p class="contact-kicker" id="contact-heading">DIRECT EDITORIAL INQUIRIES</p>
+            <a class="contact-link" href="mailto:kaspar@chrome00.ch">kaspar@chrome00.ch</a>
+          </div>
+          <div class="contact-right">
+            <div>ST. ALBAN-VORSTADT 64, 4052 BASEL</div>
+            <div>LINIENSTRASSE 142, 10115 BERLIN</div>
+            <div>+41 61 588 04 19</div>
+          </div>
+        </div>
+        <footer class="footer-line">
+          <span>© 2026 KASPAR LINDHOLM · CHROME 00 EDITION XIX</span>
+          <span>PURE MONOCHROME · SIGNAL #E11D48</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("moire-canvas");
+      const statusEl = document.getElementById("moire-status");
+      const pitchBtns = document.querySelectorAll(".pitch-btn");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let pitch = 8;
+      let targetX = 0.58;
+      let targetY = 0.46;
+      let curX = 0.58;
+      let curY = 0.46;
+      let pointerActive = false;
+      let t = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+
+      pitchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pitchBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          pitch = parseFloat(btn.dataset.pitch);
+          draw();
+        });
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        targetX = Math.max(0.1, Math.min(0.9, (e.clientX - rect.left) / rect.width));
+        targetY = Math.max(0.1, Math.min(0.9, (e.clientY - rect.top) / rect.height));
+        pointerActive = true;
+        if (reducedMotion) {
+          curX = targetX;
+          curY = targetY;
+          draw();
+        }
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        pointerActive = false;
+      });
+
+      function drawRingSet(cx, cy, maxR, step, strokeStyle, lw) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lw;
+        for (let r = step; r <= maxR; r += step) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      function draw() {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+
+        const maxR = Math.hypot(width, height) * 0.72;
+        const c1x = width * 0.44;
+        const c1y = height * 0.5;
+        const c2x = width * curX;
+        const c2y = height * curY;
+
+        // Primary stationary concentric rings
+        drawRingSet(c1x, c1y, maxR, pitch, "#0a0a0a", 1.35);
+
+        // Secondary kinetic concentric rings generating moire interference
+        drawRingSet(c2x, c2y, maxR, pitch * 1.03, "#0a0a0a", 1.35);
+
+        // Signal red registration crosshairs at focal centers
+        ctx.strokeStyle = "#e11d48";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(c2x - 10, c2y);
+        ctx.lineTo(c2x + 10, c2y);
+        ctx.moveTo(c2x, c2y - 10);
+        ctx.lineTo(c2x, c2y + 10);
+        ctx.stroke();
+
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.arc(c1x, c1y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dx = Math.round(c2x - c1x);
+        const dy = Math.round(c2y - c1y);
+        statusEl.textContent = `PLATE 00 · PHASE ΔX ${dx >= 0 ? "+" : ""}${dx}PX / ΔY ${dy >= 0 ? "+" : ""}${dy}PX · PITCH ${pitch}PX`;
+      }
+
+      function animate() {
+        if (!pointerActive) {
+          t += 0.014;
+          targetX = 0.5 + Math.cos(t) * 0.14;
+          targetY = 0.5 + Math.sin(t * 0.75) * 0.12;
+        }
+        curX += (targetX - curX) * 0.09;
+        curY += (targetY - curY) * 0.09;
+        draw();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      if (!reducedMotion) {
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

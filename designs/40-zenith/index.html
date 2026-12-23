@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="40-zenith">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZENITH — Nadia Al-Mansoor | Celestial Observatory &amp; Spatial Direction</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #080a0f;
+      --night-surface: rgba(14, 18, 28, 0.72);
+      --ivory: #f4f2ec;
+      --gold: #d4b475;
+      --gold-dim: rgba(212, 180, 117, 0.28);
+      --silver: #8e99ab;
+      --line: rgba(244, 242, 236, 0.12);
+      --serif: 'Cormorant', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--night);
+      color: var(--ivory);
+      font-family: var(--sans);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--night);
+      color: var(--ivory);
+      line-height: 1.7;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Fixed Three.js Celestial Observatory Canvas */
+    #zenithCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Serene Observatory Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 10, 15, 0.76);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    .brand-edition {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .nav-links a {
+      transition: color 220ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .coord-readout {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--silver);
+      letter-spacing: 0.1em;
+    }
+
+    /* Centered Observatory Manifesto Hero */
+    .hero {
+      min-height: 86vh;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 96px 32px 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .celestial-index {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 7.6vw, 6.8rem);
+      font-weight: 300;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      color: var(--ivory);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-manifesto {
+      max-width: 600px;
+      font-size: 1.04rem;
+      font-weight: 300;
+      color: var(--silver);
+      line-height: 1.82;
+    }
+
+    .hero-axis {
+      width: 1px;
+      height: 64px;
+      background: linear-gradient(180deg, var(--gold) 0%, rgba(212, 180, 117, 0) 100%);
+      margin-top: 8px;
+    }
+
+    .zoom-hint {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    /* Main Content Sections */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section {
+      padding: 96px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-center-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 64px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--ivory);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 0.96rem;
+      color: var(--silver);
+      font-weight: 300;
+    }
+
+    /* Numbered Opus Gallery */
+    .opus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .opus-card {
+      background: var(--night-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      padding: 36px 40px;
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: baseline;
+      transition: border-color 280ms ease, transform 280ms ease;
+    }
+
+    .opus-card:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-3px);
+    }
+
+    .opus-num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .opus-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .opus-desc {
+      font-size: 0.94rem;
+      color: var(--silver);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .opus-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--silver);
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+    }
+
+    .opus-meta span strong {
+      display: block;
+      color: var(--ivory);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* Observatory Bio & Chronology */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .bio-panel {
+      background: var(--night-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bio-quote {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--gold);
+    }
+
+    .bio-panel p {
+      font-size: 0.94rem;
+      color: var(--silver);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .ephemeris {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .ephemeris li {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) 110px;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .ep-year {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--gold);
+    }
+
+    .ep-title {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+
+    .ep-org {
+      font-size: 0.86rem;
+      color: var(--silver);
+      font-weight: 300;
+    }
+
+    .ep-loc {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--silver);
+      text-align: right;
+    }
+
+    /* Finale Contact */
+    .finale-contact {
+      padding: 96px 0 48px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .finale-contact h2 {
+      max-width: 720px;
+    }
+
+    .contact-cta {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 15px 30px;
+      background: var(--night-surface);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .contact-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--night);
+    }
+
+    .observatory-coords {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--silver);
+      letter-spacing: 0.12em;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .site-footer {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding: 24px 32px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--silver);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .opus-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 28px;
+      }
+      .opus-meta {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 16px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .bio-grid {
+        grid-template-columns: 1fr;
+      }
+      .coord-readout {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner,
+      main,
+      .site-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .hero {
+        padding: 72px 18px 64px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .ephemeris li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .ep-loc {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="zenithCanvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-title">ZENITH</span>
+          <span class="brand-edition">XL</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#opus">Opus</a>
+          <a href="#ephemeris">Practice</a>
+          <a href="#correspondence">Contact</a>
+        </nav>
+        <div class="coord-readout" id="zoomReadout">ALT 90.0° · DIST 6.80 AU</div>
+      </div>
+    </header>
+
+    <section class="hero" id="top" aria-label="Observatory manifesto">
+      <span class="celestial-index">NADIA AL-MANSOOR · GENEVA &amp; DUBAI · EDITION XL</span>
+      <h1>Designing instruments for <em>stillness,</em> scale, and celestial time.</h1>
+      <p class="hero-manifesto">
+        Nadia Al-Mansoor is a creative director and spatial computing architect crafting planetarium installations, horological digital flagships, and generative observatory experiences.
+      </p>
+      <div class="hero-axis" aria-hidden="true"></div>
+      <span class="zoom-hint">SCROLL TO DESCEND THROUGH THE CONSTELLATION SPHERE</span>
+    </section>
+
+    <main>
+      <section class="section" id="opus" aria-labelledby="opus-heading">
+        <div class="section-center-head">
+          <span class="section-eyebrow">Selected Works</span>
+          <h2 id="opus-heading">Numbered Opus Gallery</h2>
+          <p class="section-lead">
+            Four commissioned works exploring astronomical precision, generative light, and quiet luxury craft.
+          </p>
+        </div>
+
+        <div class="opus-list">
+          <article class="opus-card">
+            <div class="opus-num">Opus I</div>
+            <div>
+              <h3 class="opus-title">Astrolabe 2026 — Geneva Horology Pavilion</h3>
+              <p class="opus-desc">
+                Real-time celestial projection dome synchronized to a perpetual-calendar tourbillon movement, rendering live sidereal sky maps for visitors across an 18-meter acoustic vault.
+              </p>
+            </div>
+            <div class="opus-meta">
+              <span>YEAR<strong>2026</strong></span>
+              <span>DISCIPLINE<strong>Spatial WebGL &amp; Exhibition</strong></span>
+              <span>COMMISSION<strong>Maison Valmont, Geneva</strong></span>
+            </div>
+          </article>
+
+          <article class="opus-card">
+            <div class="opus-num">Opus II</div>
+            <div>
+              <h3 class="opus-title">Al-Ula Dark Sky Atlas</h3>
+              <p class="opus-desc">
+                Interactive nocturnal star-chart publication preserving Arabian desert celestial navigation traditions alongside contemporary light-pollution telemetry.
+              </p>
+            </div>
+            <div class="opus-meta">
+              <span>YEAR<strong>2025</strong></span>
+              <span>DISCIPLINE<strong>Interactive Publication</strong></span>
+              <span>COMMISSION<strong>Manara Observatory</strong></span>
+            </div>
+          </article>
+
+          <article class="opus-card">
+            <div class="opus-num">Opus III</div>
+            <div>
+              <h3 class="opus-title">Solstice Chamber — Generative Sound &amp; Light</h3>
+              <p class="opus-desc">
+                Architectural light-field sculpture driven by real-time solar ephemeris data, shifting champagne-gold spectral intensity across forty-eight suspended brass filaments.
+              </p>
+            </div>
+            <div class="opus-meta">
+              <span>YEAR<strong>2024</strong></span>
+              <span>DISCIPLINE<strong>Kinetic Installation</strong></span>
+              <span>COMMISSION<strong>Kunsthaus Basel</strong></span>
+            </div>
+          </article>
+
+          <article class="opus-card">
+            <div class="opus-num">Opus IV</div>
+            <div>
+              <h3 class="opus-title">Meridian — Private Aviation Cabin Interface</h3>
+              <p class="opus-desc">
+                Ultra-quiet nocturnal cabin lighting and circadian flight-progress display designed to eliminate blue-light glare during transcontinental overnight crossings.
+              </p>
+            </div>
+            <div class="opus-meta">
+              <span>YEAR<strong>2023</strong></span>
+              <span>DISCIPLINE<strong>Ambient Interface</strong></span>
+              <span>COMMISSION<strong>Aurelia Bespoke Interiors</strong></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="ephemeris" aria-labelledby="ephemeris-heading">
+        <div class="section-center-head">
+          <span class="section-eyebrow">Practice &amp; Chronology</span>
+          <h2 id="ephemeris-heading">The Observatory</h2>
+          <p class="section-lead">
+            Bridging Swiss horological restraint with real-time computational geometry.
+          </p>
+        </div>
+
+        <div class="bio-grid">
+          <div class="bio-panel">
+            <blockquote class="bio-quote">
+              “When an interface achieves true clarity, it disappears into the quiet rhythm of observation.”
+            </blockquote>
+            <p>
+              Educated in Architecture at EPFL Lausanne and Computational Media in London, Nadia Al-Mansoor leads an independent atelier collaborating with watchmakers, cultural foundations, and architectural practices worldwide.
+            </p>
+          </div>
+
+          <ol class="ephemeris">
+            <li>
+              <span class="ep-year">2026</span>
+              <div>
+                <div class="ep-title">Grand Prix — Spatial Digital Craft</div>
+                <div class="ep-org">Astrolabe Pavilion, Geneva</div>
+              </div>
+              <span class="ep-loc">GENEVA</span>
+            </li>
+            <li>
+              <span class="ep-year">2024</span>
+              <div>
+                <div class="ep-title">Keynote: Quiet Computation</div>
+                <div class="ep-org">OFFF Barcelona Main Stage</div>
+              </div>
+              <span class="ep-loc">BARCELONA</span>
+            </li>
+            <li>
+              <span class="ep-year">2022</span>
+              <div>
+                <div class="ep-title">Founded Studio Zenith</div>
+                <div class="ep-org">Geneva &amp; Dubai Design District</div>
+              </div>
+              <span class="ep-loc">GVA / DXB</span>
+            </li>
+            <li>
+              <span class="ep-year">2018</span>
+              <div>
+                <div class="ep-title">Lead Creative Technologist</div>
+                <div class="ep-org">Atelier Lumière, Zurich</div>
+              </div>
+              <span class="ep-loc">ZURICH</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="finale-contact" id="correspondence" aria-labelledby="contact-heading">
+        <span class="section-eyebrow">Correspondence</span>
+        <h2 id="contact-heading">Selected commissions &amp; institutional partnerships for 2026–2027.</h2>
+        <a class="contact-cta" href="mailto:nadia@zenith-observatory.ch">NADIA@ZENITH-OBSERVATORY.CH</a>
+        <div class="observatory-coords">
+          <span>GENEVA · 46°12'N 06°08'E</span>
+          <span>DUBAI · 25°11'N 55°17'E</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 ZENITH — NADIA AL-MANSOOR</span>
+      <span>EDITION 40 · CELESTIAL FINALE</span>
+    </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    const canvas = document.getElementById('zenithCanvas');
+    const zoomReadout = document.getElementById('zoomReadout');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 0, 6.8);
+
+    // Master celestial group
+    const observatory = new THREE.Group();
+    scene.add(observatory);
+
+    // Golden constellation sphere (icosahedron wireframe + star nodes)
+    const sphereGeo = new THREE.IcosahedronGeometry(2.35, 2);
+    const wireGeo = new THREE.WireframeGeometry(sphereGeo);
+    const wireMat = new THREE.LineBasicMaterial({
+      color: 0xd4b475,
+      transparent: true,
+      opacity: 0.24
+    });
+    const constellationMesh = new THREE.LineSegments(wireGeo, wireMat);
+    observatory.add(constellationMesh);
+
+    // Golden star vertices on the sphere
+    const nodeMat = new THREE.PointsMaterial({
+      color: 0xf4f2ec,
+      size: 0.055,
+      transparent: true,
+      opacity: 0.9
+    });
+    const nodePoints = new THREE.Points(sphereGeo, nodeMat);
+    observatory.add(nodePoints);
+
+    // Equatorial & ecliptic brass rings
+    const ringGeo = new THREE.RingGeometry(2.85, 2.875, 128);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xd4b475,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.32
+    });
+    const eqRing = new THREE.Mesh(ringGeo, ringMat);
+    eqRing.rotation.x = Math.PI / 2.2;
+    observatory.add(eqRing);
+
+    const ecRing = new THREE.Mesh(
+      new THREE.RingGeometry(3.22, 3.235, 128),
+      new THREE.MeshBasicMaterial({
+        color: 0x8e99ab,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.22
+      })
+    );
+    ecRing.rotation.x = Math.PI / 3.1;
+    ecRing.rotation.y = 0.55;
+    observatory.add(ecRing);
+
+    // Deep background starfield
+    const starCount = 900;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      const r = 10 + Math.random() * 34;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      starPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      starPositions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xd4b475,
+      size: 0.06,
+      transparent: true,
+      opacity: 0.55
+    });
+    const starfield = new THREE.Points(starGeo, starMat);
+    scene.add(starfield);
+
+    let scrollProgress = 0;
+    let currentZ = 6.8;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    function updateScroll() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    }
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    });
+
+    function resize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    updateScroll();
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      const t = clock.getElapsedTime();
+      const targetZ = 6.8 - scrollProgress * 3.45;
+      currentZ += (targetZ - currentZ) * (reducedMotion ? 1 : 0.07);
+      camera.position.z = currentZ;
+
+      if (!reducedMotion) {
+        observatory.rotation.y = t * 0.08 + scrollProgress * 1.15 + pointerX * 0.18;
+        observatory.rotation.x = t * 0.03 + pointerY * 0.12;
+        starfield.rotation.y = -t * 0.015;
+      } else {
+        observatory.rotation.y = 0.4 + scrollProgress * 0.6;
+        observatory.rotation.x = 0.2;
+      }
+
+      if (zoomReadout) {
+        const alt = (90 - scrollProgress * 32).toFixed(1);
+        zoomReadout.textContent = `ALT ${alt}° · DIST ${currentZ.toFixed(2)} AU`;
+      }
+
+      renderer.render(scene, camera);
+      if (!reducedMotion) {
+        requestAnimationFrame(animate);
+      }
+    }
+
+    if (reducedMotion) {
+      window.addEventListener('scroll', () => {
+        updateScroll();
+        animate();
+      }, { passive: true });
+    }
+
+    animate();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

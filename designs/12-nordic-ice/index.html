@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="12-nordic-ice">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FJORD — Soren Lindqvist · Glacial Architecture &amp; Spatial Systems</title>
+  <meta name="description" content="Glacial Scandinavian minimalism portfolio of Soren Lindqvist, spatial architect and environmental interaction designer in Bergen, Norway.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glacier: #f1f5f7;
+      --surface: #f8fbfc;
+      --frost: #dde6ec;
+      --slate: #132028;
+      --slate-muted: #506573;
+      --steel: #3b6e8c;
+      --rule: rgba(19, 32, 40, 0.11);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--glacier);
+      color: var(--slate);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    #ice-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ultra-airy Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(241, 245, 247, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .wordmark {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.28em;
+      text-decoration: none;
+      color: var(--slate);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--steel); }
+
+    /* Metric / Imperial Switch */
+    .unit-switch {
+      display: inline-flex;
+      background: var(--frost);
+      padding: 3px;
+      border-radius: 3px;
+      border: 1px solid var(--rule);
+    }
+    .unit-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--slate-muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 0.36rem 0.72rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .unit-btn.active {
+      background: var(--slate);
+      color: var(--glacier);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    /* Asymmetric Glacial Hero */
+    .hero {
+      padding: 7rem 0 6.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .hero-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--steel);
+      margin-bottom: 1.75rem;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(3rem, 6.4vw, 5.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--slate);
+      max-width: 13ch;
+      margin-bottom: 2.2rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--steel);
+    }
+    .hero-intro {
+      font-size: 1.08rem;
+      color: var(--slate-muted);
+      max-width: 48ch;
+      margin-bottom: 2.4rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.65rem;
+      background: var(--slate);
+      color: var(--glacier);
+      text-decoration: none;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease;
+    }
+    .hero-cta:hover { background: var(--steel); }
+
+    .elevation-card {
+      background: rgba(248, 251, 252, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      padding: 2rem;
+    }
+    .elevation-card-head {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--steel);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+    }
+    .datum-list {
+      display: grid;
+      gap: 1.15rem;
+    }
+    .datum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.7rem;
+    }
+    .datum-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .datum-label {
+      font-size: 0.84rem;
+      color: var(--slate-muted);
+    }
+    .datum-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    /* Gallery Sections */
+    .gallery-section {
+      padding: 5.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .section-header {
+      display: grid;
+      grid-template-columns: 0.45fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+      align-items: baseline;
+    }
+    .section-index {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .section-header h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    /* Asymmetric Project Plates */
+    .project-stack {
+      display: grid;
+      gap: 4.5rem;
+    }
+    .project-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .project-row.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .project-row.reverse .project-visual { order: 2; }
+    .project-visual {
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(155deg, var(--surface) 0%, var(--frost) 100%);
+      border: 1px solid var(--rule);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .visual-contour {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .visual-tag {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .visual-elev {
+      position: relative;
+      z-index: 1;
+      font-family: "Newsreader", serif;
+      font-size: 2.3rem;
+      font-weight: 300;
+      color: var(--slate);
+    }
+    .project-copy h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.9rem;
+      line-height: 1.18;
+      margin-bottom: 0.85rem;
+    }
+    .project-copy p {
+      color: var(--slate-muted);
+      margin-bottom: 1.5rem;
+      max-width: 44ch;
+    }
+    .project-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--rule);
+    }
+    .project-metrics dt {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+      margin-bottom: 0.25rem;
+    }
+    .project-metrics dd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    /* Field Chronology */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .bio-statement {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      line-height: 1.48;
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+    }
+    .bio-body {
+      color: var(--slate-muted);
+      font-size: 0.98rem;
+    }
+    .chronology {
+      border-top: 1px solid var(--rule);
+    }
+    .chrono-row {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 1.5rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .chrono-year {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--steel);
+    }
+    .chrono-role h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .chrono-role p {
+      font-size: 0.9rem;
+      color: var(--slate-muted);
+    }
+    .chrono-elev {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--slate-muted);
+      white-space: nowrap;
+    }
+
+    /* Contact Band */
+    .contact-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: rgba(248, 251, 252, 0.82);
+      border: 1px solid var(--rule);
+      padding: 3rem;
+    }
+    .contact-band h2 {
+      font-family: "Newsreader", serif;
+      font-weight: 300;
+      font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .contact-band p { color: var(--slate-muted); max-width: 42ch; }
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+      align-content: center;
+    }
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.7rem;
+      font-size: 0.94rem;
+    }
+    .contact-list span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+    .contact-list a {
+      color: var(--slate);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-list a:hover { color: var(--steel); }
+
+    footer.fjord-footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero, .section-header, .project-row, .project-row.reverse, .bio-grid, .contact-band {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .project-row.reverse .project-visual { order: 0; }
+      .hero { padding: 4.5rem 0 4rem; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .topbar-inner, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .chrono-row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .contact-band { padding: 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ice-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#top">FJORD</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#works">01 Works</a>
+        <a href="#practice">02 Practice</a>
+        <a href="#contact">03 Studio</a>
+      </nav>
+      <div class="unit-switch" role="group" aria-label="Measurement unit system">
+        <button type="button" class="unit-btn active" data-unit="metric" aria-pressed="true">METRIC (m)</button>
+        <button type="button" class="unit-btn" data-unit="imperial" aria-pressed="false">IMPERIAL (ft)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <p class="hero-eyebrow">SOREN LINDQVIST · BERGEN, NORWAY · 60.3913° N</p>
+        <h1>Architecture shaped by <em>winter light</em> and silence.</h1>
+        <p class="hero-intro">Spatial architect and environmental interaction designer crafting Nordic civic pavilions, glacial telemetry installations, and calm digital wayfinding systems for extreme northern latitudes.</p>
+        <a class="hero-cta" href="#works">View Selected Works &rarr;</a>
+      </div>
+
+      <aside class="elevation-card" aria-label="Bergen Station Telemetry">
+        <div class="elevation-card-head">
+          <span>HARDANGERVIDDA DATUM</span>
+          <span id="unit-badge">SI METRIC</span>
+        </div>
+        <div class="datum-list">
+          <div class="datum-row">
+            <span class="datum-label">Studio Elevation</span>
+            <span class="datum-value" data-metric="42 m" data-imperial="138 ft">42 m</span>
+          </div>
+          <div class="datum-row">
+            <span class="datum-label">Highest Commission</span>
+            <span class="datum-value" data-metric="1,420 m" data-imperial="4,659 ft">1,420 m</span>
+          </div>
+          <div class="datum-row">
+            <span class="datum-label">Winter Mean Temp</span>
+            <span class="datum-value" data-metric="-6.4 °C" data-imperial="20.5 °F">-6.4 °C</span>
+          </div>
+          <div class="datum-row">
+            <span class="datum-label">Fjord Sounding Depth</span>
+            <span class="datum-value" data-metric="1,308 m" data-imperial="4,291 ft">1,308 m</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="works" class="gallery-section" aria-labelledby="works-title">
+      <div class="section-header">
+        <span class="section-index">01 / SELECTED COMMISSIONS</span>
+        <h2 id="works-title">Spaces calibrated to snow load, sea mist, and low solar arcs.</h2>
+      </div>
+
+      <div class="project-stack">
+        <article class="project-row">
+          <div class="project-visual">
+            <svg class="visual-contour" viewBox="0 0 600 375" fill="none" aria-hidden="true">
+              <path d="M-20 290 C 120 220, 260 310, 420 190 C 500 130, 560 140, 620 95" stroke="#3b6e8c" stroke-width="1"/>
+              <path d="M-20 330 C 140 265, 290 340, 450 230 C 520 180, 570 190, 620 145" stroke="#3b6e8c" stroke-width="0.75" opacity="0.6"/>
+              <line x1="0" y1="188" x2="600" y2="188" stroke="#132028" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.35"/>
+            </svg>
+            <div class="visual-tag">
+              <span>PLATE 01 · JOSTEDALSBREEN</span>
+              <span>2025</span>
+            </div>
+            <div class="visual-elev" data-metric="1,420 m ASL" data-imperial="4,659 ft ASL">1,420 m ASL</div>
+          </div>
+          <div class="project-copy">
+            <h3>Briksdal Glacial Observatory</h3>
+            <p>A cantilevered cedar and low-iron glass shelter paired with an ambient e-ink climate ledger tracking glacier mass balance in real time for alpine researchers and visitors.</p>
+            <dl class="project-metrics">
+              <div>
+                <dt>Span</dt>
+                <dd data-metric="28.4 m" data-imperial="93.2 ft">28.4 m</dd>
+              </div>
+              <div>
+                <dt>Snow Load</dt>
+                <dd data-metric="6.8 kN/m²" data-imperial="142 psf">6.8 kN/m²</dd>
+              </div>
+              <div>
+                <dt>Visibility</dt>
+                <dd data-metric="18 km" data-imperial="11.2 mi">18 km</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project-row reverse">
+          <div class="project-visual">
+            <svg class="visual-contour" viewBox="0 0 600 375" fill="none" aria-hidden="true">
+              <circle cx="390" cy="185" r="118" stroke="#3b6e8c" stroke-width="1"/>
+              <circle cx="390" cy="185" r="76" stroke="#3b6e8c" stroke-width="0.75" opacity="0.6"/>
+              <line x1="60" y1="185" x2="540" y2="185" stroke="#132028" stroke-width="0.6" opacity="0.35"/>
+            </svg>
+            <div class="visual-tag">
+              <span>PLATE 02 · LOFOTEN ARCHIPELAGO</span>
+              <span>2024</span>
+            </div>
+            <div class="visual-elev" data-metric="14 m ASL" data-imperial="46 ft ASL">14 m ASL</div>
+          </div>
+          <div class="project-copy">
+            <h3>Reine Tide &amp; Acoustic Pavilion</h3>
+            <p>Coastal listening house anchored directly into granite bedrock. Hydrophones beneath the pier translate North Sea swell frequencies into understated visual wave tables inside the gallery.</p>
+            <dl class="project-metrics">
+              <div>
+                <dt>Tidal Range</dt>
+                <dd data-metric="3.2 m" data-imperial="10.5 ft">3.2 m</dd>
+              </div>
+              <div>
+                <dt>Floor Area</dt>
+                <dd data-metric="165 m²" data-imperial="1,776 ft²">165 m²</dd>
+              </div>
+              <div>
+                <dt>Wind Rating</dt>
+                <dd data-metric="48 m/s" data-imperial="107 mph">48 m/s</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="project-row">
+          <div class="project-visual">
+            <svg class="visual-contour" viewBox="0 0 600 375" fill="none" aria-hidden="true">
+              <rect x="85" y="70" width="430" height="235" stroke="#3b6e8c" stroke-width="0.9"/>
+              <line x1="85" y1="150" x2="515" y2="150" stroke="#3b6e8c" stroke-width="0.6" opacity="0.5"/>
+              <line x1="270" y1="70" x2="270" y2="305" stroke="#3b6e8c" stroke-width="0.6" opacity="0.5"/>
+            </svg>
+            <div class="visual-tag">
+              <span>PLATE 03 · TROMSØ ARCTIC MUSEUM</span>
+              <span>2024</span>
+            </div>
+            <div class="visual-elev" data-metric="112 m ASL" data-imperial="367 ft ASL">112 m ASL</div>
+          </div>
+          <div class="project-copy">
+            <h3>Polar Night Exhibition System</h3>
+            <p>Complete architectural wayfinding and low-glare digital catalog for an exhibition on Arctic cartography, calibrated to preserve dark-adapted human vision at 25 lux.</p>
+            <dl class="project-metrics">
+              <div>
+                <dt>Gallery Run</dt>
+                <dd data-metric="94 m" data-imperial="308 ft">94 m</dd>
+              </div>
+              <div>
+                <dt>Ceiling Clear</dt>
+                <dd data-metric="5.6 m" data-imperial="18.4 ft">5.6 m</dd>
+              </div>
+              <div>
+                <dt>Light Level</dt>
+                <dd>25 lux</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="practice" class="gallery-section" aria-labelledby="practice-title">
+      <div class="section-header">
+        <span class="section-index">02 / PRACTICE &amp; CHRONOLOGY</span>
+        <h2 id="practice-title">Restraint as an environmental discipline.</h2>
+      </div>
+      <div class="bio-grid">
+        <div>
+          <p class="bio-statement">Founded in Bergen in 2019, Studio Fjord works at the threshold between timber-and-stone architecture and quiet digital instrumentation.</p>
+          <p class="bio-body">Soren Lindqvist graduated from the Oslo School of Architecture and Design (AHO) before spending five years designing alpine infrastructure across western Norway and Iceland. Every project begins with a full-year site study of wind, light, and material weathering.</p>
+        </div>
+        <div class="chronology">
+          <div class="chrono-row">
+            <span class="chrono-year">2019 — NOW</span>
+            <div class="chrono-role">
+              <h3>Founder &amp; Principal Architect, Studio Fjord</h3>
+              <p>Bergen · Civic pavilions, museum spatial systems, climate observatories.</p>
+            </div>
+            <span class="chrono-elev" data-metric="42 m" data-imperial="138 ft">42 m</span>
+          </div>
+          <div class="chrono-row">
+            <span class="chrono-year">2016 — 2019</span>
+            <div class="chrono-role">
+              <h3>Lead Spatial Designer, Nordlys Arkitekter</h3>
+              <p>Oslo · National scenic route overlooks and ferry terminal wayfinding.</p>
+            </div>
+            <span class="chrono-elev" data-metric="23 m" data-imperial="75 ft">23 m</span>
+          </div>
+          <div class="chrono-row">
+            <span class="chrono-year">2013 — 2016</span>
+            <div class="chrono-role">
+              <h3>Research Associate, Reykjavík Cold-Climate Lab</h3>
+              <p>Iceland · Daylight modeling and passive geothermal timber envelopes.</p>
+            </div>
+            <span class="chrono-elev" data-metric="61 m" data-imperial="200 ft">61 m</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="gallery-section" aria-labelledby="contact-title">
+      <div class="contact-band">
+        <div>
+          <h2 id="contact-title">Inquire for 2026–2027 spatial &amp; digital commissions.</h2>
+          <p>We collaborate with cultural institutions, environmental research bodies, and hospitality stewards across Northern Europe and North America.</p>
+        </div>
+        <ul class="contact-list">
+          <li><span>Direct Mail</span><a href="mailto:soren@fjord-studio.no">soren@fjord-studio.no</a></li>
+          <li><span>Studio</span><span>Bryggen 14, 5003 Bergen, NO</span></li>
+          <li><span>Telephone</span><span>+47 55 21 08 40</span></li>
+          <li><span>Coordinates</span><span>60°23′29″N 05°19′27″E</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="fjord-footer">
+      <span>FJORD · EDITION XII · SOREN LINDQVIST</span>
+      <span>BERGEN, NORWAY · GLACIAL MINIMALISM</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // Interactive Metric / Imperial Unit Toggle
+      const unitBtns = document.querySelectorAll(".unit-btn");
+      const unitBadge = document.getElementById("unit-badge");
+      const convertible = document.querySelectorAll("[data-metric][data-imperial]");
+
+      unitBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const unit = btn.dataset.unit;
+          unitBtns.forEach((b) => {
+            const active = b.dataset.unit === unit;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          unitBadge.textContent = unit === "metric" ? "SI METRIC" : "US IMPERIAL";
+          convertible.forEach((el) => {
+            el.textContent = el.dataset[unit];
+          });
+        });
+      });
+
+      // Canvas 2D slow-drifting crystalline ice-refraction ribbons responding to pointer
+      const canvas = document.getElementById("ice-canvas");
+      const ctx = canvas.getContext("2d");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0, height = 0, dpr = 1;
+      let mx = 0.5, my = 0.4, tx = 0.5, ty = 0.4;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        tx = e.clientX / Math.max(1, width);
+        ty = e.clientY / Math.max(1, height);
+      }, { passive: true });
+
+      const ribbons = [
+        { yBase: 0.24, amp: 46, freq: 0.0024, speed: 0.00028, width: 110, alpha: 0.16, color: "59, 110, 140" },
+        { yBase: 0.48, amp: 64, freq: 0.0019, speed: 0.00022, width: 150, alpha: 0.12, color: "147, 184, 206" },
+        { yBase: 0.72, amp: 38, freq: 0.0028, speed: 0.00032, width: 90, alpha: 0.14, color: "59, 110, 140" }
+      ];
+
+      function render(t) {
+        ctx.clearRect(0, 0, width, height);
+        mx += (tx - mx) * 0.035;
+        my += (ty - my) * 0.035;
+
+        const pointerShiftX = (mx - 0.5) * 90;
+        const pointerShiftY = (my - 0.5) * 65;
+
+        for (let r = 0; r < ribbons.length; r++) {
+          const rb = ribbons[r];
+          const phase = reducedMotion ? r * 1.4 : t * rb.speed + r * 1.7;
+          const baseY = height * rb.yBase + pointerShiftY * (0.4 + r * 0.25);
+
+          ctx.beginPath();
+          const step = 36;
+          for (let x = -40; x <= width + 40; x += step) {
+            const distToMouse = Math.abs(x - mx * width) / Math.max(1, width);
+            const refract = Math.exp(-distToMouse * distToMouse * 10) * 34 * (my - 0.5);
+            const y = baseY + Math.sin((x + pointerShiftX) * rb.freq + phase) * rb.amp + refract;
+            if (x === -40) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+
+          for (let x = width + 40; x >= -40; x -= step) {
+            const distToMouse = Math.abs(x - mx * width) / Math.max(1, width);
+            const refract = Math.exp(-distToMouse * distToMouse * 10) * 20 * (my - 0.5);
+            const y = baseY + rb.width + Math.sin((x + pointerShiftX) * rb.freq + phase + 0.55) * (rb.amp * 0.7) + refract;
+            ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, baseY - rb.amp, width, baseY + rb.width);
+          grad.addColorStop(0, `rgba(${rb.color}, 0)`);
+          grad.addColorStop(0.35, `rgba(${rb.color}, ${rb.alpha})`);
+          grad.addColorStop(0.68, `rgba(221, 230, 236, ${rb.alpha * 1.6})`);
+          grad.addColorStop(1, `rgba(${rb.color}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Fine crystalline ridge line
+          ctx.beginPath();
+          for (let x = -40; x <= width + 40; x += step) {
+            const distToMouse = Math.abs(x - mx * width) / Math.max(1, width);
+            const refract = Math.exp(-distToMouse * distToMouse * 10) * 34 * (my - 0.5);
+            const y = baseY + Math.sin((x + pointerShiftX) * rb.freq + phase) * rb.amp + refract;
+            if (x === -40) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = `rgba(59, 110, 140, ${(rb.alpha * 1.1).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        if (!reducedMotion) requestAnimationFrame(render);
+      }
+
+      resize();
+      render(0);
+      window.addEventListener("resize", () => { resize(); if (reducedMotion) render(0); });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

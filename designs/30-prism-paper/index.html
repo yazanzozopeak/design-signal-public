@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="30-prism-paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPECTRUM — Dr. Linnea Holm, Optical Glass & Daylight Physics</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fafafa;
+      --paper-surface: #f2f2f0;
+      --carbon: #141416;
+      --carbon-muted: #55565c;
+      --hairline: #e2e2e5;
+      --prism-red: #d9383a;
+      --prism-amber: #d98a26;
+      --prism-teal: #1d8a8a;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-sans: 'Instrument Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--carbon);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--carbon);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1240px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Spectral Accent Bar */
+    .spectral-rule {
+      height: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .spectral-rule span:nth-child(1) { background: var(--prism-red); }
+    .spectral-rule span:nth-child(2) { background: var(--prism-amber); }
+    .spectral-rule span:nth-child(3) { background: var(--prism-teal); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 250, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.16em;
+    }
+
+    .brand-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--carbon-muted);
+      border-left: 1px solid var(--hairline);
+      padding-left: 12px;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-list a {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--carbon-muted);
+      transition: color 0.18s ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--carbon);
+    }
+
+    /* Hero + Interactive Prism Lab */
+    .hero {
+      padding: 56px 0 72px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--carbon-muted);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--carbon);
+    }
+
+    .hero-intro {
+      font-size: 1.05rem;
+      color: var(--carbon-muted);
+      max-width: 48ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--carbon);
+    }
+
+    .hero-metrics span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+    }
+
+    /* Interactive Optical Bench */
+    .optical-bench {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .bench-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--carbon-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .bench-readout {
+      display: flex;
+      gap: 20px;
+      color: var(--carbon);
+    }
+
+    .prism-canvas-wrap {
+      width: 100%;
+      height: 400px;
+      position: relative;
+      cursor: crosshair;
+      background: #141416;
+    }
+
+    #prismCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .bench-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 20px;
+      background: var(--paper-surface);
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--carbon-muted);
+    }
+
+    .glass-toggle {
+      display: flex;
+      gap: 8px;
+    }
+
+    .glass-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 5px 12px;
+      background: var(--paper);
+      color: var(--carbon-muted);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+
+    .glass-btn.active {
+      background: var(--carbon);
+      color: var(--paper);
+      border-color: var(--carbon);
+    }
+
+    /* Sections */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+      align-items: baseline;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--carbon-muted);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    /* Optical Works Gallery */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .work-card {
+      background: #ffffff;
+      border: 1px solid var(--hairline);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--carbon);
+      transform: translateY(-2px);
+    }
+
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--carbon-muted);
+    }
+
+    .wavelength-chip {
+      padding: 4px 10px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .wl-red { background: var(--prism-red); }
+    .wl-amber { background: var(--prism-amber); }
+    .wl-teal { background: var(--prism-teal); }
+    .wl-carbon { background: var(--carbon); }
+
+    .work-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .work-card p {
+      color: var(--carbon-muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .work-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .work-specs dt {
+      color: var(--carbon-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .work-specs dd {
+      color: var(--carbon);
+      font-weight: 500;
+    }
+
+    /* Research & Timeline */
+    .research-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 56px;
+    }
+
+    .bio-block p {
+      color: var(--carbon-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .bio-highlight {
+      border-left: 3px solid var(--prism-teal);
+      padding-left: 20px;
+      color: var(--carbon);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .chronology {
+      border-top: 1px solid var(--carbon);
+    }
+
+    .chrono-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 140px;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .chrono-year {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--carbon);
+      font-weight: 500;
+    }
+
+    .chrono-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .chrono-desc {
+      font-size: 0.9rem;
+      color: var(--carbon-muted);
+    }
+
+    .chrono-loc {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--carbon-muted);
+      text-align: right;
+    }
+
+    /* Contact */
+    .contact-strip {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-lead {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    .contact-list {
+      border-top: 1px solid var(--carbon);
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.94rem;
+      gap: 16px;
+    }
+
+    .contact-item span:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--carbon-muted);
+    }
+
+    .contact-item a {
+      font-weight: 500;
+      border-bottom: 1px solid var(--carbon);
+    }
+
+    .site-footer {
+      padding: 32px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--carbon-muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero-top,
+      .section-header,
+      .works-grid,
+      .research-layout,
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-list {
+        display: none;
+      }
+
+      .chrono-row {
+        grid-template-columns: 90px 1fr;
+      }
+
+      .chrono-loc {
+        grid-column: 2;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .prism-canvas-wrap {
+        height: 300px;
+      }
+
+      .work-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spectral-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">SPECTRUM</span>
+        <span class="brand-index">OPTICS LAB · CPH / ZRH</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#bench">Optical Bench</a></li>
+          <li><a href="#installations">Installations</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Studio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="bench">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Dr. Linnea Holm · Optical Glass &amp; Daylight Physics</p>
+            <h1>Shaping daylight through precision glass.</h1>
+          </div>
+          <div>
+            <p class="hero-intro">
+              My practice bridges applied photonics and museum architecture. I engineer monolithic borosilicate prisms, heliostat arrays, and chromatic daylighting facades that turn solar elevation into measured spatial instruments.
+            </p>
+            <div class="hero-metrics">
+              <span><i class="swatch" style="background: var(--prism-red);"></i> 656 nm (C-Line)</span>
+              <span><i class="swatch" style="background: var(--prism-amber);"></i> 589 nm (D-Line)</span>
+              <span><i class="swatch" style="background: var(--prism-teal);"></i> 486 nm (F-Line)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="optical-bench">
+          <div class="bench-bar">
+            <span>Interactive Snell Dispersion Bench — Move Cursor to Adjust Incident Beam</span>
+            <div class="bench-readout">
+              <span id="angleOut">θᵢ = 42.0°</span>
+              <span id="spreadOut">Δδ = 2.8°</span>
+              <span id="indexOut">nD = 1.620</span>
+            </div>
+          </div>
+          <div class="prism-canvas-wrap" id="prismWrap">
+            <canvas id="prismCanvas"></canvas>
+          </div>
+          <div class="bench-footer">
+            <span>Equilateral 60° Optical Prism · Real-time Cauchy Wavelength Dispersion</span>
+            <div class="glass-toggle" role="group" aria-label="Select optical glass medium">
+              <button type="button" class="glass-btn" data-glass="bk7">BK7 Crown (n 1.517)</button>
+              <button type="button" class="glass-btn active" data-glass="f2">F2 Flint (n 1.620)</button>
+              <button type="button" class="glass-btn" data-glass="sf11">SF11 Dense (n 1.785)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="installations">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">01 / Built Optics</span>
+          <h2>Selected Architectural &amp; Museum Works</h2>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span>COMMISSION 01 · AARHUS</span>
+                <span class="wavelength-chip wl-red">635 nm · 14.2 M</span>
+              </div>
+              <h3>Solstice Meridian Atrium</h3>
+              <p>
+                A 14-meter suspended array of forty-two laminated flint-glass prisms aligned to true solar noon. Between May and August, the overhead louver casts a slow-moving chromatic band across the limestone gallery floor without mechanical motors.
+              </p>
+            </div>
+            <dl class="work-specs">
+              <div><dt>Medium</dt><dd>Schott F2 Flint</dd></div>
+              <div><dt>Dispersion</dt><dd>380–740 nm</dd></div>
+              <div><dt>Year</dt><dd>2025</dd></div>
+            </dl>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span>COMMISSION 02 · ZURICH</span>
+                <span class="wavelength-chip wl-teal">492 nm · ETH</span>
+              </div>
+              <h3>Heliostat Pavilion IV</h3>
+              <p>
+                Dual-axis low-iron mirror trackers funnel alpine winter daylight forty meters downward into an underground physics seminar hall, delivering full-spectrum 5,400 K illumination with zero electrical draw during daylight hours.
+              </p>
+            </div>
+            <dl class="work-specs">
+              <div><dt>Output</dt><dd>18,500 Lumens</dd></div>
+              <div><dt>CRI Index</dt><dd>99.4 Natural</dd></div>
+              <div><dt>Year</dt><dd>2024</dd></div>
+            </dl>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span>COMMISSION 03 · BASEL</span>
+                <span class="wavelength-chip wl-amber">589 nm · KUNSTHALLE</span>
+              </div>
+              <h3>Caustic Vessel Series</h3>
+              <p>
+                Twelve CNC-ground and hand-lapped borosilicate lenses mounted in blackened brass frames. Each lens focuses diffuse northern skylight into a sharp geometric caustic curve calculated via inverse optimal-transport algorithms.
+              </p>
+            </div>
+            <dl class="work-specs">
+              <div><dt>Tolerance</dt><dd>λ / 4 Surface</dd></div>
+              <div><dt>Mass</dt><dd>34 kg / Unit</dd></div>
+              <div><dt>Year</dt><dd>2023</dd></div>
+            </dl>
+          </article>
+
+          <article class="work-card">
+            <div>
+              <div class="work-top">
+                <span>COMMISSION 04 · OSLO</span>
+                <span class="wavelength-chip wl-carbon">450–680 nm · FACADE</span>
+              </div>
+              <h3>Nordic Spectral Curtain</h3>
+              <p>
+                Micro-prismatic glazed curtain wall engineered for 59°N low-angle winter sun. Redirects glare-prone horizontal beams onto matte acoustic ceilings while maintaining unobstructed views across the fjord.
+              </p>
+            </div>
+            <dl class="work-specs">
+              <div><dt>Area</dt><dd>1,180 m²</dd></div>
+              <div><dt>Glare Cut</dt><dd>−68% DGP</dd></div>
+              <div><dt>Year</dt><dd>2022</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02 / Practice &amp; Record</span>
+          <h2>Physics First, Form Second</h2>
+        </div>
+
+        <div class="research-layout">
+          <div class="bio-block">
+            <p class="bio-highlight">
+              Every project begins with ray-tracing equations, local solar ephemeris tables, and a physical glass sample tested under overcast sky.
+            </p>
+            <p>
+              Dr. Linnea Holm holds a doctorate in Applied Optics from DTU Fotonik in Lyngby and trained alongside architectural glassmakers in Jena. Her studio collaborates with museums, universities, and structural architects across Northern Europe.
+            </p>
+            <p>
+              Alongside permanent commissions, she publishes open-source daylight dispersion datasets and teaches optical geometry as a visiting lecturer at ETH Zurich.
+            </p>
+          </div>
+
+          <div class="chronology" aria-label="Career and exhibition timeline">
+            <div class="chrono-row">
+              <span class="chrono-year">2025</span>
+              <div>
+                <div class="chrono-title">Daylight Architecture Award — European Glass Forum</div>
+                <p class="chrono-desc">Honored for the passive prismatic meridian atrium in Aarhus.</p>
+              </div>
+              <span class="chrono-loc">Aarhus, DK</span>
+            </div>
+            <div class="chrono-row">
+              <span class="chrono-year">2023 — NOW</span>
+              <div>
+                <div class="chrono-title">Visiting Lecturer, Department of Architecture</div>
+                <p class="chrono-desc">Leading graduate studio on passive solar optics and caustic surface computation.</p>
+              </div>
+              <span class="chrono-loc">ETH Zurich</span>
+            </div>
+            <div class="chrono-row">
+              <span class="chrono-year">2020</span>
+              <div>
+                <div class="chrono-title">Founded Studio Spectrum</div>
+                <p class="chrono-desc">Established dedicated optical polishing workshop and goniophotometry lab.</p>
+              </div>
+              <span class="chrono-loc">Copenhagen</span>
+            </div>
+            <div class="chrono-row">
+              <span class="chrono-year">2016 — 2019</span>
+              <div>
+                <div class="chrono-title">Research Fellow, Schott Optical Glass Archive</div>
+                <p class="chrono-desc">Developed high-transmission laminated prism adhesives resistant to UV yellowing.</p>
+              </div>
+              <span class="chrono-loc">Jena, DE</span>
+            </div>
+            <div class="chrono-row">
+              <span class="chrono-year">2016</span>
+              <div>
+                <div class="chrono-title">Ph.D. in Applied Photonics</div>
+                <p class="chrono-desc">Dissertation on architectural dispersion systems for high-latitude daylighting.</p>
+              </div>
+              <span class="chrono-loc">DTU Lyngby</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-strip">
+        <div>
+          <span class="section-index">03 / Studio Inquiry</span>
+          <p class="contact-lead" style="margin-top: 16px;">
+            Available for museum commissions, architectural daylight consulting, and custom optical glass fabrication.
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span>Email</span>
+            <a href="mailto:linnea@spectrum-optics.dk">linnea@spectrum-optics.dk</a>
+          </div>
+          <div class="contact-item">
+            <span>Workshop</span>
+            <span>Refshalevej 163A, 1432 København K</span>
+          </div>
+          <div class="contact-item">
+            <span>Academic</span>
+            <span>holm@arch.ethz.ch</span>
+          </div>
+          <div class="contact-item">
+            <span>Publications</span>
+            <span>Journal of Daylighting · Applied Optics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 SPECTRUM — DR. LINNEA HOLM</span>
+    <span>55°41'38"N 12°36'54"E · SOLAR OPTICAL ARCHIVE</span>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("prismCanvas");
+      const wrap = document.getElementById("prismWrap");
+      const ctx = canvas.getContext("2d");
+      const angleOut = document.getElementById("angleOut");
+      const spreadOut = document.getElementById("spreadOut");
+      const indexOut = document.getElementById("indexOut");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const media = {
+        bk7: { name: "BK7", nBase: 1.517, disp: 0.018 },
+        f2: { name: "F2", nBase: 1.620, disp: 0.036 },
+        sf11: { name: "SF11", nBase: 1.785, disp: 0.062 }
+      };
+
+      let currentGlass = media.f2;
+      let pointerYRatio = 0.56; // controls incidence angle
+      let targetYRatio = 0.56;
+
+      document.querySelectorAll(".glass-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".glass-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentGlass = media[btn.dataset.glass];
+          indexOut.textContent = `nD = ${currentGlass.nBase.toFixed(3)}`;
+          if (prefersReduced) drawPrism();
+        });
+      });
+
+      function updatePointer(clientY) {
+        const rect = wrap.getBoundingClientRect();
+        const rel = (clientY - rect.top) / rect.height;
+        targetYRatio = Math.max(0.18, Math.min(0.84, rel));
+        if (prefersReduced) {
+          pointerYRatio = targetYRatio;
+          drawPrism();
+        }
+      }
+
+      wrap.addEventListener("mousemove", e => updatePointer(e.clientY));
+      wrap.addEventListener("touchmove", e => {
+        if (e.touches.length) updatePointer(e.touches[0].clientY);
+      }, { passive: true });
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = wrap.getBoundingClientRect();
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawPrism();
+      }
+
+      window.addEventListener("resize", resize);
+
+      const spectrumRays = [
+        { nm: 656, color: "#d9383a", offset: -1.0 },
+        { nm: 615, color: "#e0622d", offset: -0.55 },
+        { nm: 589, color: "#d98a26", offset: -0.15 },
+        { nm: 540, color: "#7aa84d", offset: 0.22 },
+        { nm: 495, color: "#1d8a8a", offset: 0.62 },
+        { nm: 455, color: "#2d649c", offset: 1.0 }
+      ];
+
+      function intersectLines(p1, d1, p2, p3) {
+        const v = { x: p3.x - p2.x, y: p3.y - p2.y };
+        const denom = d1.x * v.y - d1.y * v.x;
+        if (Math.abs(denom) < 1e-6) return null;
+        const t = ((p2.x - p1.x) * v.y - (p2.y - p1.y) * v.x) / denom;
+        return { x: p1.x + t * d1.x, y: p1.y + t * d1.y, t };
+      }
+
+      function refract2D(dir, normal, n1, n2) {
+        let dot = dir.x * normal.x + dir.y * normal.y;
+        let nx = normal.x, ny = normal.y;
+        if (dot > 0) {
+          nx = -nx; ny = -ny;
+          dot = -dot;
+        }
+        const eta = n1 / n2;
+        const cosI = -dot;
+        const sinT2 = eta * eta * (1 - cosI * cosI);
+        if (sinT2 > 1) return null;
+        const cosT = Math.sqrt(1 - sinT2);
+        return {
+          x: eta * dir.x + (eta * cosI - cosT) * nx,
+          y: eta * dir.y + (eta * cosI - cosT) * ny
+        };
+      }
+
+      function drawPrism() {
+        const w = wrap.getBoundingClientRect().width;
+        const h = wrap.getBoundingClientRect().height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Background chamber
+        ctx.fillStyle = "#141416";
+        ctx.fillRect(0, 0, w, h);
+
+        // Equilateral triangle prism centered slightly left-of-center
+        const cx = w * 0.45;
+        const cy = h * 0.54;
+        const size = Math.min(w * 0.28, h * 0.62);
+        const triH = size * Math.sqrt(3) / 2;
+
+        const A = { x: cx, y: cy - triH * 0.62 };
+        const B = { x: cx - size / 2, y: cy + triH * 0.38 };
+        const C = { x: cx + size / 2, y: cy + triH * 0.38 };
+
+        // Left face entry point (midpoint of AB)
+        const entry = {
+          x: (A.x + B.x) * 0.52,
+          y: (A.y + B.y) * 0.52
+        };
+
+        // Incident source on left edge
+        const src = { x: 0, y: h * pointerYRatio };
+        const dx = entry.x - src.x;
+        const dy = entry.y - src.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const inDir = { x: dx / len, y: dy / len };
+
+        // Outward normal of left face AB
+        const ab = { x: B.x - A.x, y: B.y - A.y };
+        const abLen = Math.hypot(ab.x, ab.y);
+        const nLeft = { x: -ab.y / abLen, y: ab.x / abLen };
+
+        // Outward normal of right face AC
+        const ac = { x: C.x - A.x, y: C.y - A.y };
+        const acLen = Math.hypot(ac.x, ac.y);
+        const nRight = { x: ac.y / acLen, y: -ac.x / acLen };
+
+        // Compute incidence angle for telemetry
+        const cosInc = Math.min(1, Math.max(-1, -(inDir.x * nLeft.x + inDir.y * nLeft.y)));
+        const incDeg = Math.acos(cosInc) * (180 / Math.PI);
+        angleOut.textContent = `θᵢ = ${incDeg.toFixed(1)}°`;
+
+        // Draw incident white beam
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(src.x, src.y);
+        ctx.lineTo(entry.x, entry.y);
+        ctx.strokeStyle = "rgba(250, 250, 250, 0.92)";
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(250, 250, 250, 0.18)";
+        ctx.lineWidth = 10;
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw faint normal reference line at entry
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(250, 250, 250, 0.18)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(entry.x - nLeft.x * 42, entry.y - nLeft.y * 42);
+        ctx.lineTo(entry.x + nLeft.x * 42, entry.y + nLeft.y * 42);
+        ctx.stroke();
+        ctx.restore();
+
+        // Trace each spectral ray through prism
+        let firstExitAngle = null;
+        let lastExitAngle = null;
+
+        spectrumRays.forEach(ray => {
+          const nGlass = currentGlass.nBase + ray.offset * currentGlass.disp;
+          const insideDir = refract2D(inDir, nLeft, 1.0, nGlass);
+          if (!insideDir) return;
+
+          const exitPt = intersectLines(entry, insideDir, A, C);
+          if (!exitPt) return;
+
+          // Internal ray
+          ctx.beginPath();
+          ctx.moveTo(entry.x, entry.y);
+          ctx.lineTo(exitPt.x, exitPt.y);
+          ctx.strokeStyle = ray.color;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
+          // Exit refraction into air
+          const outDir = refract2D(insideDir, nRight, nGlass, 1.0);
+          if (!outDir) return;
+
+          const ang = Math.atan2(outDir.y, outDir.x) * (180 / Math.PI);
+          if (firstExitAngle === null) firstExitAngle = ang;
+          lastExitAngle = ang;
+
+          const farX = exitPt.x + outDir.x * w;
+          const farY = exitPt.y + outDir.y * w;
+
+          ctx.globalAlpha = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(exitPt.x, exitPt.y);
+          ctx.lineTo(farX, farY);
+          ctx.strokeStyle = ray.color;
+          ctx.lineWidth = 3.4;
+          ctx.stroke();
+
+          // Soft wide spectral fan pass
+          ctx.globalAlpha = 0.16;
+          ctx.lineWidth = 14;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        });
+
+        if (firstExitAngle !== null && lastExitAngle !== null) {
+          spreadOut.textContent = `Δδ = ${Math.abs(lastExitAngle - firstExitAngle).toFixed(1)}°`;
+        }
+
+        // Draw Glass Prism body over internal beams
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y);
+        ctx.lineTo(B.x, B.y);
+        ctx.lineTo(C.x, C.y);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(250, 250, 250, 0.06)";
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "rgba(250, 250, 250, 0.65)";
+        ctx.stroke();
+
+        // Subtle facet bevel highlight
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y + 8);
+        ctx.lineTo(B.x + 8, B.y - 5);
+        ctx.strokeStyle = "rgba(250, 250, 250, 0.2)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        // Measurement ticks along right wall
+        ctx.fillStyle = "rgba(250, 250, 250, 0.32)";
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.textAlign = "right";
+        for (let y = 40; y < h - 20; y += 40) {
+          ctx.fillRect(w - 10, y, 10, 1);
+        }
+        ctx.fillText("DETECTOR PLANE", w - 16, 26);
+      }
+
+      function loop() {
+        pointerYRatio += (targetYRatio - pointerYRatio) * 0.14;
+        drawPrism();
+        if (!prefersReduced) requestAnimationFrame(loop);
+      }
+
+      resize();
+      if (!prefersReduced) requestAnimationFrame(loop);
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

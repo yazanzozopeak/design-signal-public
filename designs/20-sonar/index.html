@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="20-sonar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONAR — Dr. Henrik Solberg · Deep-Sea Hydrography & Acoustic Telemetry</title>
+  <meta name="description" content="Portfolio and hydrographic instrument log of Dr. Henrik Solberg, subsea acoustic engineer and bathymetric interface designer in Bergen, Norway." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #061014;
+      --panel: #0a191f;
+      --panel-alt: #0d2027;
+      --cyan: #45c4b0;
+      --cyan-dim: rgba(69, 196, 176, 0.25);
+      --cyan-faint: rgba(69, 196, 176, 0.1);
+      --seafoam: #d8f3ee;
+      --slate: #5d8084;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-mono: "Fira Code", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--seafoam);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--seafoam);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Instrument Top Strip */
+    .instrument-bar {
+      border-bottom: 1px solid var(--cyan-dim);
+      background: var(--panel);
+      padding: 14px 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .station-id {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 24px;
+      color: var(--slate);
+    }
+
+    .nav-menu a:hover {
+      color: var(--seafoam);
+    }
+
+    /* Hero Deck */
+    .hero-deck {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 36px;
+      padding: 52px 0 56px;
+      align-items: center;
+      border-bottom: 1px solid var(--cyan-dim);
+    }
+
+    .coord-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      letter-spacing: 0.06em;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.2vw, 4.3rem);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--seafoam);
+      margin-bottom: 20px;
+    }
+
+    .hero-summary {
+      font-size: 15px;
+      color: var(--slate);
+      max-width: 48ch;
+      margin-bottom: 28px;
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan-dim);
+    }
+
+    .tele-cell {
+      background: var(--panel);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+    }
+
+    .tele-k {
+      display: block;
+      font-size: 10px;
+      color: var(--slate);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tele-v {
+      font-size: 15px;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    /* Sonar Scope Panel */
+    .sonar-console {
+      background: var(--panel);
+      border: 1px solid var(--cyan-dim);
+      padding: 18px;
+    }
+
+    .console-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cyan-faint);
+      margin-bottom: 14px;
+    }
+
+    .console-head strong {
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    #sonar-canvas {
+      display: block;
+      width: 100%;
+      height: 390px;
+      cursor: crosshair;
+      background: #040b0e;
+    }
+
+    .console-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--cyan-faint);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    .ping-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .ping-btn:hover {
+      background: var(--cyan);
+      color: var(--bg);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--cyan-dim);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    /* Depth-Sounder Project Index */
+    .depth-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .depth-row {
+      display: grid;
+      grid-template-columns: 140px 1.2fr 1.1fr 160px;
+      gap: 24px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--cyan-dim);
+      padding: 24px 26px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .depth-row:hover {
+      border-color: var(--cyan);
+      background: var(--panel-alt);
+    }
+
+    .depth-meter {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--cyan);
+      line-height: 1.1;
+    }
+
+    .depth-zone {
+      display: block;
+      font-size: 10px;
+      color: var(--slate);
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .proj-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--seafoam);
+    }
+
+    .proj-vessel {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    .proj-desc {
+      font-size: 14px;
+      color: rgba(216, 243, 238, 0.76);
+    }
+
+    .proj-freq {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--seafoam);
+    }
+
+    .proj-freq span {
+      display: block;
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 3px;
+    }
+
+    /* Bio & Expedition Log */
+    .log-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+    }
+
+    .bio-panel, .timeline-panel {
+      background: var(--panel);
+      border: 1px solid var(--cyan-dim);
+      padding: 32px;
+    }
+
+    .bio-panel h3, .timeline-panel h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .bio-panel p {
+      font-size: 14px;
+      color: rgba(216, 243, 238, 0.78);
+      margin-bottom: 16px;
+    }
+
+    .exp-list {
+      list-style: none;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--cyan-faint);
+    }
+
+    .exp-item:first-child { padding-top: 0; }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .exp-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cyan);
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .exp-loc {
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    /* Maritime Contact */
+    .radio-contact {
+      padding: 56px 0 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .radio-contact h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      margin-bottom: 12px;
+    }
+
+    .radio-contact p {
+      color: var(--slate);
+      font-size: 15px;
+      max-width: 50ch;
+    }
+
+    .radio-box {
+      background: var(--panel);
+      border: 1px solid var(--cyan-dim);
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-box a {
+      color: var(--cyan);
+      font-size: 15px;
+    }
+
+    .radio-box a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bar {
+      padding: 20px 0 12px;
+      border-top: 1px solid var(--cyan-faint);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    @media (max-width: 920px) {
+      .hero-deck, .log-grid, .radio-contact {
+        grid-template-columns: 1fr;
+      }
+      .depth-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .proj-freq {
+        text-align: left;
+      }
+      #sonar-canvas {
+        height: 310px;
+      }
+      .footer-bar {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="instrument-bar">
+    <div class="shell bar-inner">
+      <div class="station-id">SONAR LAB // BERGEN 60°23'N 05°19'E</div>
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <a href="#soundings">DEPTH INDEX</a>
+        <a href="#expeditions">EXPEDITIONS</a>
+        <a href="#dispatch">TRANSMIT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-deck" aria-labelledby="hero-heading">
+      <div>
+        <p class="coord-tag">HYDROGRAPHIC TELEMETRY &amp; SUBSEA INTERFACES</p>
+        <h1 id="hero-heading">Dr. Henrik Solberg — Mapping the Abyssal Floor.</h1>
+        <p class="hero-summary">
+          Acoustic systems engineer and bathymetric interface designer building real-time multibeam sonar visualizations, autonomous underwater vehicle (AUV) control decks, and ocean-floor cartography for Nordic marine institutes.
+        </p>
+
+        <div class="telemetry-strip">
+          <div class="tele-cell">
+            <span class="tele-k">MAX SURVEY DEPTH</span>
+            <span class="tele-v">-4,190 m</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-k">SOUND VELOCITY</span>
+            <span class="tele-v">1,492 m/s</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-k">ACTIVE VESSELS</span>
+            <span class="tele-v">07 FLEET</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sonar-console">
+        <div class="console-head">
+          <span>RADIAL ACOUSTIC SCOPE · 12 kHz</span>
+          <strong id="sonar-bearing">HDG 000° · RANGE 4000M</strong>
+        </div>
+        <canvas id="sonar-canvas" aria-label="Interactive radial sonar sweep with acoustic blips and click-to-ping rings"></canvas>
+        <div class="console-foot">
+          <span id="ping-readout">CLICK SCOPE TO EMIT ACOUSTIC PING</span>
+          <button type="button" class="ping-btn" id="center-ping-btn">EMIT PING</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="soundings" class="section" aria-labelledby="soundings-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">BATHYMETRIC ARCHIVE · SECTION 01</p>
+          <h2 id="soundings-heading" class="section-title">Depth-Sounder Project Index</h2>
+        </div>
+        <span class="section-sub">ORDERED BY OPERATING DEPTH (METERS)</span>
+      </div>
+
+      <div class="depth-list">
+        <article class="depth-row">
+          <div class="depth-meter">
+            -180 m
+            <span class="depth-zone">Epipelagic Shelf</span>
+          </div>
+          <div>
+            <h3 class="proj-name">FjordScan Multibeam Console</h3>
+            <div class="proj-vessel">R/V Kronprins Haakon · Norwegian Sea</div>
+          </div>
+          <p class="proj-desc">
+            High-frequency bridge display translating 400 kHz swath bathymetry into low-glare night-watch contour maps for glacial moraine inspection.
+          </p>
+          <div class="proj-freq">
+            400 kHz
+            <span>2026 · LIVE BRIDGE</span>
+          </div>
+        </article>
+
+        <article class="depth-row">
+          <div class="depth-meter">
+            -840 m
+            <span class="depth-zone">Mesopelagic Slope</span>
+          </div>
+          <div>
+            <h3 class="proj-name">Pelagos Acoustic Biomass Tracker</h3>
+            <div class="proj-vessel">Institute of Marine Research · Bergen</div>
+          </div>
+          <p class="proj-desc">
+            Split-beam echogram workbench separating deep scattering layers from hydrothermal plumes across 18-day autonomous glider transects.
+          </p>
+          <div class="proj-freq">
+            38 / 120 kHz
+            <span>2025 · TELEMETRY UI</span>
+          </div>
+        </article>
+
+        <article class="depth-row">
+          <div class="depth-meter">
+            -2,420 m
+            <span class="depth-zone">Bathypelagic Ridge</span>
+          </div>
+          <div>
+            <h3 class="proj-name">Loki's Castle Vent Cartography</h3>
+            <div class="proj-vessel">AUV Hugin 6000 · Arctic Mid-Ocean Ridge</div>
+          </div>
+          <p class="proj-desc">
+            Synthetic aperture sonar mosaic pipeline and mission-planning interface used to navigate black-smoker chimneys in zero visibility.
+          </p>
+          <div class="proj-freq">
+            100 kHz SAS
+            <span>2024 · AUV CONTROL</span>
+          </div>
+        </article>
+
+        <article class="depth-row">
+          <div class="depth-meter">
+            -4,190 m
+            <span class="depth-zone">Abyssal Trench</span>
+          </div>
+          <div>
+            <h3 class="proj-name">Nansen Basin Cable Corridor</h3>
+            <div class="proj-vessel">Nordic Subsea Consortium · Fram Strait</div>
+          </div>
+          <p class="proj-desc">
+            Sub-bottom profiler and sediment-density visualization toolkit guiding deep fiber-optic routing across abyssal fracture zones.
+          </p>
+          <div class="proj-freq">
+            12 kHz SBP
+            <span>2023 · CARTOGRAPHY</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="expeditions" class="section" aria-labelledby="exp-heading">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">FIELD RECORD · SECTION 02</p>
+          <h2 id="exp-heading" class="section-title">Laboratory &amp; Sea Log</h2>
+        </div>
+        <span class="section-sub">14 RESEARCH VOYAGES LOGGED</span>
+      </div>
+
+      <div class="log-grid">
+        <div class="bio-panel">
+          <h3>Acoustic Clarity Under Pressure</h3>
+          <p>
+            Software deployed on a pitch-dark ship bridge at 03:00 cannot rely on decorative flourishes. Every pixel must preserve night vision, surface signal-to-noise anomalies immediately, and remain legible in heavy swell.
+          </p>
+          <p>
+            Dr. Henrik Solberg holds a PhD in Underwater Acoustics from the University of Bergen and advises hydrographic agencies, subsea robotics teams, and oceanographic museums on instrument-grade web software.
+          </p>
+        </div>
+
+        <div class="timeline-panel">
+          <h3>Expedition Chronology</h3>
+          <ol class="exp-list">
+            <li class="exp-item">
+              <span class="exp-date">2024—2026</span>
+              <div>
+                <div class="exp-role">Principal, Solberg Hydrographic Lab</div>
+                <div class="exp-loc">Bergen · Subsea telemetry &amp; acoustic UI consultancy.</div>
+              </div>
+            </li>
+            <li class="exp-item">
+              <span class="exp-date">2021—2024</span>
+              <div>
+                <div class="exp-role">Lead Visualization Engineer, Kongsberg Marine Research</div>
+                <div class="exp-loc">Horten · Multibeam &amp; AUV mission deck architecture.</div>
+              </div>
+            </li>
+            <li class="exp-item">
+              <span class="exp-date">2018—2021</span>
+              <div>
+                <div class="exp-role">Postdoctoral Fellow in Bathymetric Imaging</div>
+                <div class="exp-loc">University of Bergen · Arctic Mid-Ocean Ridge surveys.</div>
+              </div>
+            </li>
+            <li class="exp-item">
+              <span class="exp-date">2014—2018</span>
+              <div>
+                <div class="exp-role">PhD, Underwater Acoustics &amp; Signal Processing</div>
+                <div class="exp-loc">NTNU Trondheim · Thesis on deep-water phase coherence.</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="dispatch" class="radio-contact" aria-labelledby="dispatch-heading">
+      <div>
+        <p class="section-kicker">MARITIME DISPATCH · SECTION 03</p>
+        <h2 id="dispatch-heading">Open a Telemetry Channel</h2>
+        <p>
+          Available for hydrographic interface engineering, scientific data visualization, and maritime instrument design collaborations worldwide.
+        </p>
+      </div>
+      <div class="radio-box">
+        <span>SIGNAL EMAIL</span>
+        <a href="mailto:henrik@solberg-sonar.no">henrik@solberg-sonar.no</a>
+        <span>THORMØHLENS GATE 51, 5006 BERGEN</span>
+        <span>UTC+1 · VHF CH 16 / RESEARCH LAB</span>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>© 2026 DR. HENRIK SOLBERG · SONAR EDITION XX</span>
+      <span>ACOUSTIC SWEEP NOMINAL</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("sonar-canvas");
+      const bearingEl = document.getElementById("sonar-bearing");
+      const pingReadout = document.getElementById("ping-readout");
+      const centerPingBtn = document.getElementById("center-ping-btn");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let sweepAngle = -Math.PI / 2;
+      const blips = [
+        { dist: 0.34, ang: 0.65, intensity: 0.3, label: "AUV-04" },
+        { dist: 0.58, ang: 2.15, intensity: 0.25, label: "VENT-N" },
+        { dist: 0.76, ang: 3.9, intensity: 0.2, label: "RIDGE-2" },
+        { dist: 0.48, ang: 5.2, intensity: 0.3, label: "BUOY-9" },
+        { dist: 0.84, ang: 1.35, intensity: 0.15, label: "SHELF" }
+      ];
+      const pings = [];
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw();
+      }
+
+      function emitPing(x, y) {
+        const cx = width / 2;
+        const cy = height / 2;
+        const R = Math.min(width, height) * 0.44;
+        pings.push({ x, y, r: 4, maxR: R * 0.85, alpha: 0.95 });
+
+        const dx = x - cx;
+        const dy = y - cy;
+        const distM = Math.min(4000, Math.round((Math.hypot(dx, dy) / R) * 4000));
+        const brg = Math.round((((Math.atan2(dy, dx) * 180) / Math.PI) + 450) % 360);
+        pingReadout.textContent = `PING ECHO · BRG ${String(brg).padStart(3, "0")}° · RNG ${distM}M`;
+        if (reducedMotion) draw();
+      }
+
+      canvas.addEventListener("click", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        emitPing(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      centerPingBtn.addEventListener("click", () => {
+        emitPing(width / 2, height / 2);
+      });
+
+      function normalizeAngle(a) {
+        return ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      }
+
+      function draw() {
+        ctx.fillStyle = "#040b0e";
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width / 2;
+        const cy = height / 2;
+        const R = Math.min(width, height) * 0.44;
+
+        // Concentric range rings
+        ctx.strokeStyle = "rgba(69, 196, 176, 0.2)";
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 4; i++) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, (R / 4) * i, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Bearing axes & ticks
+        ctx.strokeStyle = "rgba(69, 196, 176, 0.14)";
+        ctx.beginPath();
+        ctx.moveTo(cx - R, cy);
+        ctx.lineTo(cx + R, cy);
+        ctx.moveTo(cx, cy - R);
+        ctx.lineTo(cx, cy + R);
+        ctx.stroke();
+
+        for (let i = 0; i < 36; i++) {
+          const a = (i / 36) * Math.PI * 2;
+          const inner = i % 3 === 0 ? R * 0.93 : R * 0.965;
+          ctx.strokeStyle = i % 3 === 0 ? "rgba(69, 196, 176, 0.55)" : "rgba(69, 196, 176, 0.22)";
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * inner, cy + Math.sin(a) * inner);
+          ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+          ctx.stroke();
+        }
+
+        // Sweep fading trail wedge
+        const trailSteps = 26;
+        const trailArc = 0.72;
+        for (let i = 0; i < trailSteps; i++) {
+          const t0 = i / trailSteps;
+          const t1 = (i + 1) / trailSteps;
+          const a0 = sweepAngle - t1 * trailArc;
+          const a1 = sweepAngle - t0 * trailArc;
+          ctx.fillStyle = `rgba(69, 196, 176, ${(1 - t0) * 0.19})`;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, R, a0, a1);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Sweep beam arm
+        ctx.strokeStyle = "#45c4b0";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(sweepAngle) * R, cy + Math.sin(sweepAngle) * R);
+        ctx.stroke();
+
+        // Acoustic blips
+        const normSweep = normalizeAngle(sweepAngle);
+        ctx.font = '10px "Fira Code", monospace';
+        for (const b of blips) {
+          const diff = Math.abs(normSweep - b.ang);
+          const wrappedDiff = Math.min(diff, Math.PI * 2 - diff);
+          if (!reducedMotion && wrappedDiff < 0.08) {
+            b.intensity = 1.0;
+          } else if (!reducedMotion) {
+            b.intensity = Math.max(0.18, b.intensity * 0.988);
+          } else {
+            b.intensity = 0.75;
+          }
+
+          const bx = cx + Math.cos(b.ang) * (R * b.dist);
+          const by = cy + Math.sin(b.ang) * (R * b.dist);
+
+          ctx.fillStyle = `rgba(216, 243, 238, ${b.intensity.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(69, 196, 176, ${(b.intensity * 0.7).toFixed(2)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(bx, by, 7, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(69, 196, 176, ${(b.intensity * 0.85).toFixed(2)})`;
+          ctx.fillText(b.label, bx + 10, by + 3);
+        }
+
+        // Click-to-ping expanding rings
+        for (let i = pings.length - 1; i >= 0; i--) {
+          const p = pings[i];
+          ctx.strokeStyle = `rgba(69, 196, 176, ${p.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (!reducedMotion) {
+            p.r += 2.4;
+            p.alpha *= 0.96;
+            if (p.r >= p.maxR || p.alpha < 0.03) pings.splice(i, 1);
+          }
+        }
+
+        // Center origin dot
+        ctx.fillStyle = "#d8f3ee";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        const hdg = Math.round(((normSweep * 180) / Math.PI + 90) % 360);
+        bearingEl.textContent = `HDG ${String(hdg).padStart(3, "0")}° · RANGE 4000M`;
+      }
+
+      function tick() {
+        sweepAngle += 0.02;
+        draw();
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      if (!reducedMotion) {
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

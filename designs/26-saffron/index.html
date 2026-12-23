@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="26-saffron">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFFRON — Layla Mansour · Contemporary Geometric Modernism</title>
+  <meta name="description" content="SAFFRON portfolio of Layla Mansour, architectural graphic designer and spatial exhibition curator working across Amman and Rabat.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --alabaster: #f8f4ec;
+      --alabaster-deep: #efe8da;
+      --ink: #1c1816;
+      --ink-muted: #5a514a;
+      --saffron: #c98a1c;
+      --teal: #165359;
+      --pomegranate: #9e2a3b;
+      --rule: rgba(28, 24, 22, 0.14);
+      --rule-strong: rgba(28, 24, 22, 0.28);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 92px;
+      background-color: var(--alabaster);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--saffron);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Editorial Navigation */
+    header.site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-menu a {
+      color: var(--ink-muted);
+    }
+
+    .nav-menu a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Hero with Scroll-Reactive 8-Fold Rosette */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      padding: 56px 0 68px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pomegranate);
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.3rem, 6.8vw, 5.6rem);
+      font-weight: 600;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--teal);
+      font-weight: 500;
+    }
+
+    .hero-text {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-solid {
+      padding: 13px 24px;
+      background: var(--teal);
+      color: var(--alabaster);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solid:hover {
+      background: var(--ink);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      padding: 12px 22px;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--saffron);
+      color: var(--saffron);
+      text-decoration: none;
+    }
+
+    /* Rosette Arch Vessel */
+    .rosette-vessel {
+      background: var(--alabaster-deep);
+      border: 1px solid var(--rule);
+      border-radius: 220px 220px 10px 10px;
+      padding: 28px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #rosetteCanvas {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      display: block;
+    }
+
+    .rosette-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Editorial Sections */
+    section.editorial {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    /* Arched Gallery Showcase */
+    .arch-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .arch-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arch-plate {
+      aspect-ratio: 4 / 5;
+      border-radius: 180px 180px 6px 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .plate-teal { background: var(--teal); color: var(--alabaster); }
+    .plate-pomegranate { background: var(--pomegranate); color: var(--alabaster); }
+    .plate-saffron { background: var(--saffron); color: var(--ink); }
+
+    .plate-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-align: center;
+      opacity: 0.85;
+    }
+
+    .plate-emblem {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .plate-foot {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .arch-card h3 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .arch-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .arch-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+    }
+
+    /* Monograph / Bio */
+    .monograph-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+    }
+
+    .pull-quote {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--teal);
+      margin: 0 0 22px;
+      padding-left: 20px;
+      border-left: 3px solid var(--saffron);
+    }
+
+    .bio-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .bio-list li {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .bio-yr {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--pomegranate);
+      font-weight: 500;
+    }
+
+    .bio-list h3 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      margin: 0 0 4px;
+    }
+
+    .bio-list p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .studio-facts {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    .studio-facts li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+      gap: 12px;
+    }
+
+    .studio-facts span:first-child { color: var(--ink-muted); }
+
+    .inquiry-form {
+      background: var(--alabaster-deep);
+      border: 1px solid var(--rule);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .inquiry-form label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .inquiry-form input,
+    .inquiry-form textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--alabaster);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+    }
+
+    .form-note {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--teal);
+      margin: 0;
+      min-height: 18px;
+    }
+
+    footer {
+      padding: 28px 0 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .arch-gallery, .monograph-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .arch-plate {
+        aspect-ratio: 16 / 10;
+        border-radius: 120px 120px 6px 6px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-menu { display: none; }
+      .container { padding: 0 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-nav">
+      <div class="brand">Saffron</div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu">
+          <li><a href="#gallery">Commissions</a></li>
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="#contact">Inquiries</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Introduction and geometric rosette">
+        <div>
+          <p class="eyebrow">LAYLA MANSOUR · AMMAN &amp; RABAT</p>
+          <h1>Geometry in <em>living stone</em> and print.</h1>
+          <p class="hero-text">
+            Contemporary geometric modernism for museums, architectural wayfinding, and cultural monographs. Translating centuries of Levantine and Maghrebi proportional systems into calm, contemporary spatial design.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn-solid">Explore Commissions</a>
+            <a href="#contact" class="btn-outline">Studio Desk</a>
+          </div>
+        </div>
+
+        <figure class="rosette-vessel" style="margin:0;">
+          <canvas id="rosetteCanvas" width="420" height="420" aria-label="Procedural 8-fold Islamic geometric rosette that rotates with page scroll"></canvas>
+          <figcaption class="rosette-caption">
+            <span>8-FOLD KHATAM STUDY</span>
+            <span id="angleReadout">ROTATION: 000.0°</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="editorial" id="gallery">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">SELECTED EXHIBITIONS &amp; IDENTITIES</p>
+            <h2>Arched Gallery</h2>
+          </div>
+          <span class="eyebrow" style="margin:0; color:var(--ink-muted);">06 CURATED WORKS · 2021–2026</span>
+        </div>
+
+        <div class="arch-gallery">
+          <article class="arch-card">
+            <div class="arch-plate plate-teal">
+              <span class="plate-num">PLATE I · 2025</span>
+              <svg class="plate-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="26" y="26" width="68" height="68" stroke="#f8f4ec" stroke-width="1.5"/>
+                <rect x="26" y="26" width="68" height="68" transform="rotate(45 60 60)" stroke="#c98a1c" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="22" stroke="#f8f4ec" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="5" fill="#c98a1c"/>
+              </svg>
+              <span class="plate-foot">AMMAN · MUSEUM WAYFINDING</span>
+            </div>
+            <h3>Jordan Museum of Crafts</h3>
+            <p>Bilingual Arabic–English carved limestone signage and brass floor medallions anchored to an 8-fold courtyard proportion.</p>
+            <span class="arch-meta">SPATIAL IDENTITY · 2025</span>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-plate plate-pomegranate">
+              <span class="plate-num">PLATE II · 2024</span>
+              <svg class="plate-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <polygon points="60,12 108,60 60,108 12,60" stroke="#f8f4ec" stroke-width="1.5"/>
+                <polygon points="60,26 94,60 60,94 26,60" stroke="#c98a1c" stroke-width="1.5"/>
+                <circle cx="60" cy="60" r="14" stroke="#f8f4ec" stroke-width="1.5"/>
+              </svg>
+              <span class="plate-foot">RABAT · EXHIBITION DESIGN</span>
+            </div>
+            <h3>Zellige &amp; Algorithm</h3>
+            <p>Spatial exhibition architecture and 240-page clothbound catalog examining hand-cut Moroccan tilework alongside generative tessellation.</p>
+            <span class="arch-meta">CURATION &amp; PRINT · 2024</span>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-plate plate-saffron">
+              <span class="plate-num">PLATE III · 2023</span>
+              <svg class="plate-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="44" stroke="#1c1816" stroke-width="1.5"/>
+                <circle cx="60" cy="36" r="20" stroke="#165359" stroke-width="1.5"/>
+                <circle cx="60" cy="84" r="20" stroke="#165359" stroke-width="1.5"/>
+                <circle cx="36" cy="60" r="20" stroke="#165359" stroke-width="1.5"/>
+                <circle cx="84" cy="60" r="20" stroke="#165359" stroke-width="1.5"/>
+              </svg>
+              <span class="plate-foot">SHARJAH · ARCHITECTURE BIENNIAL</span>
+            </div>
+            <h3>Courtyard of Shadow</h3>
+            <p>Perforated terracotta sun-screen pavilion and typographic monograph commissioned for the Sharjah Architecture Triennial.</p>
+            <span class="arch-meta">PAVILION &amp; TYPE · 2023</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="editorial" id="practice">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">PRACTICE &amp; CHRONOLOGY</p>
+            <h2>Order Without Rigidity</h2>
+          </div>
+        </div>
+
+        <div class="monograph-grid">
+          <div>
+            <blockquote class="pull-quote">
+              “A compass and a straightedge remain the most democratic design instruments ever invented—every proportion carries human scale.”
+            </blockquote>
+            <p style="color:var(--ink-muted); margin:0;">
+              Layla Mansour founded Studio Saffron in 2019 to bridge architectural geometry, bilingual editorial design, and museum scenography. Working alongside master ceramicists in Fez and typographers in Amman, the studio creates enduring visual systems rooted in proportion rather than trend.
+            </p>
+          </div>
+
+          <ol class="bio-list">
+            <li>
+              <span class="bio-yr">2019–2026</span>
+              <div>
+                <h3>Founder &amp; Principal, Studio Saffron (Amman / Rabat)</h3>
+                <p>Spatial identity, museum exhibitions, and architectural monographs for cultural institutions across MENA and Europe.</p>
+              </div>
+            </li>
+            <li>
+              <span class="bio-yr">2016–2019</span>
+              <div>
+                <h3>Senior Exhibition Designer, Institut du Monde Arabe (Paris)</h3>
+                <p>Directed bilingual gallery graphics, textile catalogs, and permanent collection wayfinding.</p>
+              </div>
+            </li>
+            <li>
+              <span class="bio-yr">2013–2016</span>
+              <div>
+                <h3>Visual Designer, Khatt Foundation (Amsterdam)</h3>
+                <p>Researched contemporary Arabic-Latin typographic pairing and geometric grid systems.</p>
+              </div>
+            </li>
+            <li>
+              <span class="bio-yr">2011–2013</span>
+              <div>
+                <h3>MA Architectural Graphic Design, Royal College of Art</h3>
+                <p>Dissertation on 8-fold proportional lattices in contemporary public signage.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="editorial" id="contact" style="border-bottom:none;">
+        <div class="contact-grid">
+          <div>
+            <p class="eyebrow">COMMISSIONS &amp; LECTURES</p>
+            <h2>Begin a Dialogue</h2>
+            <p style="color:var(--ink-muted); margin-top:14px;">
+              Available for museum exhibition design, architectural wayfinding, and cultural publishing commissions worldwide.
+            </p>
+            <ul class="studio-facts">
+              <li><span>DIRECT EMAIL</span><span><a href="mailto:layla@studio-saffron.org">layla@studio-saffron.org</a></span></li>
+              <li><span>AMMAN STUDIO</span><span>Rainbow Street 44, Jabal Amman</span></li>
+              <li><span>RABAT ATELIER</span><span>Avenue Mohammed V, Hassan</span></li>
+              <li><span>LANGUAGES</span><span>AR / EN / FR</span></li>
+            </ul>
+          </div>
+
+          <form class="inquiry-form" id="saffronForm" novalidate>
+            <div>
+              <label for="sName">Your Name &amp; Institution</label>
+              <input id="sName" name="name" type="text" placeholder="e.g. Nadia Benali, Fondation Maroc" required>
+            </div>
+            <div>
+              <label for="sEmail">Email Address</label>
+              <input id="sEmail" name="email" type="email" placeholder="n.benali@fondation.ma" required>
+            </div>
+            <div>
+              <label for="sNote">Commission Details</label>
+              <textarea id="sNote" name="note" rows="4" placeholder="Exhibition dates, architectural context, or publication scope..." required></textarea>
+            </div>
+            <button type="submit" class="btn-solid" style="justify-self:start;">Send Inquiry</button>
+            <p class="form-note" id="saffronMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>SAFFRON // LAYLA MANSOUR STUDIO · AMMAN &amp; RABAT</span>
+      <span>CONTEMPORARY GEOMETRIC MODERNISM · EDITION 26</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("rosetteCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("angleReadout");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let currentRot = 0;
+      let targetRot = 0;
+
+      function updateScrollTarget() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = window.scrollY / maxScroll;
+        targetRot = progress * Math.PI * 1.5;
+      }
+
+      if (!reducedMotion) {
+        window.addEventListener("scroll", updateScrollTarget, { passive: true });
+      }
+      updateScrollTarget();
+
+      function drawPolygon(r, sides, rotOffset) {
+        ctx.beginPath();
+        for (let i = 0; i <= sides; i++) {
+          const a = rotOffset + (i / sides) * Math.PI * 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function drawRosette() {
+        if (!reducedMotion) {
+          currentRot += (targetRot - currentRot) * 0.08;
+        }
+        const deg = (((currentRot * 180) / Math.PI) % 360 + 360) % 360;
+        readout.textContent = `ROTATION: ${deg.toFixed(1).padStart(5, "0")}°`;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const R = w * 0.41;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Outer static framing circles
+        ctx.strokeStyle = "rgba(28, 24, 22, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, R + 12, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Rotating 8-fold Islamic geometric rosette
+        ctx.rotate(currentRot);
+
+        // Layer 1: 8-fold outer petals (deep teal)
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.moveTo(0, -R * 0.34);
+          ctx.lineTo(R * 0.24, -R * 0.68);
+          ctx.lineTo(0, -R * 0.98);
+          ctx.lineTo(-R * 0.24, -R * 0.68);
+          ctx.closePath();
+          ctx.fillStyle = i % 2 === 0 ? "rgba(22, 83, 89, 0.14)" : "rgba(158, 42, 59, 0.12)";
+          ctx.fill();
+          ctx.strokeStyle = "#165359";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Layer 2: Interlaced Khatam (two rotated squares) in saffron gold
+        ctx.strokeStyle = "#c98a1c";
+        ctx.lineWidth = 2.2;
+        drawPolygon(R * 0.78, 4, 0);
+        ctx.stroke();
+        drawPolygon(R * 0.78, 4, Math.PI / 4);
+        ctx.stroke();
+
+        // Layer 3: Counter-rotating inner star in pomegranate
+        ctx.save();
+        ctx.rotate(-currentRot * 0.5);
+        ctx.strokeStyle = "#9e2a3b";
+        ctx.lineWidth = 1.6;
+        drawPolygon(R * 0.52, 4, Math.PI / 8);
+        ctx.stroke();
+        drawPolygon(R * 0.52, 4, (3 * Math.PI) / 8);
+        ctx.stroke();
+        ctx.restore();
+
+        // Layer 4: 8-pointed core star
+        ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const rad = i % 2 === 0 ? R * 0.36 : R * 0.17;
+          const x = Math.cos(a) * rad;
+          const y = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "#165359";
+        ctx.fill();
+        ctx.strokeStyle = "#c98a1c";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Center alabaster & saffron jewel
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.085, 0, Math.PI * 2);
+        ctx.fillStyle = "#f8f4ec";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.04, 0, Math.PI * 2);
+        ctx.fillStyle = "#c98a1c";
+        ctx.fill();
+
+        ctx.restore();
+
+        if (!reducedMotion) {
+          requestAnimationFrame(drawRosette);
+        }
+      }
+
+      drawRosette();
+
+      // Inquiry form
+      const form = document.getElementById("saffronForm");
+      const msg = document.getElementById("saffronMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.email.value.trim() || !form.note.value.trim()) {
+          msg.textContent = "Please complete all fields before sending your inquiry.";
+          return;
+        }
+        msg.textContent = `Thank you, ${form.name.value.trim()}. Layla's studio will reply within 48 hours.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

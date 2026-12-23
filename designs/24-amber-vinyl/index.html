@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="24-amber-vinyl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GROOVE 33 — Mateo Solís · Analog Hi-Fi &amp; Physical Media Studio</title>
+  <meta name="description" content="GROOVE 33: Portfolio and record catalog of Mateo Solís, acoustic identity and physical media designer in Madrid and Lisbon.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #14110f;
+      --surface: #1d1815;
+      --surface-hi: #26201b;
+      --ivory: #f2eadc;
+      --ivory-dim: #b5ab9a;
+      --amber: #d97724;
+      --amber-soft: #e6924a;
+      --olive: #586b52;
+      --rule: rgba(242, 234, 220, 0.14);
+      --rule-strong: rgba(242, 234, 220, 0.28);
+      --display: "Syne", sans-serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 92px;
+      background-color: var(--bg);
+      color: var(--ivory);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--amber-soft);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--amber);
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .brand-mark::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ivory);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--ivory-dim);
+    }
+
+    .nav-links a:hover {
+      color: var(--ivory);
+      text-decoration: none;
+    }
+
+    /* Turntable Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cat-line {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 6vw, 4.9rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      color: var(--ivory);
+    }
+
+    .hero-copy {
+      font-size: 17px;
+      color: var(--ivory-dim);
+      max-width: 48ch;
+      margin: 0 0 28px;
+    }
+
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ivory);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-hi);
+      border-color: var(--ivory);
+    }
+
+    .ctrl-btn.is-primary {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    .ctrl-btn.is-primary:hover {
+      background: var(--amber-soft);
+      border-color: var(--amber-soft);
+    }
+
+    .ctrl-btn.is-active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .deck-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-family: var(--mono);
+    }
+
+    .tele-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--ivory-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .tele-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ivory);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Turntable Plinth */
+    .turntable-plinth {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .plinth-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ivory-dim);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .canvas-stage {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 460px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    #vinylCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .plinth-caption {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ivory-dim);
+      margin: 10px 0 0;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    /* Liner-Notes Tracklist */
+    .side-tabs {
+      display: flex;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .side-tab {
+      padding: 8px 14px;
+      border: 1px solid var(--rule-strong);
+      color: var(--ivory-dim);
+    }
+
+    .side-tab.is-active {
+      background: var(--ivory);
+      color: var(--bg);
+      border-color: var(--ivory);
+      font-weight: 600;
+    }
+
+    .tracklist {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .track-row {
+      display: grid;
+      grid-template-columns: 64px 1.3fr 1.2fr 120px 84px;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 14px;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .track-row:hover, .track-row.is-selected {
+      background: var(--surface);
+    }
+
+    .track-row.is-selected {
+      border-left: 3px solid var(--amber);
+    }
+
+    .track-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .track-title {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .track-client {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ivory-dim);
+      margin-top: 3px;
+    }
+
+    .track-notes {
+      font-size: 14px;
+      color: var(--ivory-dim);
+      margin: 0;
+    }
+
+    .track-format {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .track-time {
+      font-family: var(--mono);
+      font-size: 13px;
+      text-align: right;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sleeve Bio / Pressing History */
+    .sleeve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+    }
+
+    .sleeve-card {
+      background: var(--ivory);
+      color: var(--bg);
+      padding: 28px;
+      border-radius: 6px;
+    }
+
+    .sleeve-card .section-kicker {
+      color: var(--olive);
+    }
+
+    .sleeve-card h3 {
+      font-family: var(--display);
+      font-size: 1.5rem;
+      margin: 0 0 12px;
+    }
+
+    .sleeve-card p {
+      font-size: 15px;
+      margin: 0 0 16px;
+      color: #362e28;
+    }
+
+    .credits-list {
+      list-style: none;
+      padding: 14px 0 0;
+      margin: 0;
+      border-top: 1px solid rgba(20, 17, 15, 0.2);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .credits-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .history-list li {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .history-yr {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .history-list h3 {
+      font-family: var(--display);
+      font-size: 1.08rem;
+      margin: 0 0 4px;
+    }
+
+    .history-list p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ivory-dim);
+    }
+
+    /* Contact / Back Cover */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-details {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 0;
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .contact-details li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 14px;
+      background: var(--surface);
+      padding: 24px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+    }
+
+    .booking-form label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      margin-bottom: 6px;
+    }
+
+    .booking-form input,
+    .booking-form textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--rule-strong);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .form-msg {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--amber-soft);
+      margin: 0;
+      min-height: 18px;
+    }
+
+    footer {
+      padding: 28px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ivory-dim);
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .sleeve-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .track-row {
+        grid-template-columns: 52px 1fr auto;
+      }
+      .track-notes, .track-format {
+        grid-column: 2 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .deck-telemetry { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>SOLÍS PRESSINGS · CAT. SP-033</span>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#tracklist">Tracklist</a></li>
+          <li><a href="#liner-notes">Liner Notes</a></li>
+          <li><a href="#contact">Booking</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Turntable showcase">
+        <div>
+          <p class="cat-line">SIDE A // STEREO 33⅓ · MADRID &amp; LISBON</p>
+          <h1>GROOVE 33</h1>
+          <p class="hero-copy">
+            Mateo Solís is an audio-visual director and physical media designer crafting tactile record sleeves, hi-fi hardware interfaces, and listening-room identities for independent labels.
+          </p>
+
+          <div class="deck-controls" role="group" aria-label="Turntable controls">
+            <button class="ctrl-btn is-primary" id="playToggle" aria-pressed="true">Pause Platter</button>
+            <button class="ctrl-btn is-active" id="rpm33" aria-pressed="true">33⅓ RPM</button>
+            <button class="ctrl-btn" id="rpm45" aria-pressed="false">45 RPM</button>
+          </div>
+
+          <div class="deck-telemetry">
+            <div class="tele-item">
+              <span>NOW SPINNING</span>
+              <strong id="nowPlaying">A1 · CASA ALBA</strong>
+            </div>
+            <div class="tele-item">
+              <span>PLATTER SPEED</span>
+              <strong id="rpmReadout">33.33 RPM</strong>
+            </div>
+            <div class="tele-item">
+              <span>GROOVE TIME</span>
+              <strong id="timeReadout">00:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="turntable-plinth">
+          <div class="plinth-top">
+            <span>DIRECT-DRIVE QUARTZ DECK // MK-IV</span>
+            <span id="deckStatus">NEEDLE DOWN</span>
+          </div>
+          <div class="canvas-stage" id="vinylStage" role="button" tabindex="0" aria-label="Toggle turntable playback">
+            <canvas id="vinylCanvas" width="460" height="460"></canvas>
+          </div>
+          <p class="plinth-caption">Click the vinyl record to lift or drop the tonearm · Switch RPM above</p>
+        </div>
+      </section>
+
+      <section class="block" id="tracklist">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SELECTED CATALOG · 2021–2026</p>
+            <h2>Liner-Notes Tracklist</h2>
+          </div>
+          <div class="side-tabs" role="tablist" aria-label="Record side selector">
+            <button class="side-tab is-active" data-side="all" role="tab" aria-selected="true">ALL SIDES (06)</button>
+            <button class="side-tab" data-side="A" role="tab" aria-selected="false">SIDE A · HARDWARE</button>
+            <button class="side-tab" data-side="B" role="tab" aria-selected="false">SIDE B · LABELS</button>
+          </div>
+        </div>
+
+        <div class="tracklist" id="tracklistEl">
+          <article class="track-row is-selected" data-side="A" data-track="A1 · CASA ALBA">
+            <span class="track-num">A1</span>
+            <div>
+              <h3 class="track-title">Casa Alba Listening Bar</h3>
+              <span class="track-client">LISBON · ACOUSTIC IDENTITY</span>
+            </div>
+            <p class="track-notes">Walnut horn-speaker signage, numbered archival listening menus, and warm dimmable booth controllers.</p>
+            <span class="track-format">180G GATEFOLD</span>
+            <span class="track-time">06:14</span>
+          </article>
+
+          <article class="track-row" data-side="A" data-track="A2 · KRONOS PRE-AMP">
+            <span class="track-num">A2</span>
+            <div>
+              <h3 class="track-title">Kronos Tube Pre-Amp UI</h3>
+              <span class="track-client">VALENCIA · INDUSTRIAL UI</span>
+            </div>
+            <p class="track-notes">OLED VU-meter telemetry and anodized rotary faceplate typography for a Class-A stereo amplifier.</p>
+            <span class="track-format">HARDWARE MK-II</span>
+            <span class="track-time">04:48</span>
+          </article>
+
+          <article class="track-row" data-side="A" data-track="A3 · TACTILE SYNTH">
+            <span class="track-num">A3</span>
+            <div>
+              <h3 class="track-title">Serrano Modular Field Deck</h3>
+              <span class="track-client">BARCELONA · SYNTHESIS</span>
+            </div>
+            <p class="track-notes">Patch-bay screenprinting system and companion browser patch library designed for live ambient sets.</p>
+            <span class="track-format">EURORACK 42HP</span>
+            <span class="track-time">05:32</span>
+          </article>
+
+          <article class="track-row" data-side="B" data-track="B1 · DISCOS BRUMA">
+            <span class="track-num">B1</span>
+            <div>
+              <h3 class="track-title">Discos Bruma Anthology</h3>
+              <span class="track-client">MADRID · ART DIRECTION</span>
+            </div>
+            <p class="track-notes">Twelve-release silkscreened sleeve architecture with die-cut center windows and foil spine indexing.</p>
+            <span class="track-format">12&times;LP BOX SET</span>
+            <span class="track-time">07:05</span>
+          </article>
+
+          <article class="track-row" data-side="B" data-track="B2 · RADIO ATLÁNTICO">
+            <span class="track-num">B2</span>
+            <div>
+              <h3 class="track-title">Radio Atlántico Archive</h3>
+              <span class="track-client">PORTO · DIGITAL STREAM</span>
+            </div>
+            <p class="track-notes">Editorial web player and broadcast schedule indexing 900+ vinyl-only resident mixes with full track IDs.</p>
+            <span class="track-format">WEB / STREAM</span>
+            <span class="track-time">04:19</span>
+          </article>
+
+          <article class="track-row" data-side="B" data-track="B3 · TEATRO SONORO">
+            <span class="track-num">B3</span>
+            <div>
+              <h3 class="track-title">Teatro Sonoro Festival</h3>
+              <span class="track-client">BILBAO · CAMPAIGN</span>
+            </div>
+            <p class="track-notes">Lithographic poster series, vinyl program guide, and spatial wayfinding for an experimental sound biennial.</p>
+            <span class="track-format">PRINT &amp; SPATIAL</span>
+            <span class="track-time">05:50</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="block" id="liner-notes">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">INNER SLEEVE &amp; STUDIO HISTORY</p>
+            <h2>Liner Notes</h2>
+          </div>
+        </div>
+
+        <div class="sleeve-grid">
+          <div class="sleeve-card">
+            <p class="section-kicker">MASTERING STATEMENT</p>
+            <h3>Physical weight in a weightless medium.</h3>
+            <p>
+              Whether designing a 300-gram gatefold jacket or a low-latency web audio player, my studio treats interfaces like well-machined hi-fi components: tactile detents, honest materials, and zero visual static.
+            </p>
+            <p>
+              Founded in Madrid in 2019 with a satellite listening room in Lisbon, Solís Pressings collaborates with acoustic engineers, mastering houses, and independent record labels across Europe.
+            </p>
+            <ul class="credits-list">
+              <li><span>FOUNDER</span><span>MATEO SOLÍS</span></li>
+              <li><span>PRESSING PLANT PARTNER</span><span>PRESSA LISBOA</span></li>
+              <li><span>MONITORING</span><span>TANNOY ARDEN MK-I</span></li>
+            </ul>
+          </div>
+
+          <ol class="history-list">
+            <li>
+              <span class="history-yr">2023–2026</span>
+              <div>
+                <h3>Principal Director, Solís Pressings (Madrid / Lisbon)</h3>
+                <p>Expanded practice into hi-fi hardware UI, listening-bar spatial identity, and bespoke web archives.</p>
+              </div>
+            </li>
+            <li>
+              <span class="history-yr">2019–2023</span>
+              <div>
+                <h3>Art Director, Discos Bruma &amp; Independent Labels</h3>
+                <p>Designed over 65 physical vinyl and cassette editions, earning two European Design Awards for packaging.</p>
+              </div>
+            </li>
+            <li>
+              <span class="history-yr">2016–2019</span>
+              <div>
+                <h3>Interaction Designer, Estudio Forma (Barcelona)</h3>
+                <p>Led digital product design for cultural institutions, music festivals, and audio hardware startups.</p>
+              </div>
+            </li>
+            <li>
+              <span class="history-yr">2014–2016</span>
+              <div>
+                <h3>MA Editorial &amp; Sound Design, ELISAVA Barcelona</h3>
+                <p>Researched typographic rhythm in 1960s Blue Note and Impulse! jazz sleeve layouts.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" id="contact">
+        <div class="contact-grid">
+          <div>
+            <p class="section-kicker">BACK COVER // STUDIO DESK</p>
+            <h2>Press a new edition together.</h2>
+            <p class="hero-copy" style="margin-top:14px;">
+              Open for Q2–Q3 label identities, hardware faceplate systems, and digital listening archives.
+            </p>
+            <ul class="contact-details">
+              <li><span>STUDIO MAIL</span><a href="mailto:mateo@groove33.studio">mateo@groove33.studio</a></li>
+              <li><span>MADRID</span><span>Calle del Pez 24, 28004</span></li>
+              <li><span>LISBON</span><span>Rua da Boavista 68, 1200</span></li>
+              <li><span>HOURS</span><span>MON–FRI · 10:00–18:30 CET</span></li>
+            </ul>
+          </div>
+
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div>
+              <label for="clientName">Name / Label</label>
+              <input id="clientName" name="name" type="text" placeholder="e.g. Helena Costa, Pressa Records" required>
+            </div>
+            <div>
+              <label for="clientEmail">Email</label>
+              <input id="clientEmail" name="email" type="email" placeholder="helena@label.pt" required>
+            </div>
+            <div>
+              <label for="clientNote">Release or Project Scope</label>
+              <textarea id="clientNote" name="note" rows="4" placeholder="Tell us about the format, timeline, and sound..." required></textarea>
+            </div>
+            <button type="submit" class="ctrl-btn is-primary" style="justify-self:start;">Queue Inquiry</button>
+            <p class="form-msg" id="bookingMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>GROOVE 33 // SOLÍS PRESSINGS · ALL RIGHTS RESERVED</span>
+      <span>STEREO 33⅓ &amp; 45 RPM · MASTERED IN MADRID</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("vinylCanvas");
+      const ctx = canvas.getContext("2d");
+      const stage = document.getElementById("vinylStage");
+      const playToggle = document.getElementById("playToggle");
+      const rpm33Btn = document.getElementById("rpm33");
+      const rpm45Btn = document.getElementById("rpm45");
+      const rpmReadout = document.getElementById("rpmReadout");
+      const timeReadout = document.getElementById("timeReadout");
+      const deckStatus = document.getElementById("deckStatus");
+      const nowPlaying = document.getElementById("nowPlaying");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let playing = !reducedMotion;
+      let rpm = 33.33;
+      let angle = 0;
+      let armProgress = playing ? 1 : 0; // 0 = parked, 1 = on record
+      let elapsedSeconds = 0;
+      let lastTime = performance.now();
+
+      function syncUI() {
+        playToggle.textContent = playing ? "Pause Platter" : "Spin Platter";
+        playToggle.setAttribute("aria-pressed", String(playing));
+        deckStatus.textContent = playing ? "NEEDLE DOWN" : "TONEARM PARKED";
+        rpmReadout.textContent = rpm === 45 ? "45.00 RPM" : "33.33 RPM";
+        rpm33Btn.classList.toggle("is-active", rpm !== 45);
+        rpm33Btn.setAttribute("aria-pressed", String(rpm !== 45));
+        rpm45Btn.classList.toggle("is-active", rpm === 45);
+        rpm45Btn.setAttribute("aria-pressed", String(rpm === 45));
+      }
+
+      function togglePlay() {
+        playing = !playing;
+        syncUI();
+      }
+
+      playToggle.addEventListener("click", togglePlay);
+      stage.addEventListener("click", togglePlay);
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+
+      rpm33Btn.addEventListener("click", () => { rpm = 33.33; syncUI(); });
+      rpm45Btn.addEventListener("click", () => { rpm = 45; syncUI(); });
+
+      // Tracklist selection & filtering
+      const sideTabs = Array.from(document.querySelectorAll(".side-tab"));
+      const trackRows = Array.from(document.querySelectorAll(".track-row"));
+
+      sideTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const s = tab.dataset.side;
+          sideTabs.forEach((t) => {
+            t.classList.toggle("is-active", t === tab);
+            t.setAttribute("aria-selected", String(t === tab));
+          });
+          trackRows.forEach((row) => {
+            row.style.display = s === "all" || row.dataset.side === s ? "grid" : "none";
+          });
+        });
+      });
+
+      trackRows.forEach((row) => {
+        row.addEventListener("click", () => {
+          trackRows.forEach((r) => r.classList.remove("is-selected"));
+          row.classList.add("is-selected");
+          nowPlaying.textContent = row.dataset.track;
+          elapsedSeconds = 0;
+          if (!playing && !reducedMotion) {
+            playing = true;
+            syncUI();
+          }
+        });
+      });
+
+      // Draw Canvas 2D Turntable
+      function drawVinyl(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        const targetArm = playing ? 1 : 0;
+        armProgress += (targetArm - armProgress) * Math.min(1, dt * 8);
+
+        if (playing) {
+          const radPerSec = (rpm / 60) * Math.PI * 2;
+          angle = (angle + radPerSec * dt) % (Math.PI * 2);
+          elapsedSeconds += dt;
+          const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+          const secs = String(Math.floor(elapsedSeconds % 60)).padStart(2, "0");
+          timeReadout.textContent = `${mins}:${secs}`;
+        }
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w * 0.46;
+        const cy = h * 0.52;
+        const platterR = w * 0.41;
+        const discR = w * 0.385;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Olive felt platter rim + brushed strobe dots
+        ctx.beginPath();
+        ctx.arc(cx, cy, platterR + 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#2b241e";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, platterR, 0, Math.PI * 2);
+        ctx.fillStyle = "#586b52";
+        ctx.fill();
+
+        // Strobe dots around platter rim
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        for (let i = 0; i < 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * (platterR + 3), Math.sin(a) * (platterR + 3), 1.4, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(242, 234, 220, 0.45)";
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Vinyl disc body
+        ctx.beginPath();
+        ctx.arc(cx, cy, discR, 0, Math.PI * 2);
+        ctx.fillStyle = "#12100e";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(242, 234, 220, 0.14)";
+        ctx.stroke();
+
+        // Micro-grooves
+        for (let r = discR - 8; r > discR * 0.39; r -= 4.2) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = r % 16 < 4 ? "rgba(242, 234, 220, 0.085)" : "rgba(242, 234, 220, 0.035)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Directional specular sheen on grooves (subtle warm reflection)
+        ctx.save();
+        ctx.translate(cx, cy);
+        const sheenAngle = -0.65;
+        ctx.rotate(sheenAngle);
+        const grad = ctx.createLinearGradient(-discR, 0, discR, 0);
+        grad.addColorStop(0, "rgba(242, 234, 220, 0)");
+        grad.addColorStop(0.42, "rgba(242, 234, 220, 0.06)");
+        grad.addColorStop(0.5, "rgba(217, 119, 36, 0.11)");
+        grad.addColorStop(0.58, "rgba(242, 234, 220, 0.05)");
+        grad.addColorStop(1, "rgba(242, 234, 220, 0)");
+        ctx.beginPath();
+        ctx.arc(0, 0, discR - 2, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+
+        // Spinning center label
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+
+        const labelR = discR * 0.35;
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR, 0, Math.PI * 2);
+        ctx.fillStyle = "#d97724";
+        ctx.fill();
+
+        // Inner ivory ring on label
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR * 0.84, 0, Math.PI * 2);
+        ctx.strokeStyle = "#14110f";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Half-band on label so rotation is unmistakably legible
+        ctx.beginPath();
+        ctx.arc(0, 0, labelR * 0.82, Math.PI * 0.08, Math.PI * 0.92);
+        ctx.fillStyle = "#f2eadc";
+        ctx.fill();
+
+        ctx.fillStyle = "#14110f";
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("GROOVE 33", 0, -labelR * 0.36);
+        ctx.font = "600 9px 'JetBrains Mono', monospace";
+        ctx.fillText("SP-033 · STEREO", 0, labelR * 0.48);
+
+        // Spindle hole
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#14110f";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#c8bfb0";
+        ctx.fill();
+        ctx.restore();
+
+        // Tonearm assembly (top-right pivot)
+        const px = w * 0.86;
+        const py = h * 0.2;
+
+        // Pivot base
+        ctx.beginPath();
+        ctx.arc(px, py, 24, 0, Math.PI * 2);
+        ctx.fillStyle = "#2b241e";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(242, 234, 220, 0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px, py, 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#d97724";
+        ctx.fill();
+
+        // Pivoting arm
+        const armAngle = -0.14 + armProgress * 0.39;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(armAngle);
+
+        // Counterweight
+        ctx.fillStyle = "#8a8175";
+        ctx.fillRect(-7, -34, 14, 18);
+
+        // Arm wand
+        ctx.strokeStyle = "#f2eadc";
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, -16);
+        ctx.lineTo(0, 178);
+        ctx.lineTo(-16, 206);
+        ctx.stroke();
+
+        // Amber headshell
+        ctx.fillStyle = "#d97724";
+        ctx.save();
+        ctx.translate(-16, 206);
+        ctx.rotate(0.45);
+        ctx.fillRect(-7, -4, 14, 24);
+        ctx.fillStyle = "#f2eadc";
+        ctx.fillRect(-2, 16, 4, 5);
+        ctx.restore();
+
+        ctx.restore();
+
+        requestAnimationFrame(drawVinyl);
+      }
+
+      syncUI();
+      requestAnimationFrame(drawVinyl);
+
+      // Form feedback
+      const form = document.getElementById("bookingForm");
+      const msg = document.getElementById("bookingMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.email.value.trim() || !form.note.value.trim()) {
+          msg.textContent = "Please complete all fields before queueing your brief.";
+          return;
+        }
+        msg.textContent = `Received — Mateo will respond to ${form.email.value.trim()} within two studio days.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="29-pendulum">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PENDULUM — Henri Vaucher, Independent Horology</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --anthracite: #111214;
+      --anthracite-elevated: #181a1e;
+      --anthracite-border: #262930;
+      --champagne: #d6c3a5;
+      --champagne-dim: rgba(214, 195, 165, 0.58);
+      --blued-steel: #4f7cac;
+      --porcelain: #f3f0ea;
+      --porcelain-muted: rgba(243, 240, 234, 0.68);
+      --font-serif: 'Bodoni Moda', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--anthracite);
+      color: var(--porcelain);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--anthracite);
+      color: var(--porcelain);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1240px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 18, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--anthracite-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.22em;
+      font-weight: 500;
+      color: var(--porcelain);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--champagne-dim);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--porcelain-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--champagne);
+      outline: none;
+    }
+
+    .live-clock {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border: 1px solid var(--anthracite-border);
+      background: var(--anthracite-elevated);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+      border-bottom: 1px solid var(--anthracite-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 5.4vw, 4.9rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--porcelain);
+      margin-bottom: 28px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--porcelain-muted);
+      max-width: 52ch;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--anthracite-border);
+      border-bottom: 1px solid var(--anthracite-border);
+      margin-bottom: 36px;
+    }
+
+    .hero-spec-item {
+      padding: 18px 14px 18px 0;
+      border-right: 1px solid var(--anthracite-border);
+    }
+
+    .hero-spec-item:last-child {
+      border-right: none;
+      padding-left: 18px;
+    }
+
+    .hero-spec-item:nth-child(2) {
+      padding-left: 18px;
+    }
+
+    .spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--champagne-dim);
+      margin-bottom: 6px;
+    }
+
+    .spec-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--porcelain);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--champagne);
+      color: var(--anthracite);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 26px;
+      border: 1px solid var(--champagne);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--porcelain);
+      border-color: var(--porcelain);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--porcelain);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border: 1px solid var(--anthracite-border);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blued-steel);
+      color: var(--champagne);
+    }
+
+    /* Escapement Stage */
+    .dial-stage {
+      background: var(--anthracite-elevated);
+      border: 1px solid var(--anthracite-border);
+      padding: 24px;
+      position: relative;
+    }
+
+    .dial-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--anthracite-border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne-dim);
+    }
+
+    .dial-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 460px;
+      margin-inline: auto;
+      position: relative;
+    }
+
+    #escapementCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .dial-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--anthracite-border);
+      padding-top: 16px;
+      margin-top: 18px;
+    }
+
+    .beat-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .beat-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--porcelain-muted);
+      border: 1px solid var(--anthracite-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .beat-btn.active {
+      background: var(--blued-steel);
+      border-color: var(--blued-steel);
+      color: var(--porcelain);
+    }
+
+    .telemetry-readout {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--champagne);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 88px 0;
+      border-bottom: 1px solid var(--anthracite-border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blued-steel);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 400;
+      color: var(--porcelain);
+      line-height: 1.12;
+    }
+
+    .section-note {
+      font-size: 0.92rem;
+      color: var(--porcelain-muted);
+      max-width: 42ch;
+    }
+
+    /* Caliber Spec Table */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      background: var(--anthracite-elevated);
+      color: var(--porcelain-muted);
+      border: 1px solid var(--anthracite-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--champagne);
+      color: var(--champagne);
+    }
+
+    .caliber-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--anthracite-border);
+      background: var(--anthracite-elevated);
+    }
+
+    table.caliber-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    .caliber-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne-dim);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--anthracite-border);
+      font-weight: 500;
+    }
+
+    .caliber-table td {
+      padding: 20px;
+      border-bottom: 1px solid var(--anthracite-border);
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+
+    .caliber-row {
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .caliber-row:hover {
+      background: rgba(214, 195, 165, 0.04);
+    }
+
+    .caliber-row.selected {
+      background: rgba(79, 124, 172, 0.11);
+    }
+
+    .cal-ref {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--champagne);
+      white-space: nowrap;
+    }
+
+    .cal-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--porcelain);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cal-sub {
+      font-size: 0.82rem;
+      color: var(--porcelain-muted);
+    }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--porcelain);
+      white-space: nowrap;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--blued-steel);
+      color: var(--porcelain);
+    }
+
+    /* Expanded Caliber Dossier */
+    .dossier-panel {
+      margin-top: 24px;
+      border: 1px solid var(--anthracite-border);
+      background: #141619;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+    }
+
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--champagne);
+    }
+
+    .dossier-desc {
+      color: var(--porcelain-muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--anthracite-border);
+      padding-top: 20px;
+    }
+
+    .dossier-kv span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne-dim);
+      margin-bottom: 4px;
+    }
+
+    .dossier-kv strong {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--porcelain);
+    }
+
+    .dossier-finishing {
+      border-left: 1px solid var(--anthracite-border);
+      padding-left: 32px;
+    }
+
+    .dossier-finishing h3 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blued-steel);
+      margin-bottom: 16px;
+    }
+
+    .finishing-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .finishing-list li {
+      font-size: 0.9rem;
+      color: var(--porcelain-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .finishing-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1px;
+      background: var(--champagne);
+    }
+
+    /* Atelier & Timeline */
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .bio-quote {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--champagne);
+      margin-bottom: 24px;
+    }
+
+    .bio-body {
+      color: var(--porcelain-muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .timeline {
+      border-top: 1px solid var(--anthracite-border);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--anthracite-border);
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--champagne);
+      letter-spacing: 0.08em;
+    }
+
+    .timeline-content h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--porcelain);
+      margin-bottom: 6px;
+    }
+
+    .timeline-content p {
+      font-size: 0.9rem;
+      color: var(--porcelain-muted);
+    }
+
+    /* Contact / Commission */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--anthracite-elevated);
+      border: 1px solid var(--anthracite-border);
+      padding: 32px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--anthracite-border);
+      font-size: 0.92rem;
+      gap: 16px;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-row span:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne-dim);
+    }
+
+    .contact-row a {
+      color: var(--champagne);
+      border-bottom: 1px solid transparent;
+    }
+
+    .contact-row a:hover {
+      border-bottom-color: var(--champagne);
+    }
+
+    .site-footer {
+      padding: 36px 0 24px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--champagne-dim);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .dossier-panel,
+      .atelier-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-finishing {
+        border-left: none;
+        border-top: 1px solid var(--anthracite-border);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 44px 0 56px;
+      }
+
+      .hero-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-spec-item,
+      .hero-spec-item:nth-child(2),
+      .hero-spec-item:last-child {
+        padding: 14px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--anthracite-border);
+      }
+
+      .hero-spec-item:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PENDULUM</span>
+        <span class="brand-sub">La Chaux-de-Fonds</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#calibers">Calibers</a></li>
+          <li><a href="#atelier">Atelier</a></li>
+          <li><a href="#commissions">Commissions</a></li>
+        </ul>
+      </nav>
+      <div class="live-clock" id="utcClock" aria-live="off">CET 00:00:00</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-meta">Henri Vaucher · Independent Horologist · Est. 2014</p>
+          <h1>Mechanical time, <em>regulated</em> by hand.</h1>
+          <p class="hero-lead">
+            I design, machine, and hand-finish bespoke mechanical watch movements from an independent bench in La Chaux-de-Fonds. Every bridge is German silver, every screw heat-blued over brass shavings, and every escapement poised to chronometer tolerance.
+          </p>
+          <div class="hero-specs">
+            <div class="hero-spec-item">
+              <span class="spec-label">Annual Output</span>
+              <span class="spec-value">14 Pieces</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">Isochronism</span>
+              <span class="spec-value">−0.6 / +1.2 s/d</span>
+            </div>
+            <div class="hero-spec-item">
+              <span class="spec-label">In-House Parts</span>
+              <span class="spec-value">94% Machined</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="#calibers" class="btn-primary">Inspect Caliber Registry</a>
+            <a href="#commissions" class="btn-secondary">Allocation Inquiry</a>
+          </div>
+        </div>
+
+        <div class="dial-stage" aria-label="Live mechanical escapement and real-time watch dial">
+          <div class="dial-header">
+            <span>Cal. HV-04 Escapement Live View</span>
+            <span id="beatLabel">21,600 VPH · 3.0 HZ</span>
+          </div>
+          <div class="dial-canvas-wrap">
+            <canvas id="escapementCanvas" width="520" height="520"></canvas>
+          </div>
+          <div class="dial-controls">
+            <div class="beat-group" role="group" aria-label="Select balance frequency">
+              <button type="button" class="beat-btn active" data-vph="21600">3 Hz</button>
+              <button type="button" class="beat-btn" data-vph="28800">4 Hz</button>
+              <button type="button" class="beat-btn" data-vph="36000">5 Hz</button>
+            </div>
+            <div class="telemetry-readout" id="ampReadout">AMP 296° · LIFT 51°</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calibers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">01 / Technical Archive</p>
+            <h2>Caliber Registry &amp; Commissions</h2>
+          </div>
+          <p class="section-note">
+            Select any movement row below to inspect its escapement geometry, train ratios, and hand-finishing protocol.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter calibers by complication">
+          <button type="button" class="filter-btn active" data-filter="all">All Calibers (5)</button>
+          <button type="button" class="filter-btn" data-filter="chronometer">Observatory Chronometers</button>
+          <button type="button" class="filter-btn" data-filter="complication">Complications</button>
+        </div>
+
+        <div class="caliber-table-wrap">
+          <table class="caliber-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Caliber &amp; Architecture</th>
+                <th>Frequency</th>
+                <th>Power Reserve</th>
+                <th>Jewels</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="caliberTableBody"></tbody>
+          </table>
+        </div>
+
+        <article class="dossier-panel" id="dossierPanel" aria-live="polite">
+          <div>
+            <h3 class="dossier-title" id="dossierTitle"></h3>
+            <p class="dossier-desc" id="dossierDesc"></p>
+            <div class="dossier-grid" id="dossierSpecs"></div>
+          </div>
+          <div class="dossier-finishing">
+            <h3>Hand-Finishing &amp; Metallurgy</h3>
+            <ul class="finishing-list" id="dossierFinishing"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="atelier">
+      <div class="container atelier-grid">
+        <div>
+          <p class="section-kicker">02 / Watchmaker &amp; Philosophy</p>
+          <h2>The Bench on Rue Léopold-Robert</h2>
+          <p class="bio-quote">
+            “A movement should remain serviceable two hundred years from today by a watchmaker who has never met me.”
+          </p>
+          <p class="bio-body">
+            Trained at the École Technique de la Vallée de Joux before spending nine years restoring 19th-century pocket chronometers in Neuchâtel, Henri Vaucher founded Atelier Pendulum in 2014 to build wristwatches governed by observatory-era proportions.
+          </p>
+          <p class="bio-body">
+            No silicon escapements, no stamped bridges, and no proprietary sealants. Every pinion is cut on a Schaublin 70 lathe, hardened in oil, and polished with boxwood laps and diamond paste until friction approaches silence.
+          </p>
+        </div>
+
+        <div class="timeline" aria-label="Career chronology">
+          <div class="timeline-item">
+            <span class="timeline-year">2024 — NOW</span>
+            <div class="timeline-content">
+              <h3>Caliber HV-05 Constant-Force Remontoir</h3>
+              <p>Completed five-year development of a one-second blade-spring remontoir delivering uniform impulse across 84 hours.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2021</span>
+            <div class="timeline-content">
+              <h3>Grand Prix d'Horlogerie Pre-Selection</h3>
+              <p>Caliber HV-03 Resonance Observatory selected in the Chronometry category for its dual free-sprung balance architecture.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2017</span>
+            <div class="timeline-content">
+              <h3>Inaugural Wristwatch Delivery — HV-01</h3>
+              <p>Delivered the first twelve numbered pieces in unplated maillechort with grand feu porcelain dials fired in St-Imier.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2014</span>
+            <div class="timeline-content">
+              <h3>Founding of Atelier Pendulum</h3>
+              <p>Established an independent workshop in La Chaux-de-Fonds equipped with restored Aciera milling machines and Hauser jig borers.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2005 — 2013</span>
+            <div class="timeline-content">
+              <h3>Conservation Horologist, Neuchâtel</h3>
+              <p>Restored marine chronometers and Breguet-overcoil pocket watches for European horological archives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commissions">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker">03 / Direct Acquisition</p>
+          <h2>Atelier Visits &amp; Allocations</h2>
+          <p class="bio-body" style="margin-top: 18px;">
+            Pendulum does not work through retail boutiques. Every timepiece is commissioned directly with the watchmaker, beginning with a technical consultation on case metal, dial enamel tone, and balance regulation profile.
+          </p>
+          <p class="bio-body">
+            Current subscription books for 2027 deliveries remain open for Caliber HV-04 and Caliber HV-05. Private bench visits are hosted by appointment Tuesday through Friday.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <span>Direct Desk</span>
+            <a href="mailto:henri@pendulum-horlogerie.ch">henri@pendulum-horlogerie.ch</a>
+          </div>
+          <div class="contact-row">
+            <span>Atelier</span>
+            <span>Rue Léopold-Robert 44, 2300 La Chaux-de-Fonds</span>
+          </div>
+          <div class="contact-row">
+            <span>Telephone</span>
+            <span>+41 32 913 48 20</span>
+          </div>
+          <div class="contact-row">
+            <span>Allocation Lead</span>
+            <span>18 – 24 Months</span>
+          </div>
+          <div class="contact-row">
+            <span>Registry</span>
+            <span>AHCI Candidate · Swiss Cantonal Hallmark</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© 2026 ATELIER PENDULUM — HENRI VAUCHER</span>
+    <span>47°06'05"N 6°49'30"E · ALTITUDE 1,000 M</span>
+  </footer>
+
+  <script>
+    (function () {
+      const calibers = [
+        {
+          ref: "HV-05",
+          name: "Remontoir d'Égalité",
+          subtitle: "One-second constant-force observatory wristwatch",
+          category: "chronometer",
+          frequency: "18,000 vph (2.5 Hz)",
+          reserve: "84 Hours",
+          jewels: "34 Rubies",
+          status: "Subscription Open",
+          diameter: "32.4 mm × 5.8 mm",
+          escapement: "Swiss lever, gold-poised Glucydur balance",
+          hairspring: "Hand-formed Breguet overcoil (Grossmann curve)",
+          barrel: "Twin series-coupled mainspring barrels",
+          description: "Engineered around a titanium blade-spring remontoir positioned on the fourth wheel. Every sixty impulses, the mechanism re-arms to isolate the escapement from mainspring torque decay, holding amplitude within 8 degrees across three full days.",
+          finishing: [
+            "Untreated German silver three-quarter bridges with frosted graining",
+            "18 interior sharp bevel angles (angles rentrants) cut by hand burin",
+            "Flame-blued steel screws tempered at 292°C over brass filings",
+            "Black-polished remontoir cock and steel escape wheel bridge"
+          ]
+        },
+        {
+          ref: "HV-04",
+          name: "Seconde Morte Coaxial",
+          subtitle: "True-beat dead-beat seconds with open balance bridge",
+          category: "chronometer",
+          frequency: "21,600 vph (3.0 Hz)",
+          reserve: "68 Hours",
+          jewels: "29 Rubies",
+          status: "Allocation 2027",
+          diameter: "31.0 mm × 4.9 mm",
+          escapement: "Free-sprung 4-arm balance with 6 white-gold inertia weights",
+          hairspring: "Cylindrical overcoil, hand-pinned to stud",
+          barrel: "Single oversized barrel with Geneva stopwork",
+          description: "Combines a traditional star-and-flirt dead-beat seconds train with a visible anthracite-coated mainplate. The jumping central seconds hand advances cleanly on each whole second while the balance wheel beats uninterrupted at 21,600 vibrations per hour.",
+          finishing: [
+            "Champagne-gilt frosted dial with sunken porcelain minute track",
+            "Heat-blued lancette hands shaped and counterpoised individually",
+            "Circular satin-brushed barrel ratchet with wolf-tooth winding wheels",
+            "Gold chatons held by three blued micro-screws each"
+          ]
+        },
+        {
+          ref: "HV-03",
+          name: "Double Balancier Résonance",
+          subtitle: "Acoustic-coupled dual regulating organs",
+          category: "complication",
+          frequency: "21,600 vph × 2",
+          reserve: "56 Hours",
+          jewels: "46 Rubies",
+          status: "Edition Complete (8/8)",
+          diameter: "34.2 mm × 6.4 mm",
+          escapement: "Dual mirrored Swiss levers on shared titanium chassis",
+          hairspring: "Matched pair of Nivarox-1 Breguet overcoils",
+          barrel: "Dual independent trains with differential crown winding",
+          description: "Two independent gear trains mounted within 0.45 mm on an acoustic-grade bridge synchronize through mechanical resonance within twenty minutes of winding, averaging positional rate errors during wrist acceleration.",
+          finishing: [
+            "Mirror-beveled twin balance cocks symmetrical to 0.01 mm",
+            "Hand-engraved movement serial plates in 18k rose gold",
+            "Snailing on both mainspring barrels with chamfered clicks",
+            "Individually numbered in the Neuchâtel observatory logbook"
+          ]
+        },
+        {
+          ref: "HV-02",
+          name: "Quantième Perpétuel Rétrograde",
+          subtitle: "Instantaneous midnight-jump calendar",
+          category: "complication",
+          frequency: "28,800 vph (4.0 Hz)",
+          reserve: "60 Hours",
+          jewels: "38 Rubies",
+          status: "Archive Piece",
+          diameter: "32.8 mm × 6.1 mm",
+          escapement: "High-efficiency escapement with skeletonized pallet fork",
+          hairspring: "Flat Anachron spring with micro-regulated stud",
+          barrel: "Rapid-rotation single barrel",
+          description: "A 142-component perpetual calendar module built directly onto the mainplate rather than stacked as a separate plate, keeping total movement height under 6.1 mm. All calendar indications switch within 1/15th of a second at midnight.",
+          finishing: [
+            "Straight-grained steel calendar jumper springs and cams",
+            "Grand feu off-white enamel sub-dials with kiln-fired numerals",
+            "Perlage beneath the dial plate invisible unless dismantled",
+            "Chamfered spokes on every calendar star wheel"
+          ]
+        },
+        {
+          ref: "HV-01",
+          name: "Chronomètre de Souscription",
+          subtitle: "Three-hand manual wind in maillechort",
+          category: "chronometer",
+          frequency: "18,000 vph (2.5 Hz)",
+          reserve: "72 Hours",
+          jewels: "21 Rubies",
+          status: "Archive Piece (12/12)",
+          diameter: "30.6 mm × 4.2 mm",
+          escapement: "Large 13.5 mm balance wheel with gold timing screws",
+          hairspring: "Hand-curved Breguet overcoil",
+          barrel: "Large single barrel with Maltese cross stopwork",
+          description: "The foundational movement of Atelier Pendulum. Inspired by 1890s marine deck watches, its oversized 13.5 mm balance wheel provides immense rotational inertia and unmistakable slow-beat serenity.",
+          finishing: [
+            "Côtes de Genève radiating from the escape wheel pivot",
+            "Countersunk jewel settings polished with gentian wood",
+            "Hand-filed swan-neck regulator index in hardened steel",
+            "Signed by hand on the barrel bridge"
+          ]
+        }
+      ];
+
+      let activeFilter = "all";
+      let selectedRef = "HV-05";
+
+      const tbody = document.getElementById("caliberTableBody");
+      const dossierTitle = document.getElementById("dossierTitle");
+      const dossierDesc = document.getElementById("dossierDesc");
+      const dossierSpecs = document.getElementById("dossierSpecs");
+      const dossierFinishing = document.getElementById("dossierFinishing");
+
+      function renderDossier(cal) {
+        dossierTitle.textContent = `${cal.ref} — ${cal.name}`;
+        dossierDesc.textContent = cal.description;
+        dossierSpecs.innerHTML = `
+          <div class="dossier-kv"><span>Dimensions</span><strong>${cal.diameter}</strong></div>
+          <div class="dossier-kv"><span>Mainspring</span><strong>${cal.barrel}</strong></div>
+          <div class="dossier-kv"><span>Escapement</span><strong>${cal.escapement}</strong></div>
+          <div class="dossier-kv"><span>Hairspring</span><strong>${cal.hairspring}</strong></div>
+        `;
+        dossierFinishing.innerHTML = cal.finishing.map(item => `<li>${item}</li>`).join("");
+      }
+
+      function renderTable() {
+        const list = activeFilter === "all"
+          ? calibers
+          : calibers.filter(c => c.category === activeFilter);
+
+        if (!list.some(c => c.ref === selectedRef) && list.length) {
+          selectedRef = list[0].ref;
+        }
+
+        tbody.innerHTML = list.map(cal => `
+          <tr class="caliber-row ${cal.ref === selectedRef ? "selected" : ""}" data-ref="${cal.ref}" tabindex="0">
+            <td class="cal-ref">${cal.ref}</td>
+            <td>
+              <span class="cal-title">${cal.name}</span>
+              <span class="cal-sub">${cal.subtitle}</span>
+            </td>
+            <td class="mono-cell">${cal.frequency}</td>
+            <td class="mono-cell">${cal.reserve}</td>
+            <td class="mono-cell">${cal.jewels}</td>
+            <td><span class="status-tag">${cal.status}</span></td>
+          </tr>
+        `).join("");
+
+        const activeCal = list.find(c => c.ref === selectedRef) || list[0];
+        if (activeCal) renderDossier(activeCal);
+
+        tbody.querySelectorAll(".caliber-row").forEach(row => {
+          const selectRow = () => {
+            selectedRef = row.dataset.ref;
+            renderTable();
+          };
+          row.addEventListener("click", selectRow);
+          row.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectRow();
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderTable();
+        });
+      });
+
+      renderTable();
+
+      // Live Watch Escapement + Real-Time Dial Canvas
+      const canvas = document.getElementById("escapementCanvas");
+      const ctx = canvas.getContext("2d");
+      const clockEl = document.getElementById("utcClock");
+      const beatLabel = document.getElementById("beatLabel");
+      const ampReadout = document.getElementById("ampReadout");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let vph = 21600;
+      let freqHz = 3; // 3 Hz = 6 beats/sec
+
+      document.querySelectorAll(".beat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".beat-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          vph = Number(btn.dataset.vph);
+          freqHz = vph / 7200;
+          beatLabel.textContent = `${vph.toLocaleString()} VPH · ${freqHz.toFixed(1)} HZ`;
+          const amp = vph === 21600 ? 296 : vph === 28800 ? 284 : 272;
+          ampReadout.textContent = `AMP ${amp}° · LIFT 51°`;
+        });
+      });
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function drawWatch() {
+        const now = new Date();
+        const ms = now.getMilliseconds();
+        const sec = now.getSeconds();
+        const min = now.getMinutes();
+        const hr = now.getHours() % 12;
+
+        // Update header clock
+        const pad = n => String(n).padStart(2, "0");
+        clockEl.textContent = `LOCAL ${pad(now.getHours())}:${pad(min)}:${pad(sec)}`;
+
+        const w = canvas.getBoundingClientRect().width;
+        const h = canvas.getBoundingClientRect().height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const R = Math.min(w, h) * 0.45;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Outer case bezel
+        ctx.beginPath();
+        ctx.arc(cx, cy, R + 8, 0, Math.PI * 2);
+        ctx.fillStyle = "#16181c";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#2d3139";
+        ctx.stroke();
+
+        // Main anthracite dial plate
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = "#111214";
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(214, 195, 165, 0.32)";
+        ctx.stroke();
+
+        // Escapement aperture at 6 o'clock
+        const escX = cx;
+        const escY = cy + R * 0.42;
+        const escR = R * 0.30;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(escX, escY, escR, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b0c0e";
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(214, 195, 165, 0.45)";
+        ctx.stroke();
+        ctx.clip();
+
+        // Time in seconds for smooth oscillation
+        const t = now.getTime() / 1000;
+        const beatsPerSec = freqHz * 2;
+        const oscPhase = prefersReduced ? 0 : Math.sin(t * Math.PI * 2 * freqHz);
+        const balanceAngle = oscPhase * 1.18;
+
+        // Escape wheel (offset upper-left inside aperture)
+        const ewX = escX - escR * 0.48;
+        const ewY = escY - escR * 0.36;
+        const ewR = escR * 0.42;
+        const stepProgress = prefersReduced ? 0 : Math.floor(t * beatsPerSec) * (Math.PI * 2 / 30);
+
+        ctx.save();
+        ctx.translate(ewX, ewY);
+        ctx.rotate(stepProgress);
+        ctx.strokeStyle = "#d6c3a5";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(0, 0, ewR * 0.72, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let i = 0; i < 15; i++) {
+          const a = (i / 15) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * ewR * 0.72, Math.sin(a) * ewR * 0.72);
+          ctx.lineTo(Math.cos(a + 0.14) * ewR, Math.sin(a + 0.14) * ewR);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Hairspring spiral
+        ctx.save();
+        ctx.translate(escX, escY);
+        ctx.strokeStyle = "#4f7cac";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const turns = 4.5;
+        const steps = 110;
+        for (let i = 0; i <= steps; i++) {
+          const frac = i / steps;
+          const ang = frac * turns * Math.PI * 2 + balanceAngle * (1 - frac) * 0.35;
+          const rad = (escR * 0.12) + frac * (escR * 0.44) * (1 + oscPhase * 0.04 * (1 - frac));
+          const x = Math.cos(ang) * rad;
+          const y = Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Balance wheel rim + spokes + timing screws
+        ctx.rotate(balanceAngle);
+        ctx.beginPath();
+        ctx.arc(0, 0, escR * 0.78, 0, Math.PI * 2);
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "#d6c3a5";
+        ctx.stroke();
+
+        for (let i = 0; i < 3; i++) {
+          const a = (i / 3) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a) * escR * 0.76, Math.sin(a) * escR * 0.76);
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "#d6c3a5";
+          ctx.stroke();
+        }
+
+        // Poising screws around rim
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * escR * 0.85, Math.sin(a) * escR * 0.85, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = "#f3f0ea";
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Balance bridge bar & ruby jewel
+        ctx.strokeStyle = "rgba(243, 240, 234, 0.35)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(escX - escR * 0.95, escY);
+        ctx.lineTo(escX + escR * 0.95, escY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(escX, escY, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#9c2f4b";
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "#d6c3a5";
+        ctx.stroke();
+
+        ctx.restore(); // end aperture clip
+
+        // Chapter ring & minute ticks
+        for (let i = 0; i < 60; i++) {
+          const angle = (i / 60) * Math.PI * 2 - Math.PI / 2;
+          const isHour = i % 5 === 0;
+          const inner = isHour ? R * 0.84 : R * 0.91;
+          const outer = R * 0.96;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+          ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+          ctx.lineWidth = isHour ? 1.8 : 0.8;
+          ctx.strokeStyle = isHour ? "#d6c3a5" : "rgba(243, 240, 234, 0.32)";
+          ctx.stroke();
+        }
+
+        // Dial signature at 12 o'clock
+        ctx.fillStyle = "#f3f0ea";
+        ctx.font = `500 ${Math.max(10, R * 0.068)}px "Bodoni Moda", Georgia, serif`;
+        ctx.textAlign = "center";
+        ctx.fillText("PENDULUM", cx, cy - R * 0.44);
+
+        ctx.fillStyle = "rgba(214, 195, 165, 0.65)";
+        ctx.font = `400 ${Math.max(8, R * 0.042)}px "JetBrains Mono", monospace`;
+        ctx.fillText("CHRONOMÈTRE · SUISSE", cx, cy - R * 0.34);
+
+        // Stepped mechanical sweeping second hand (quantized to beat rate)
+        const rawSec = sec + ms / 1000;
+        const quantizedSec = prefersReduced
+          ? sec
+          : Math.floor(rawSec * beatsPerSec) / beatsPerSec;
+
+        const secAngle = (quantizedSec / 60) * Math.PI * 2 - Math.PI / 2;
+        const minAngle = ((min + sec / 60) / 60) * Math.PI * 2 - Math.PI / 2;
+        const hrAngle = ((hr + min / 60) / 12) * Math.PI * 2 - Math.PI / 2;
+
+        // Hour hand (champagne lancette)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(hrAngle);
+        ctx.beginPath();
+        ctx.moveTo(-R * 0.12, 0);
+        ctx.lineTo(0, -4.5);
+        ctx.lineTo(R * 0.54, 0);
+        ctx.lineTo(0, 4.5);
+        ctx.closePath();
+        ctx.fillStyle = "#d6c3a5";
+        ctx.fill();
+        ctx.restore();
+
+        // Minute hand (porcelain lancette)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(minAngle);
+        ctx.beginPath();
+        ctx.moveTo(-R * 0.14, 0);
+        ctx.lineTo(0, -3.2);
+        ctx.lineTo(R * 0.79, 0);
+        ctx.lineTo(0, 3.2);
+        ctx.closePath();
+        ctx.fillStyle = "#f3f0ea";
+        ctx.fill();
+        ctx.restore();
+
+        // Sweeping second hand (blued steel with counterweight)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(secAngle);
+        ctx.strokeStyle = "#4f7cac";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-R * 0.22, 0);
+        ctx.lineTo(R * 0.87, 0);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(-R * 0.16, 0, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#111214";
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Center pinion cap
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#d6c3a5";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#111214";
+        ctx.fill();
+
+        if (!prefersReduced) {
+          requestAnimationFrame(drawWatch);
+        }
+      }
+
+      drawWatch();
+      if (prefersReduced) {
+        setInterval(drawWatch, 1000);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

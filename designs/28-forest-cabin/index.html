@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="28-forest-cabin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIMBER — Soren Lindholm · Nordic Woodworking &amp; Craft Studio</title>
+  <meta name="description" content="TIMBER portfolio and workshop catalog of Soren Lindholm, Danish cabinetmaker and architectural woodworker in Aarhus.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --linen: #efeae0;
+      --linen-deep: #e4ddd0;
+      --cedar: #241c17;
+      --cedar-muted: #5a4e45;
+      --pine: #2c4a37;
+      --walnut: #8c5a32;
+      --rule: rgba(36, 28, 23, 0.16);
+      --rule-strong: rgba(36, 28, 23, 0.34);
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 92px;
+      background-color: var(--linen);
+      color: var(--cedar);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--pine);
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
+
+    .page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 26px;
+    }
+
+    /* Header */
+    header.workshop-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 2px solid var(--cedar);
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cedar);
+    }
+
+    .brand small {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--walnut);
+      margin-left: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-list a {
+      color: var(--cedar-muted);
+    }
+
+    .nav-list a:hover {
+      color: var(--cedar);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+      padding: 52px 0 64px;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .stamp {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--cedar);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--walnut);
+    }
+
+    .hero-copy {
+      font-size: 17px;
+      color: var(--cedar-muted);
+      max-width: 48ch;
+      margin: 0 0 28px;
+    }
+
+    .species-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .species-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 9px 14px;
+      border: 1px solid var(--rule-strong);
+      background: var(--linen);
+      color: var(--cedar);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .species-btn:hover {
+      background: var(--linen-deep);
+    }
+
+    .species-btn.is-active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--linen);
+    }
+
+    .regen-btn {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 9px 14px;
+      border: 1px solid var(--walnut);
+      color: var(--walnut);
+    }
+
+    .regen-btn:hover {
+      background: var(--walnut);
+      color: var(--linen);
+    }
+
+    /* Tree-Ring Contour Specimen Frame */
+    .grain-frame {
+      background: var(--linen-deep);
+      border: 1px solid var(--rule-strong);
+      padding: 18px;
+    }
+
+    .grain-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cedar-muted);
+      margin-bottom: 10px;
+    }
+
+    #grainCanvas {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      background: var(--linen);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+    }
+
+    .grain-foot {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cedar-muted);
+      margin-top: 10px;
+    }
+
+    /* Sections */
+    section.chapter {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    /* Joinery-Style Numbered Catalog Cards */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .joinery-card {
+      background: var(--linen-deep);
+      border: 1px solid var(--rule-strong);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .joinery-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 44px;
+      height: 4px;
+      background: var(--pine);
+    }
+
+    .card-index {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--walnut);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .joinery-card h3 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .joinery-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--cedar-muted);
+    }
+
+    .card-specs {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule-strong);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .card-specs span {
+      display: block;
+      font-size: 10px;
+      color: var(--cedar-muted);
+    }
+
+    .card-specs strong {
+      color: var(--cedar);
+      font-weight: 500;
+    }
+
+    /* Workshop Ledger */
+    .ledger-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 44px;
+    }
+
+    .bench-note {
+      background: var(--pine);
+      color: var(--linen);
+      padding: 28px;
+    }
+
+    .bench-note .stamp {
+      color: #c7d8cb;
+    }
+
+    .bench-note h3 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .bench-note p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: rgba(239, 234, 224, 0.88);
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .ledger-table tr {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-table th {
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--walnut);
+      padding: 15px 12px 15px 0;
+      vertical-align: top;
+      width: 108px;
+      font-weight: 500;
+    }
+
+    .ledger-table td {
+      padding: 15px 0;
+      vertical-align: top;
+    }
+
+    .ledger-table td strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .ledger-table td span {
+      color: var(--cedar-muted);
+      font-size: 14px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+
+    .shop-form {
+      background: var(--linen-deep);
+      border: 1px solid var(--rule-strong);
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .shop-form label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cedar-muted);
+      margin-bottom: 6px;
+    }
+
+    .shop-form input,
+    .shop-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--linen);
+      border: 1px solid var(--rule-strong);
+      color: var(--cedar);
+      font-family: var(--sans);
+      font-size: 14.5px;
+    }
+
+    .shop-submit {
+      justify-self: start;
+      background: var(--pine);
+      color: var(--linen);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+    }
+
+    .shop-submit:hover {
+      background: var(--cedar);
+    }
+
+    .shop-msg {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--pine);
+      margin: 0;
+      min-height: 18px;
+    }
+
+    footer {
+      padding: 28px 0 6px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--cedar-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .catalog-grid, .ledger-layout, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-list { display: none; }
+      .page { padding: 0 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="workshop-bar">
+      <div class="brand">TIMBER <small>EST. 2016 · AARHUS</small></div>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#ledger">Ledger</a></li>
+          <li><a href="#commissions">Commissions</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Workshop overview and procedural timber grain">
+        <div>
+          <p class="stamp">SOREN LINDHOLM · CABINETMAKER &amp; JOINER</p>
+          <h1>Honest joinery, <em>shaped by grain.</em></h1>
+          <p class="hero-copy">
+            Small-batch Nordic furniture and architectural millwork built in Aarhus from air-dried Danish oak, Douglas fir, and smoked cedar—held together by wedges, tenons, and patience rather than concealed screws.
+          </p>
+
+          <div class="species-controls" role="group" aria-label="Wood species selector">
+            <button class="species-btn is-active" data-species="oak">DANISH OAK</button>
+            <button class="species-btn" data-species="cedar">SMOKED CEDAR</button>
+            <button class="species-btn" data-species="pine">NORDIC PINE</button>
+            <button class="regen-btn" id="regenSeed">NEW CROSS-SECTION &#8635;</button>
+          </div>
+        </div>
+
+        <figure class="grain-frame" style="margin:0;">
+          <div class="grain-head">
+            <span>END-GRAIN CONTOUR SPECIMEN</span>
+            <span id="speciesMeta">QUERCUS ROBUR · 42 RINGS</span>
+          </div>
+          <canvas id="grainCanvas" width="440" height="440" aria-label="Procedural organic tree-ring and wood-grain contour generator"></canvas>
+          <figcaption class="grain-foot">
+            <span>CLICK SPECIMEN TO CUT NEW RING SEED</span>
+            <span id="seedReadout">SEED #1842</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter" id="catalog">
+        <div class="chapter-head">
+          <div>
+            <p class="stamp">WORKSHOP CATALOG · SERIES 01–04</p>
+            <h2>Numbered Joinery Works</h2>
+          </div>
+          <span class="stamp" style="margin:0; color:var(--cedar-muted);">HAND-PLANED · LINSEED OIL FINISH</span>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="joinery-card">
+            <div class="card-index"><span>NO. 01 // DINING TABLE</span><span>2025</span></div>
+            <h3>Skagen Trestle Table</h3>
+            <p>Three-meter wide-plank Douglas fir top resting on tusk-tenoned trestles that knock down cleanly without metal fasteners.</p>
+            <div class="card-specs">
+              <div><span>JOINT</span><strong>Wedged Tusk Tenon</strong></div>
+              <div><span>TIMBER</span><strong>Douglas Fir</strong></div>
+              <div><span>DIMENSIONS</span><strong>300 &times; 96 CM</strong></div>
+            </div>
+          </article>
+
+          <article class="joinery-card">
+            <div class="card-index"><span>NO. 02 // STORAGE CREDENZA</span><span>2024</span></div>
+            <h3>Fjord Tambour Cabinet</h3>
+            <p>Low-slung reading-room credenza with hand-fitted sliding oak tambour doors and cedar-lined archival drawers.</p>
+            <div class="card-specs">
+              <div><span>JOINT</span><strong>Through Dovetail</strong></div>
+              <div><span>TIMBER</span><strong>Quarter-Sawn Oak</strong></div>
+              <div><span>DIMENSIONS</span><strong>210 &times; 46 CM</strong></div>
+            </div>
+          </article>
+
+          <article class="joinery-card">
+            <div class="card-index"><span>NO. 03 // SEATING</span><span>2024</span></div>
+            <h3>Vesterbro Spindle Bench</h3>
+            <p>Gallery bench commissioned for Kunsthal Aarhus, pairing steam-bent ash spindles with a sculpted smoked-cedar seat.</p>
+            <div class="card-specs">
+              <div><span>JOINT</span><strong>Wedged Mortise</strong></div>
+              <div><span>TIMBER</span><strong>Ash &amp; Cedar</strong></div>
+              <div><span>DIMENSIONS</span><strong>165 &times; 42 CM</strong></div>
+            </div>
+          </article>
+
+          <article class="joinery-card">
+            <div class="card-index"><span>NO. 04 // ARCHITECTURAL MILLWORK</span><span>2023</span></div>
+            <h3>Bredgade Library Wall</h3>
+            <p>Floor-to-ceiling cantilevered shelving system built for a Copenhagen monograph collection with integrated brass ladder rail.</p>
+            <div class="card-specs">
+              <div><span>JOINT</span><strong>Sliding Dovetail</strong></div>
+              <div><span>TIMBER</span><strong>Oiled Danish Elm</strong></div>
+              <div><span>DIMENSIONS</span><strong>480 &times; 310 CM</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter" id="ledger">
+        <div class="chapter-head">
+          <div>
+            <p class="stamp">WORKSHOP LEDGER · 2012–2026</p>
+            <h2>Apprenticeship &amp; Practice</h2>
+          </div>
+        </div>
+
+        <div class="ledger-layout">
+          <aside class="bench-note">
+            <p class="stamp">FROM THE BENCH</p>
+            <h3>Seasoned timber remembers the forest.</h3>
+            <p>
+              Every board in our Aarhus drying shed rests for at least twenty-four months before touching a plane. We source wind-felled Jutland oak and certified Nordic conifers from municipal foresters.
+            </p>
+            <p style="margin-bottom:0; font-family:var(--mono); font-size:12px;">
+              MOISTURE TARGET: 7.5% MC · ZERO VOC FINISHES
+            </p>
+          </aside>
+
+          <table class="ledger-table" aria-label="Workshop chronology">
+            <tr>
+              <th>2019–2026</th>
+              <td><strong>Founder, Lindholm Timber Workshop (Aarhus)</strong><span>Independent studio producing bespoke furniture and museum millwork across Scandinavia.</span></td>
+            </tr>
+            <tr>
+              <th>2016–2019</th>
+              <td><strong>Master Cabinetmaker, Snedkeri Nord (Copenhagen)</strong><span>Led architectural interior fabrication for cultural libraries and hospitality dining rooms.</span></td>
+            </tr>
+            <tr>
+              <th>2014–2016</th>
+              <td><strong>Journeyman Fellowship, Kyoto &amp; Takayama</strong><span>Studied traditional Japanese sashimono joinery and hand-plane sharpening geometry.</span></td>
+            </tr>
+            <tr>
+              <th>2012–2014</th>
+              <td><strong>Cabinetmaking Guild Certificate, Aarhus Tech</strong><span>Awarded Silver Medal for a cantilevered ash writing desk with blind mitered dovetails.</span></td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="chapter" id="commissions" style="border-bottom:none;">
+        <div class="contact-grid">
+          <div>
+            <p class="stamp">COMMISSION LEDGER</p>
+            <h2>Visit the Workshop</h2>
+            <p style="color:var(--cedar-muted); margin:14px 0 22px;">
+              We take on eight bespoke commissions per year. Share your room dimensions, timber preferences, and desired delivery season.
+            </p>
+            <p style="font-family:var(--mono); font-size:13px; margin:0 0 8px;">
+              MAIL: <a href="mailto:soren@timber-aarhus.dk">soren@timber-aarhus.dk</a>
+            </p>
+            <p style="font-family:var(--mono); font-size:13px; color:var(--cedar-muted); margin:0;">
+              WORKSHOP: Mejlgade 48B, 8000 Aarhus C, Denmark
+            </p>
+          </div>
+
+          <form class="shop-form" id="timberForm" novalidate>
+            <div>
+              <label for="tName">Your Name</label>
+              <input id="tName" name="name" type="text" placeholder="e.g. Astrid Holm" required>
+            </div>
+            <div>
+              <label for="tEmail">Email Address</label>
+              <input id="tEmail" name="email" type="email" placeholder="astrid@studio.dk" required>
+            </div>
+            <div>
+              <label for="tNote">Piece &amp; Timber Notes</label>
+              <textarea id="tNote" name="note" rows="4" placeholder="Dining table, cabinetry, approximate dimensions, and delivery city..." required></textarea>
+            </div>
+            <button type="submit" class="shop-submit">Record Inquiry &rarr;</button>
+            <p class="shop-msg" id="timberMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>TIMBER // SOREN LINDHOLM WOODWORKING · AARHUS, DENMARK</span>
+      <span>NORDIC CRAFT STUDIO · EDITION 28</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("grainCanvas");
+      const ctx = canvas.getContext("2d");
+      const speciesMeta = document.getElementById("speciesMeta");
+      const seedReadout = document.getElementById("seedReadout");
+      const speciesBtns = Array.from(document.querySelectorAll(".species-btn"));
+      const regenBtn = document.getElementById("regenSeed");
+
+      const SPECIES = {
+        oak: {
+          label: "QUERCUS ROBUR · 38 RINGS",
+          bg: "#efeae0",
+          heart: "#8c5a32",
+          ringDark: "rgba(36, 28, 23, 0.72)",
+          ringWarm: "rgba(140, 90, 50, 0.55)",
+          ray: "rgba(140, 90, 50, 0.22)",
+          rings: 38
+        },
+        cedar: {
+          label: "THUJA PLICATA · 46 RINGS",
+          bg: "#e7dfd3",
+          heart: "#5e3622",
+          ringDark: "rgba(36, 28, 23, 0.85)",
+          ringWarm: "rgba(116, 67, 40, 0.52)",
+          ray: "rgba(36, 28, 23, 0.16)",
+          rings: 46
+        },
+        pine: {
+          label: "PINUS SYLVESTRIS · 32 RINGS",
+          bg: "#f2ede2",
+          heart: "#2c4a37",
+          ringDark: "rgba(44, 74, 55, 0.72)",
+          ringWarm: "rgba(140, 90, 50, 0.42)",
+          ray: "rgba(44, 74, 55, 0.18)",
+          rings: 32
+        }
+      };
+
+      let currentSpecies = "oak";
+      let seed = 1842;
+
+      function pseudoRand(s) {
+        const x = Math.sin(s * 12.9898 + 78.233) * 43758.5453;
+        return x - Math.floor(x);
+      }
+
+      function drawWoodGrain() {
+        const sp = SPECIES[currentSpecies];
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w * (0.46 + (pseudoRand(seed + 1) - 0.5) * 0.14);
+        const cy = h * (0.5 + (pseudoRand(seed + 2) - 0.5) * 0.14);
+
+        ctx.fillStyle = sp.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Harmonic noise parameters derived from seed
+        const f1 = 2 + Math.floor(pseudoRand(seed + 3) * 3);
+        const f2 = 5 + Math.floor(pseudoRand(seed + 4) * 4);
+        const p1 = pseudoRand(seed + 5) * Math.PI * 2;
+        const p2 = pseudoRand(seed + 6) * Math.PI * 2;
+        const knotAngle = pseudoRand(seed + 7) * Math.PI * 2;
+
+        // Subtle medullary rays
+        ctx.strokeStyle = sp.ray;
+        ctx.lineWidth = 0.8;
+        for (let r = 0; r < 24; r++) {
+          const a = (r / 24) * Math.PI * 2 + p1 * 0.2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * 14, cy + Math.sin(a) * 14);
+          ctx.lineTo(cx + Math.cos(a) * (w * 0.65), cy + Math.sin(a) * (w * 0.65));
+          ctx.stroke();
+        }
+
+        // Concentric organic tree rings
+        const maxR = w * 0.62;
+        for (let i = 1; i <= sp.rings; i++) {
+          const t = i / sp.rings;
+          const baseR = t * maxR;
+          const steps = 140;
+
+          ctx.beginPath();
+          for (let s = 0; s <= steps; s++) {
+            const a = (s / steps) * Math.PI * 2;
+            const wave =
+              Math.sin(a * f1 + p1 + t * 1.4) * (4.5 + t * 14) +
+              Math.cos(a * f2 + p2 - t * 2.1) * (2.2 + t * 6) +
+              Math.exp(-Math.pow(Math.sin((a - knotAngle) * 0.5), 2) * 18) * (t * 16);
+            const r = Math.max(3, baseR + wave);
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r;
+            if (s === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+
+          ctx.strokeStyle = i % 3 === 0 ? sp.ringDark : sp.ringWarm;
+          ctx.lineWidth = i % 5 === 0 ? 1.85 : 1.05;
+          ctx.stroke();
+        }
+
+        // Pith center
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = sp.heart;
+        ctx.fill();
+
+        speciesMeta.textContent = sp.label;
+        seedReadout.textContent = `SEED #${seed}`;
+      }
+
+      speciesBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentSpecies = btn.dataset.species;
+          speciesBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          drawWoodGrain();
+        });
+      });
+
+      function nextSeed() {
+        seed = 1000 + Math.floor(Math.random() * 8999);
+        drawWoodGrain();
+      }
+
+      regenBtn.addEventListener("click", nextSeed);
+      canvas.addEventListener("click", nextSeed);
+      drawWoodGrain();
+
+      // Form handler
+      const form = document.getElementById("timberForm");
+      const msg = document.getElementById("timberMsg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.email.value.trim() || !form.note.value.trim()) {
+          msg.textContent = "Please complete all fields to record your inquiry.";
+          return;
+        }
+        msg.textContent = `Recorded in the workshop ledger — Soren will reply to ${form.email.value.trim()}.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

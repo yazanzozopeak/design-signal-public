@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="35-ceramic">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KILN — Sora Takahashi | Ceramic &amp; Tactile Objects</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f2ed;
+      --surface: #ece7df;
+      --clay: #d8cec0;
+      --clay-deep: #bfb2a0;
+      --ink: #262320;
+      --ink-muted: #655d55;
+      --accent: #2a4d7a;
+      --accent-soft: rgba(42, 77, 122, 0.1);
+      --plinth: #eae3d8;
+      --border: rgba(38, 35, 32, 0.14);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Space Mono', ui-monospace, monospace;
+      --transition: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive Glaze Theme States */
+    [data-glaze="porcelain"] {
+      --bg: #f5f2ed;
+      --surface: #ece7df;
+      --plinth: #e7e0d4;
+      --accent: #2a4d7a;
+      --accent-soft: rgba(42, 77, 122, 0.09);
+    }
+    [data-glaze="celadon"] {
+      --bg: #f0f2ee;
+      --surface: #e3e8e1;
+      --plinth: #d7dfd5;
+      --accent: #3d6356;
+      --accent-soft: rgba(61, 99, 86, 0.1);
+    }
+    [data-glaze="cobalt"] {
+      --bg: #f2f3f6;
+      --surface: #e5e8f0;
+      --plinth: #d8dfeb;
+      --accent: #1d3c6e;
+      --accent-soft: rgba(29, 60, 110, 0.11);
+    }
+    [data-glaze="iron"] {
+      --bg: #f3eee8;
+      --surface: #e7ddd3;
+      --plinth: #dcd0c3;
+      --accent: #6b3e26;
+      --accent-soft: rgba(107, 62, 38, 0.11);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Gallery Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color var(--transition);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+      color: var(--ink-muted);
+      transition: color 200ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 260ms ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .kiln-readout {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      border-left: 1px solid var(--border);
+      padding-left: 18px;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Hero Plinth Section */
+    .hero {
+      padding: 64px 0 88px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 56px;
+      align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .catalogue-stamp {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .catalogue-stamp span.sep {
+      width: 28px;
+      height: 1px;
+      background: var(--clay-deep);
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.3rem, 6.2vw, 5.6rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+      transition: color var(--transition);
+    }
+
+    .hero-lead {
+      max-width: 520px;
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    /* Firing Metadata Bar */
+    .firing-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-cell dt {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-cell dd {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    /* Interactive Vessel Plinth */
+    .vessel-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: background-color var(--transition);
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .stage-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.55;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 74%, var(--plinth) 74%, var(--clay) 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+
+    #vesselCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .plinth-label {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    /* Glaze Swatch Switcher */
+    .glaze-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .glaze-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .glaze-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    .glaze-formula {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      transition: color var(--transition);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-btn {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--sans);
+      transition: border-color 220ms ease, transform 220ms ease, background-color var(--transition);
+      text-align: left;
+    }
+
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+    }
+
+    .swatch-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .swatch-chip {
+      width: 100%;
+      height: 22px;
+      border: 1px solid rgba(38, 35, 32, 0.16);
+    }
+
+    .swatch-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .swatch-temp {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .section-index {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      max-width: 360px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Gallery Plinth Works Grid */
+    .plinth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, background-color var(--transition);
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+    }
+
+    .work-plinth-visual {
+      position: relative;
+      height: 290px;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 72%, var(--plinth) 72%, var(--clay) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background var(--transition);
+    }
+
+    .work-plinth-visual svg {
+      width: 190px;
+      height: 220px;
+      filter: drop-shadow(0 16px 14px rgba(38, 35, 32, 0.14));
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-plinth-visual svg {
+      transform: translateY(-5px);
+    }
+
+    .firing-stamp {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .work-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .work-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .work-title {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .work-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .work-specs {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* Practice & Exhibition Timeline */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .bio-block {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bio-quote {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-style: italic;
+      line-height: 1.38;
+      color: var(--ink);
+      border-left: 2px solid var(--accent);
+      padding-left: 22px;
+    }
+
+    .bio-text {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+
+    .kiln-specs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 20px;
+    }
+
+    .kiln-specs-card span {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.66rem;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) auto;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .tl-year {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .tl-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .tl-place {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .tl-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Contact / Commissions Footer */
+    .contact-section {
+      padding: 84px 0 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: end;
+    }
+
+    .contact-lead {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .contact-mail {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 1.02rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 4px;
+      transition: opacity 200ms ease;
+    }
+
+    .contact-mail:hover {
+      opacity: 0.72;
+    }
+
+    .studio-addresses {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .studio-addresses strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .site-footer {
+      max-width: 1320px;
+      margin: 24px auto 0;
+      padding: 24px 32px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .practice-grid,
+      .contact-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .plinth-grid {
+        grid-template-columns: 1fr;
+      }
+      .kiln-readout {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner,
+      main,
+      .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav-links {
+        gap: 16px;
+        font-size: 0.8rem;
+      }
+      .swatch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .firing-meta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .timeline li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-glaze="porcelain">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">KILN</span>
+        <span class="brand-sub">SORA TAKAHASHI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#vessels">Vessels</a>
+        <a href="#practice">Practice</a>
+        <a href="#commissions">Commissions</a>
+      </nav>
+      <div class="kiln-readout" id="kilnReadout">CONE 10 · 1260°C · PORCELAIN</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Studio introduction and interactive glaze study">
+      <div class="hero-copy">
+        <div class="catalogue-stamp">
+          <span>MASHIKO / KYOTO</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>EDITION XXXV</span>
+        </div>
+        <h1>Quiet vessels shaped by <em>ash, fire,</em> and gravity.</h1>
+        <p class="hero-lead">
+          Sora Takahashi is a ceramicist and spatial object designer crafting wheel-thrown stoneware and architectural porcelain. Each piece is fired in a wood-and-gas reduction kiln, recording mineral tension directly in its glaze.
+        </p>
+        <dl class="firing-meta">
+          <div class="meta-cell">
+            <dt>Peak Firing</dt>
+            <dd id="metaTemp">1260°C / 2300°F</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Atmosphere</dt>
+            <dd id="metaAtmos">Heavy Reduction</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>Clay Body</dt>
+            <dd id="metaClay">Amakusa Porcelain</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="vessel-stage">
+        <div class="stage-top">
+          <span>Plinth Study No. 04 — Moon Jar</span>
+          <span id="stageCode">GLZ-01 / 1260°C</span>
+        </div>
+        <div class="stage-canvas-wrap">
+          <canvas id="vesselCanvas" width="640" height="568" aria-label="Interactive ceramic vessel preview"></canvas>
+          <span class="plinth-label" id="plinthLabel">H 340MM × Ø 310MM · MOVE POINTER TO INSPECT GLAZE SHEEN</span>
+        </div>
+
+        <div class="glaze-panel" role="group" aria-label="Glaze Swatch Switcher">
+          <div class="glaze-header">
+            <span class="glaze-title">Glaze Swatch Test</span>
+            <span class="glaze-formula" id="glazeFormula">SiO₂ 68% · Al₂O₃ 14% · CoO 0.4%</span>
+          </div>
+          <div class="swatch-grid">
+            <button type="button" class="swatch-btn" data-glaze-pick="porcelain" aria-pressed="true">
+              <span class="swatch-chip" style="background: linear-gradient(135deg, #f9f7f2 0%, #e5dfd5 100%);"></span>
+              <span class="swatch-name">Porcelain</span>
+              <span class="swatch-temp">1260°C</span>
+            </button>
+            <button type="button" class="swatch-btn" data-glaze-pick="celadon" aria-pressed="false">
+              <span class="swatch-chip" style="background: linear-gradient(135deg, #b8cbbd 0%, #6f907f 100%);"></span>
+              <span class="swatch-name">Celadon</span>
+              <span class="swatch-temp">1280°C</span>
+            </button>
+            <button type="button" class="swatch-btn" data-glaze-pick="cobalt" aria-pressed="false">
+              <span class="swatch-chip" style="background: linear-gradient(135deg, #4b73a8 0%, #1d3c6e 100%);"></span>
+              <span class="swatch-name">Cobalt</span>
+              <span class="swatch-temp">1250°C</span>
+            </button>
+            <button type="button" class="swatch-btn" data-glaze-pick="iron" aria-pressed="false">
+              <span class="swatch-chip" style="background: linear-gradient(135deg, #8b5a3c 0%, #3d2417 100%);"></span>
+              <span class="swatch-name">Iron</span>
+              <span class="swatch-temp">1300°C</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vessels" aria-labelledby="vessels-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 / Selected Editions</span>
+          <h2 id="vessels-heading">Gallery Plinth Works</h2>
+        </div>
+        <p class="section-note">
+          Small-batch architectural vessels and table studies exhibited across Tokyo, Copenhagen, and Zurich.
+        </p>
+      </div>
+
+      <div class="plinth-grid">
+        <article class="work-card">
+          <div class="work-plinth-visual">
+            <span class="firing-stamp">1260°C · CONE 10</span>
+            <svg viewBox="0 0 200 230" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="204" rx="52" ry="9" fill="#262320" fill-opacity="0.14"/>
+              <path d="M72 42 C64 42, 62 52, 68 60 C40 84, 34 134, 52 174 C60 192, 74 202, 100 202 C126 202, 140 192, 148 174 C166 134, 160 84, 132 60 C138 52, 136 42, 128 42 Z" fill="#efeae1" stroke="#262320" stroke-opacity="0.22" stroke-width="1.2"/>
+              <path d="M52 108 C76 116, 124 116, 148 108" stroke="#2a4d7a" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="100" cy="43" rx="28" ry="6" fill="#d8cec0" stroke="#262320" stroke-opacity="0.2"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-row">
+              <span>No. 01 — Vessel Series</span>
+              <span>2026</span>
+            </div>
+            <h3 class="work-title">Hakeme Horizon Jar</h3>
+            <p class="work-desc">
+              Two-part thrown porcelain jar brushed with coarse rice-straw slip and a single cobalt-oxide horizon band that bleeds softly at peak vitrification.
+            </p>
+            <div class="work-specs">
+              <span>H 360MM</span>
+              <span>AMAKUSA CLAY</span>
+              <span>PRIVATE COLLECTION, KYOTO</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-plinth-visual">
+            <span class="firing-stamp">1280°C · WOOD ASH</span>
+            <svg viewBox="0 0 200 230" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="204" rx="44" ry="8" fill="#262320" fill-opacity="0.14"/>
+              <path d="M78 34 L122 34 L118 82 C134 102, 138 156, 122 198 L78 198 C62 156, 66 102, 82 82 Z" fill="#cfd8ce" stroke="#262320" stroke-opacity="0.22" stroke-width="1.2"/>
+              <path d="M84 84 C96 90, 108 90, 116 84" stroke="#3d6356" stroke-opacity="0.5" stroke-width="1.5"/>
+              <ellipse cx="100" cy="34" rx="22" ry="4.5" fill="#9fb2a4" stroke="#262320" stroke-opacity="0.22"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-row">
+              <span>No. 02 — Architectural Column</span>
+              <span>2025</span>
+            </div>
+            <h3 class="work-title">Seiji Fluted Cylinder</h3>
+            <p class="work-desc">
+              Tall iron-bearing celadon cylinder carved with vertical facets while leather-hard, allowing pooled glaze to deepen along every carved rib.
+            </p>
+            <div class="work-specs">
+              <span>H 480MM</span>
+              <span>PINE ASH CELADON</span>
+              <span>GALLERY KINFOLK, COPENHAGEN</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-plinth-visual">
+            <span class="firing-stamp">1250°C · OXIDATION</span>
+            <svg viewBox="0 0 200 230" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="198" rx="64" ry="9" fill="#262320" fill-opacity="0.14"/>
+              <path d="M38 118 C42 162, 64 196, 100 196 C136 196, 158 162, 162 118 Z" fill="#2a4d7a" fill-opacity="0.88" stroke="#262320" stroke-opacity="0.25" stroke-width="1.2"/>
+              <ellipse cx="100" cy="118" rx="62" ry="13" fill="#e9e2d6" stroke="#262320" stroke-opacity="0.24" stroke-width="1.2"/>
+              <ellipse cx="100" cy="118" rx="52" ry="9" fill="#d8cec0" fill-opacity="0.6"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-row">
+              <span>No. 03 — Table Architecture</span>
+              <span>2025</span>
+            </div>
+            <h3 class="work-title">Indigo Basin Bowl</h3>
+            <p class="work-desc">
+              Wide-rimmed stoneware basin pairing an unglazed toasted rim with a deep satin cobalt interior formulated from local Mashiko feldspar.
+            </p>
+            <div class="work-specs">
+              <span>Ø 410MM</span>
+              <span>COBALT SATIN</span>
+              <span>EDITION OF 12</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-plinth-visual">
+            <span class="firing-stamp">1300°C · ANAGAMA</span>
+            <svg viewBox="0 0 200 230" fill="none" aria-hidden="true">
+              <ellipse cx="100" cy="204" rx="48" ry="8" fill="#262320" fill-opacity="0.16"/>
+              <path d="M84 56 L116 56 L114 78 C142 96, 148 148, 134 186 C126 200, 114 202, 100 202 C86 202, 74 200, 66 186 C52 148, 58 96, 86 78 Z" fill="#5e3c2a" stroke="#262320" stroke-opacity="0.3" stroke-width="1.2"/>
+              <path d="M62 140 C86 152, 116 146, 138 132" stroke="#d8cec0" stroke-opacity="0.35" stroke-width="3"/>
+              <ellipse cx="100" cy="56" rx="16" ry="4" fill="#3a2317"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <div class="work-meta-row">
+              <span>No. 04 — Wood-Fired Study</span>
+              <span>2024</span>
+            </div>
+            <h3 class="work-title">Kuro-Tetsu Bottle</h3>
+            <p class="work-desc">
+              Fired for seventy-two hours on the windward shelf of a climbing kiln, yielding metallic iron-red crystals across a raw stoneware shoulder.
+            </p>
+            <div class="work-specs">
+              <span>H 310MM</span>
+              <span>TENMOKU IRON</span>
+              <span>MUSEUM OF CRAFT, KANAZAWA</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="practice" aria-labelledby="practice-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 / Studio &amp; Exhibitions</span>
+          <h2 id="practice-heading">Material Practice</h2>
+        </div>
+        <p class="section-note">
+          A decade of geological glaze research, architectural commissions, and solo exhibitions.
+        </p>
+      </div>
+
+      <div class="practice-grid">
+        <div class="bio-block">
+          <blockquote class="bio-quote">
+            “Clay remembers every hesitation of the hand, and fire resolves what the hand leaves unspoken.”
+          </blockquote>
+          <p class="bio-text">
+            Trained in Mashiko before completing material architecture fellowships in Basel, Sora Takahashi works exclusively with wild-dug Tochigi stoneware, Amakusa porcelain, and washed wood-ash glazes. The studio collaborates with architects and hospitality spaces on site-specific ceramic vessels, acoustic wall tiles, and ceremonial tableware.
+          </p>
+          <div class="kiln-specs-card">
+            <div><span>Primary Kiln</span>Downdraft Gas · 1.4m³</div>
+            <div><span>Wood Firing</span>Shared Anagama · 4×/yr</div>
+            <div><span>Glaze Library</span>142 Mineral Recipes</div>
+            <div><span>Lead Time</span>8–12 Weeks Custom</div>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <span class="tl-year">2026</span>
+            <div>
+              <div class="tl-title">Stillness in Silica — Solo Exhibition</div>
+              <div class="tl-place">Galerie Aoyama, Tokyo</div>
+            </div>
+            <span class="tl-tag">Solo</span>
+          </li>
+          <li>
+            <span class="tl-year">2025</span>
+            <div>
+              <div class="tl-title">Tableware &amp; Vessels Commission</div>
+              <div class="tl-place">Restaurant Kanso, Copenhagen</div>
+            </div>
+            <span class="tl-tag">Commission</span>
+          </li>
+          <li>
+            <span class="tl-year">2024</span>
+            <div>
+              <div class="tl-title">Reduction &amp; Ash — Group Showcase</div>
+              <div class="tl-place">Kunstgewerbemuseum, Zurich</div>
+            </div>
+            <span class="tl-tag">Museum</span>
+          </li>
+          <li>
+            <span class="tl-year">2022</span>
+            <div>
+              <div class="tl-title">Founded KILN Studio</div>
+              <div class="tl-place">Mashiko, Tochigi Prefecture</div>
+            </div>
+            <span class="tl-tag">Studio</span>
+          </li>
+          <li>
+            <span class="tl-year">2019</span>
+            <div>
+              <div class="tl-title">Apprenticeship under Master K. Fujimoto</div>
+              <div class="tl-place">Kyoto Ceramic Research Center</div>
+            </div>
+            <span class="tl-tag">Training</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="contact-section" id="commissions" aria-labelledby="contact-heading">
+      <div>
+        <span class="section-index">03 / Inquiries</span>
+        <h2 class="contact-lead" id="contact-heading">Private acquisitions, architectural commissions &amp; gallery loans.</h2>
+        <a class="contact-mail" href="mailto:studio@kiln-takahashi.jp">studio@kiln-takahashi.jp</a>
+      </div>
+      <div class="studio-addresses">
+        <div>
+          <strong>Mashiko Kiln</strong>
+          412-3 Mashiko, Haga District<br>
+          Tochigi 321-4217, Japan<br>
+          By appointment only
+        </div>
+        <div>
+          <strong>Kyoto Viewing Room</strong>
+          Sakyo-ku, Okazaki<br>
+          Kyoto 606-8344, Japan<br>
+          Thu – Sun, 11:00 – 18:00
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 KILN — SORA TAKAHASHI</span>
+    <span>EDITION 35 · CERAMIC &amp; TACTILE CLAY</span>
+  </footer>
+
+  <script>
+    (function () {
+      const GLAZES = {
+        porcelain: {
+          name: 'PORCELAIN',
+          temp: '1260°C',
+          tempFull: '1260°C / 2300°F',
+          atmos: 'Heavy Reduction',
+          clay: 'Amakusa Porcelain',
+          code: 'GLZ-01 / 1260°C',
+          formula: 'SiO₂ 68% · Al₂O₃ 14% · CoO 0.4%',
+          bodyLight: '#faf8f4',
+          bodyMid: '#ebe5db',
+          bodyDark: '#c9bfb0',
+          rim: '#d5cbbd',
+          band: 'rgba(42, 77, 122, 0.42)',
+          speckle: 'rgba(38, 35, 32, 0.14)',
+          sheen: 'rgba(255, 255, 255, 0.65)'
+        },
+        celadon: {
+          name: 'CELADON',
+          temp: '1280°C',
+          tempFull: '1280°C / 2336°F',
+          atmos: 'Neutral Reduction',
+          clay: 'Iron-Bearing Stoneware',
+          code: 'GLZ-02 / 1280°C',
+          formula: 'SiO₂ 64% · Fe₂O₃ 1.8% · Pine Ash 22%',
+          bodyLight: '#dce6de',
+          bodyMid: '#a5bdad',
+          bodyDark: '#5b7a6b',
+          rim: '#8ca696',
+          band: 'rgba(54, 92, 76, 0.35)',
+          speckle: 'rgba(42, 62, 52, 0.18)',
+          sheen: 'rgba(244, 252, 246, 0.58)'
+        },
+        cobalt: {
+          name: 'COBALT',
+          temp: '1250°C',
+          tempFull: '1250°C / 2282°F',
+          atmos: 'Clean Oxidation',
+          clay: 'Mashiko White Stoneware',
+          code: 'GLZ-03 / 1250°C',
+          formula: 'SiO₂ 62% · CoCO₃ 3.2% · Feldspar 26%',
+          bodyLight: '#6b92c4',
+          bodyMid: '#2f5589',
+          bodyDark: '#162c50',
+          rim: '#d8cec0',
+          band: 'rgba(245, 242, 237, 0.25)',
+          speckle: 'rgba(15, 28, 52, 0.24)',
+          sheen: 'rgba(218, 232, 255, 0.48)'
+        },
+        iron: {
+          name: 'IRON',
+          temp: '1300°C',
+          tempFull: '1300°C / 2372°F',
+          atmos: 'Anagama Wood Ash',
+          clay: 'Coarse Shigaraki Clay',
+          code: 'GLZ-04 / 1300°C',
+          formula: 'SiO₂ 58% · Fe₂O₃ 8.5% · Wood Ash 18%',
+          bodyLight: '#a66d4b',
+          bodyMid: '#6b3e26',
+          bodyDark: '#2e190f',
+          rim: '#8c5a3c',
+          band: 'rgba(216, 206, 192, 0.28)',
+          speckle: 'rgba(255, 215, 180, 0.22)',
+          sheen: 'rgba(255, 224, 196, 0.36)'
+        }
+      };
+
+      let currentKey = 'porcelain';
+      let targetLightX = 0.36;
+      let targetLightY = 0.32;
+      let lightX = 0.36;
+      let lightY = 0.32;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const canvas = document.getElementById('vesselCanvas');
+      const ctx = canvas.getContext('2d');
+      const buttons = document.querySelectorAll('[data-glaze-pick]');
+      const readout = document.getElementById('kilnReadout');
+      const metaTemp = document.getElementById('metaTemp');
+      const metaAtmos = document.getElementById('metaAtmos');
+      const metaClay = document.getElementById('metaClay');
+      const stageCode = document.getElementById('stageCode');
+      const glazeFormula = document.getElementById('glazeFormula');
+
+      // Pre-generate deterministic mineral speckles
+      const speckles = Array.from({ length: 160 }, (_, i) => {
+        const a = Math.sin(i * 12.9898) * 43758.5453;
+        const b = Math.sin(i * 78.233) * 19341.2341;
+        const c = Math.sin(i * 39.425) * 9182.123;
+        return {
+          nx: (a - Math.floor(a)) * 2 - 1,
+          ny: (b - Math.floor(b)) * 2 - 1,
+          r: 0.7 + (c - Math.floor(c)) * 1.4
+        };
+      });
+
+      function setGlaze(key) {
+        if (!GLAZES[key]) return;
+        currentKey = key;
+        const g = GLAZES[key];
+        document.body.setAttribute('data-glaze', key);
+        readout.textContent = `CONE 10 · ${g.temp} · ${g.name}`;
+        metaTemp.textContent = g.tempFull;
+        metaAtmos.textContent = g.atmos;
+        metaClay.textContent = g.clay;
+        stageCode.textContent = g.code;
+        glazeFormula.textContent = g.formula;
+
+        buttons.forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.glazePick === key ? 'true' : 'false');
+        });
+        drawVessel();
+      }
+
+      function vesselPath(c, cx, cy, w, h) {
+        c.beginPath();
+        c.moveTo(cx - w * 0.26, cy - h * 0.46);
+        c.bezierCurveTo(cx - w * 0.30, cy - h * 0.38, cx - w * 0.25, cy - h * 0.36, cx - w * 0.31, cy - h * 0.31);
+        c.bezierCurveTo(cx - w * 0.56, cy - h * 0.14, cx - w * 0.54, cy + h * 0.22, cx - w * 0.33, cy + h * 0.42);
+        c.bezierCurveTo(cx - w * 0.24, cy + h * 0.49, cx + w * 0.24, cy + h * 0.49, cx + w * 0.33, cy + h * 0.42);
+        c.bezierCurveTo(cx + w * 0.54, cy + h * 0.22, cx + w * 0.56, cy - h * 0.14, cx + w * 0.31, cy - h * 0.31);
+        c.bezierCurveTo(cx + w * 0.25, cy - h * 0.36, cx + w * 0.30, cy - h * 0.38, cx + w * 0.26, cy - h * 0.46);
+        c.closePath();
+      }
+
+      function drawVessel() {
+        const g = GLAZES[currentKey];
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const cx = W * 0.5;
+        const cy = H * 0.47;
+        const vw = W * 0.46;
+        const vh = H * 0.68;
+
+        // Ground shadow on plinth
+        const shadowOffset = (0.5 - lightX) * 44;
+        ctx.save();
+        const shGrad = ctx.createRadialGradient(cx + shadowOffset, cy + vh * 0.48, 12, cx + shadowOffset, cy + vh * 0.48, vw * 0.52);
+        shGrad.addColorStop(0, 'rgba(38, 35, 32, 0.28)');
+        shGrad.addColorStop(0.65, 'rgba(38, 35, 32, 0.08)');
+        shGrad.addColorStop(1, 'rgba(38, 35, 32, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx + shadowOffset, cy + vh * 0.48, vw * 0.52, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Vessel Body
+        ctx.save();
+        vesselPath(ctx, cx, cy, vw, vh);
+        ctx.clip();
+
+        const lx = cx + (lightX - 0.5) * vw * 0.85;
+        const ly = cy + (lightY - 0.5) * vh * 0.65;
+        const grad = ctx.createRadialGradient(lx, ly, vw * 0.06, cx, cy + vh * 0.05, vw * 0.82);
+        grad.addColorStop(0, g.bodyLight);
+        grad.addColorStop(0.52, g.bodyMid);
+        grad.addColorStop(1, g.bodyDark);
+        ctx.fillStyle = grad;
+        ctx.fillRect(cx - vw, cy - vh, vw * 2, vh * 2);
+
+        // Subtle throwing rings
+        ctx.strokeStyle = 'rgba(38, 35, 32, 0.045)';
+        ctx.lineWidth = 1.2;
+        for (let y = cy - vh * 0.34; y < cy + vh * 0.44; y += 9) {
+          ctx.beginPath();
+          ctx.moveTo(cx - vw * 0.6, y);
+          ctx.quadraticCurveTo(cx, y + 6, cx + vw * 0.6, y);
+          ctx.stroke();
+        }
+
+        // Glaze horizon band
+        ctx.strokeStyle = g.band;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(cx - vw * 0.56, cy - vh * 0.04);
+        ctx.quadraticCurveTo(cx, cy + vh * 0.03, cx + vw * 0.56, cy - vh * 0.04);
+        ctx.stroke();
+
+        // Mineral iron/clay speckles
+        ctx.fillStyle = g.speckle;
+        for (const s of speckles) {
+          const sx = cx + s.nx * vw * 0.48;
+          const sy = cy + s.ny * vh * 0.44;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Specular glaze highlight
+        const spec = ctx.createRadialGradient(lx, ly, 4, lx, ly, vw * 0.34);
+        spec.addColorStop(0, g.sheen);
+        spec.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = spec;
+        ctx.fillRect(cx - vw, cy - vh, vw * 2, vh * 2);
+
+        ctx.restore();
+
+        // Crisp vessel contour
+        ctx.save();
+        vesselPath(ctx, cx, cy, vw, vh);
+        ctx.strokeStyle = 'rgba(38, 35, 32, 0.22)';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+
+        // Vessel mouth rim
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - vh * 0.46, vw * 0.26, 11, 0, 0, Math.PI * 2);
+        ctx.fillStyle = g.rim;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(38, 35, 32, 0.26)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - vh * 0.46, vw * 0.20, 7, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(38, 35, 32, 0.34)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => setGlaze(btn.dataset.glazePick));
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (reducedMotion) return;
+        const rect = canvas.getBoundingClientRect();
+        targetLightX = Math.max(0.12, Math.min(0.88, (e.clientX - rect.left) / rect.width));
+        targetLightY = Math.max(0.14, Math.min(0.76, (e.clientY - rect.top) / rect.height));
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        targetLightX = 0.36;
+        targetLightY = 0.32;
+      });
+
+      function tick() {
+        if (!reducedMotion) {
+          lightX += (targetLightX - lightX) * 0.08;
+          lightY += (targetLightY - lightY) * 0.08;
+          drawVessel();
+          requestAnimationFrame(tick);
+        }
+      }
+
+      setGlaze('porcelain');
+      if (!reducedMotion) {
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

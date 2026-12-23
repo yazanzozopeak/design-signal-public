@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" data-edition="36-flightdeck">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVIONICS — Elena Lindqvist | Flight Systems &amp; Aerospace HMI</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --panel: #10151b;
+      --panel-alt: #141b23;
+      --hud: #4ade80;
+      --hud-dim: rgba(74, 222, 128, 0.22);
+      --amber: #f59e0b;
+      --white: #e2e8f0;
+      --muted: #8b99ab;
+      --line: rgba(226, 232, 240, 0.14);
+      --line-strong: rgba(226, 232, 240, 0.28);
+      --display: 'Barlow Condensed', sans-serif;
+      --sans: 'IBM Plex Sans', sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Telemetry Top Bar */
+    .telemetry-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 14, 17, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+
+    .telemetry-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .callsign {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: var(--hud);
+    }
+
+    .callsign span.id {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .telem-metrics {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+    }
+
+    .telem-metrics strong {
+      color: var(--white);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .telem-metrics strong.ok {
+      color: var(--hud);
+    }
+
+    .telem-metrics strong.warn {
+      color: var(--amber);
+    }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      letter-spacing: 0.08em;
+    }
+
+    .hud-nav a {
+      color: var(--muted);
+      transition: color 180ms ease;
+    }
+
+    .hud-nav a:hover {
+      color: var(--hud);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Flightdeck Hero */
+    .deck-hero {
+      padding: 52px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: stretch;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-brief {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .brief-code {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(3.4rem, 6.4vw, 5.8rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    h1 span {
+      display: block;
+      color: var(--hud);
+    }
+
+    .brief-summary {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .flight-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      gap: 14px;
+      font-family: var(--mono);
+    }
+
+    .strip-item span {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .strip-item strong {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* Artificial Horizon Instrument Panel */
+    .adi-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .adi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .adi-header .mode {
+      color: var(--hud);
+    }
+
+    .adi-frame {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      background: #070a0d;
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+    }
+
+    #horizonCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .adi-footer {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .adi-readout {
+      display: flex;
+      justify-content: space-between;
+      background: var(--panel-alt);
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+    }
+
+    .adi-readout span {
+      color: var(--muted);
+    }
+
+    .adi-readout strong {
+      color: var(--hud);
+      font-weight: 600;
+    }
+
+    /* Section Header */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-code {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--hud);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .section-sub {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 380px;
+      text-align: right;
+    }
+
+    /* Flight-Plan Waypoints */
+    .waypoint-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .waypoint-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .waypoint-card:hover {
+      border-color: var(--hud);
+      background: var(--panel-alt);
+    }
+
+    .wpt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .wpt-id {
+      color: var(--hud);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .wpt-coord {
+      color: var(--muted);
+    }
+
+    .wpt-status {
+      color: var(--amber);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+    }
+
+    .wpt-title {
+      font-family: var(--display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .wpt-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .wpt-telemetry {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+
+    .wpt-telemetry span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.62rem;
+      margin-bottom: 2px;
+    }
+
+    .wpt-telemetry strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* Flight Log & Systems Bio */
+    .log-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+    }
+
+    .bio-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bio-panel p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .cert-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+
+    .cert-table td {
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .cert-table td:first-child {
+      color: var(--muted);
+    }
+
+    .cert-table td:last-child {
+      text-align: right;
+      color: var(--hud);
+    }
+
+    .flight-log {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+
+    .flight-log li {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 100px;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .log-date {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--amber);
+    }
+
+    .log-role {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .log-org {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .log-loc {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* Comms Contact */
+    .comms-section {
+      padding: 68px 0 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 36px;
+      align-items: end;
+    }
+
+    .comms-headline {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.98;
+      margin-bottom: 20px;
+    }
+
+    .comms-link {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--hud);
+      border: 1px solid var(--hud);
+      padding: 12px 20px;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .comms-link:hover {
+      background: var(--hud);
+      color: var(--bg);
+    }
+
+    .comms-freqs {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 22px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .comms-freqs span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.65rem;
+      margin-bottom: 3px;
+    }
+
+    .comms-freqs strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .site-footer {
+      max-width: 1360px;
+      margin: 24px auto 0;
+      padding: 20px 28px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .deck-hero,
+      .waypoint-list,
+      .log-grid,
+      .comms-section {
+        grid-template-columns: 1fr;
+      }
+      .telem-metrics {
+        display: none;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .section-sub {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .telemetry-inner,
+      main,
+      .site-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .flight-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .adi-footer {
+        grid-template-columns: 1fr;
+      }
+      .flight-log li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .log-loc {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="telemetry-bar">
+    <div class="telemetry-inner">
+      <a href="#top" class="callsign">
+        <span>AVIONICS // 36</span>
+        <span class="id">E. LINDQVIST</span>
+      </a>
+      <div class="telem-metrics" aria-label="Live telemetry strip">
+        <span>UTC <strong id="utcClock">10:45:00Z</strong></span>
+        <span>HDG <strong id="hudHdg">274°</strong></span>
+        <span>ALT <strong class="ok">FL360</strong></span>
+        <span>SYS <strong class="ok">NOMINAL</strong></span>
+        <span>QNH <strong class="warn">1013 HPA</strong></span>
+      </div>
+      <nav class="hud-nav" aria-label="Primary">
+        <a href="#waypoints">WAYPOINTS</a>
+        <a href="#logbook">LOGBOOK</a>
+        <a href="#comms">COMMS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="deck-hero" aria-label="Flight systems briefing and live attitude indicator">
+      <div class="hero-brief">
+        <div class="brief-code">
+          <span>FLIGHT DECK HMI · DO-178C DAL-A</span>
+          <span>LFBO / LSZH</span>
+        </div>
+        <div>
+          <h1>Precision <span>Flight Deck</span> Architecture</h1>
+        </div>
+        <p class="brief-summary">
+          Elena Lindqvist designs safety-critical cockpit instrumentation, synthetic vision HUDs, and autonomous telemetry interfaces for next-generation regional and eVTOL aircraft. Every pixel is budgeted for zero-ambiguity legibility under high workload.
+        </p>
+        <div class="flight-strip">
+          <div class="strip-item">
+            <span>PROGRAMS</span>
+            <strong>14 CERTIFIED</strong>
+          </div>
+          <div class="strip-item">
+            <span>SIM HOURS</span>
+            <strong>2,480 HRS</strong>
+          </div>
+          <div class="strip-item">
+            <span>LATENCY CAP</span>
+            <strong>&lt; 16.6 MS</strong>
+          </div>
+          <div class="strip-item">
+            <span>CLEARANCE</span>
+            <strong>EASA / FAA</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="adi-panel">
+        <div class="adi-header">
+          <span>PFD-01 // ARTIFICIAL HORIZON</span>
+          <span class="mode">POINTER-COUPLED ADI</span>
+        </div>
+        <div class="adi-frame">
+          <canvas id="horizonCanvas" width="600" height="440" aria-label="Interactive aircraft artificial horizon attitude indicator"></canvas>
+        </div>
+        <div class="adi-footer">
+          <div class="adi-readout"><span>PITCH</span><strong id="pitchVal">+00.0°</strong></div>
+          <div class="adi-readout"><span>ROLL</span><strong id="rollVal">+00.0°</strong></div>
+          <div class="adi-readout"><span>FPA</span><strong id="fpaVal">0.0°</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="waypoints" aria-labelledby="waypoints-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-code">FPL // ACTIVE WAYPOINTS</span>
+          <h2 id="waypoints-heading">Flight-Plan Projects</h2>
+        </div>
+        <p class="section-sub">
+          Selected instrumentation programs delivered from human-factors prototyping through simulator certification.
+        </p>
+      </div>
+
+      <div class="waypoint-list">
+        <article class="waypoint-card">
+          <div class="wpt-top">
+            <span class="wpt-id">WPT-01 · HELIOS HUD</span>
+            <span class="wpt-coord">43°37'N 001°22'E</span>
+            <span class="wpt-status">CERTIFIED</span>
+          </div>
+          <h3 class="wpt-title">Collimated Synthetic Vision Combiner</h3>
+          <p class="wpt-desc">
+            Minimalist vector symbology for low-visibility CAT III approaches. Reduced visual clutter by 38% during eye-tracking simulator trials while preserving runway edge and energy-caret cues.
+          </p>
+          <div class="wpt-telemetry">
+            <div><span>REFRESH</span><strong>120 HZ</strong></div>
+            <div><span>STANDARD</span><strong>ARP4102</strong></div>
+            <div><span>CLIENT</span><strong>NORDIC AERO</strong></div>
+          </div>
+        </article>
+
+        <article class="waypoint-card">
+          <div class="wpt-top">
+            <span class="wpt-id">WPT-02 · VECTRA PFD</span>
+            <span class="wpt-coord">47°27'N 008°33'E</span>
+            <span class="wpt-status">IN FLIGHT TEST</span>
+          </div>
+          <h3 class="wpt-title">Hybrid-Electric Powertrain MFD</h3>
+          <p class="wpt-desc">
+            Unified battery-thermal and turbine-reserve telemetry screen for a 19-seat regional demonstrator. Introduces predictive range rings and single-glance amber caution hierarchies.
+          </p>
+          <div class="wpt-telemetry">
+            <div><span>BUS</span><strong>ARINC 661</strong></div>
+            <div><span>CELLS</span><strong>6 PACKS</strong></div>
+            <div><span>CLIENT</span><strong>HELVETIA AIR</strong></div>
+          </div>
+        </article>
+
+        <article class="waypoint-card">
+          <div class="wpt-top">
+            <span class="wpt-id">WPT-03 · ORBITAL GCS</span>
+            <span class="wpt-coord">59°19'N 018°04'E</span>
+            <span class="wpt-status">DEPLOYED</span>
+          </div>
+          <h3 class="wpt-title">Autonomous Cargo Ground Control</h3>
+          <p class="wpt-desc">
+            Multi-aircraft supervisory console enabling one flight dispatcher to monitor six unmanned maritime cargo drones simultaneously with exception-driven alert routing.
+          </p>
+          <div class="wpt-telemetry">
+            <div><span>RATIO</span><strong>1 : 6 UAV</strong></div>
+            <div><span>LINK</span><strong>SATCOM KA</strong></div>
+            <div><span>CLIENT</span><strong>SKAGERRAK OPS</strong></div>
+          </div>
+        </article>
+
+        <article class="waypoint-card">
+          <div class="wpt-top">
+            <span class="wpt-id">WPT-04 · CHECKLIST OS</span>
+            <span class="wpt-coord">51°28'N 000°27'W</span>
+            <span class="wpt-status">PRODUCTION</span>
+          </div>
+          <h3 class="wpt-title">Electronic Abnormal Procedures</h3>
+          <p class="wpt-desc">
+            Deterministic non-normal checklist engine tied directly to aircraft sensor states, automatically suppressing irrelevant branches during compound hydraulic or electrical faults.
+          </p>
+          <div class="wpt-telemetry">
+            <div><span>RESPONSE</span><strong>-41% TIME</strong></div>
+            <div><span>DAL</span><strong>LEVEL B</strong></div>
+            <div><span>CLIENT</span><strong>MERIDIAN AV</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="logbook" aria-labelledby="logbook-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-code">CREW // CREDENTIALS</span>
+          <h2 id="logbook-heading">Logbook &amp; Systems Profile</h2>
+        </div>
+        <p class="section-sub">
+          Twelve years bridging aerospace human factors, real-time graphics engineering, and flight-test validation.
+        </p>
+      </div>
+
+      <div class="log-grid">
+        <div class="bio-panel">
+          <p>
+            Holding an M.Sc. in Aerospace Human Factors from KTH Stockholm and a private pilot license (PPL-A), Elena Lindqvist treats every cockpit interface as an extension of pilot situational awareness. Her work pairs formal aviation standards with crisp, deterministic graphic pipelines.
+          </p>
+          <table class="cert-table" aria-label="Technical specifications and standards">
+            <tbody>
+              <tr><td>Design Assurance</td><td>DO-178C / ARINC 661</td></tr>
+              <tr><td>Graphics Stack</td><td>OpenGL SC 2.0 / WebGL / Canvas</td></tr>
+              <tr><td>Human Factors</td><td>SAE ARP4102 / CS-25.1302</td></tr>
+              <tr><td>Flight Rating</td><td>EASA PPL(A) · Night VFR</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="flight-log">
+          <li>
+            <span class="log-date">2023 — PRES</span>
+            <div>
+              <div class="log-role">Principal Avionics HMI Architect</div>
+              <div class="log-org">Independent Practice · Toulouse &amp; Zurich</div>
+            </div>
+            <span class="log-loc">LFBO / LSZH</span>
+          </li>
+          <li>
+            <span class="log-date">2019 — 2023</span>
+            <div>
+              <div class="log-role">Lead Flight Deck Interaction Engineer</div>
+              <div class="log-org">Nordic Aero Systems · Linköping</div>
+            </div>
+            <span class="log-loc">ESSL</span>
+          </li>
+          <li>
+            <span class="log-date">2016 — 2019</span>
+            <div>
+              <div class="log-role">Senior Synthetic Vision Designer</div>
+              <div class="log-org">Alpen Avionics GmbH · Zurich</div>
+            </div>
+            <span class="log-loc">LSZH</span>
+          </li>
+          <li>
+            <span class="log-date">2014 — 2016</span>
+            <div>
+              <div class="log-role">Human Factors Research Fellow</div>
+              <div class="log-org">KTH Royal Institute of Technology</div>
+            </div>
+            <span class="log-loc">ESSA</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="comms-section" id="comms" aria-labelledby="comms-heading">
+      <div>
+        <span class="section-code">VHF // DIRECT COMMS</span>
+        <h2 class="comms-headline" id="comms-heading">Available for Q2–Q4 flight deck &amp; telemetry programs.</h2>
+        <a class="comms-link" href="mailto:elena@lindqvist-avionics.eu">TRANSMIT // ELENA@LINDQVIST-AVIONICS.EU</a>
+      </div>
+      <div class="comms-freqs">
+        <div>
+          <span>BASE STATION</span>
+          <strong>TOULOUSE (LFBO)</strong>
+        </div>
+        <div>
+          <span>SECONDARY</span>
+          <strong>ZURICH (LSZH)</strong>
+        </div>
+        <div>
+          <span>PGP FINGERPRINT</span>
+          <strong>4A9C 81E2 0F7B</strong>
+        </div>
+        <div>
+          <span>RESPONSE SLA</span>
+          <strong>&lt; 24 HRS UTC</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 ELENA LINDQVIST · AVIONICS HMI</span>
+    <span>EDITION 36 · FLIGHTDECK INSTRUMENTATION</span>
+  </footer>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('horizonCanvas');
+      const ctx = canvas.getContext('2d');
+      const pitchEl = document.getElementById('pitchVal');
+      const rollEl = document.getElementById('rollVal');
+      const fpaEl = document.getElementById('fpaVal');
+      const hdgEl = document.getElementById('hudHdg');
+      const utcEl = document.getElementById('utcClock');
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let targetPitch = 0;   // degrees (-22 to +22)
+      let targetRoll = 0;    // degrees (-35 to +35)
+      let pitch = 2.5;
+      let roll = -4.0;
+      let heading = 274;
+
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getUTCHours()).padStart(2, '0');
+        const mm = String(now.getUTCMinutes()).padStart(2, '0');
+        const ss = String(now.getUTCSeconds()).padStart(2, '0');
+        utcEl.textContent = `${hh}:${mm}:${ss}Z`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      function handlePointer(clientX, clientY) {
+        if (reducedMotion) return;
+        const rect = canvas.getBoundingClientRect();
+        const nx = ((clientX - rect.left) / rect.width) * 2 - 1;  // -1 to 1
+        const ny = ((clientY - rect.top) / rect.height) * 2 - 1;  // -1 to 1
+        targetRoll = Math.max(-35, Math.min(35, nx * 30));
+        targetPitch = Math.max(-22, Math.min(22, -ny * 18));
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        handlePointer(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('pointerleave', () => {
+        targetPitch = 0;
+        targetRoll = 0;
+      });
+
+      function drawHorizon() {
+        const W = canvas.width;
+        const H = canvas.height;
+        const cx = W / 2;
+        const cy = H / 2;
+        const pxPerDeg = 7.2;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Rotating sky & ground horizon
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((-roll * Math.PI) / 180);
+        ctx.translate(0, pitch * pxPerDeg);
+
+        // Sky
+        ctx.fillStyle = '#0e1d2b';
+        ctx.fillRect(-W, -H * 1.5, W * 2, H * 1.5);
+
+        // Ground
+        ctx.fillStyle = '#1b140d';
+        ctx.fillRect(-W, 0, W * 2, H * 1.5);
+
+        // Horizon line
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-W, 0);
+        ctx.lineTo(W, 0);
+        ctx.stroke();
+
+        // Pitch ladder
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'middle';
+        for (let deg = -30; deg <= 30; deg += 5) {
+          if (deg === 0) continue;
+          const y = -deg * pxPerDeg;
+          const isMajor = deg % 10 === 0;
+          const halfW = isMajor ? 58 : 26;
+
+          ctx.strokeStyle = deg > 0 ? 'rgba(74, 222, 128, 0.85)' : 'rgba(245, 158, 11, 0.8)';
+          ctx.lineWidth = isMajor ? 1.6 : 1.1;
+          ctx.setLineDash(deg < 0 ? [5, 4] : []);
+
+          ctx.beginPath();
+          ctx.moveTo(-halfW, y);
+          ctx.lineTo(-14, y);
+          ctx.moveTo(14, y);
+          ctx.lineTo(halfW, y);
+          ctx.stroke();
+
+          if (isMajor) {
+            // Vertical end ticks pointing toward horizon
+            const tickDir = deg > 0 ? 6 : -6;
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.moveTo(-halfW, y);
+            ctx.lineTo(-halfW, y + tickDir);
+            ctx.moveTo(halfW, y);
+            ctx.lineTo(halfW, y + tickDir);
+            ctx.stroke();
+
+            ctx.fillStyle = deg > 0 ? '#4ade80' : '#f59e0b';
+            const label = String(Math.abs(deg));
+            ctx.textAlign = 'right';
+            ctx.fillText(label, -halfW - 8, y);
+            ctx.textAlign = 'left';
+            ctx.fillText(label, halfW + 8, y);
+          }
+        }
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Roll bank scale arc (top)
+        const bankRadius = Math.min(W, H) * 0.41;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, bankRadius, -Math.PI * 0.83, -Math.PI * 0.17);
+        ctx.stroke();
+
+        const bankAngles = [-45, -30, -20, -10, 0, 10, 20, 30, 45];
+        bankAngles.forEach(a => {
+          const rad = ((a - 90) * Math.PI) / 180;
+          const len = a % 30 === 0 ? 12 : 7;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rad) * bankRadius, Math.sin(rad) * bankRadius);
+          ctx.lineTo(Math.cos(rad) * (bankRadius + len), Math.sin(rad) * (bankRadius + len));
+          ctx.stroke();
+        });
+
+        // Rotating roll pointer triangle
+        ctx.rotate((-roll * Math.PI) / 180);
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.moveTo(0, -bankRadius + 2);
+        ctx.lineTo(-7, -bankRadius + 14);
+        ctx.lineTo(7, -bankRadius + 14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Fixed aircraft boresight reference symbol
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - 56, cy);
+        ctx.lineTo(cx - 18, cy);
+        ctx.lineTo(cx - 18, cy + 10);
+        ctx.moveTo(cx + 56, cy);
+        ctx.lineTo(cx + 18, cy);
+        ctx.lineTo(cx + 18, cy + 10);
+        ctx.stroke();
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(cx - 3, cy - 3, 6, 6);
+        ctx.restore();
+
+        // Side Speed & Altitude Tapes
+        ctx.save();
+        ctx.fillStyle = 'rgba(11, 14, 17, 0.72)';
+        ctx.fillRect(14, 46, 58, H - 92);
+        ctx.fillRect(W - 72, 46, 58, H - 92);
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(14, 46, 58, H - 92);
+        ctx.strokeRect(W - 72, 46, 58, H - 92);
+
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#8b99ab';
+        ctx.textAlign = 'center';
+        ctx.fillText('IAS', 43, 36);
+        ctx.fillText('ALT', W - 43, 36);
+
+        const ias = Math.round(284 - pitch * 1.4);
+        const alt = Math.round(36000 + pitch * 42);
+        ctx.fillStyle = '#4ade80';
+        ctx.font = '600 13px "JetBrains Mono", monospace';
+        ctx.fillText(String(ias), 43, cy + 4);
+        ctx.fillText(String(alt), W - 43, cy + 4);
+        ctx.restore();
+
+        // Update numeric telemetry readouts
+        const signP = pitch >= 0 ? '+' : '';
+        const signR = roll >= 0 ? '+' : '';
+        pitchEl.textContent = `${signP}${pitch.toFixed(1)}°`;
+        rollEl.textContent = `${signR}${roll.toFixed(1)}°`;
+        fpaEl.textContent = `${(pitch * 0.65).toFixed(1)}°`;
+        const hdgDisplay = ((Math.round(heading + roll * 0.4) % 360) + 360) % 360;
+        hdgEl.textContent = `${String(hdgDisplay).padStart(3, '0')}°`;
+      }
+
+      function animate() {
+        if (!reducedMotion) {
+          pitch += (targetPitch - pitch) * 0.08;
+          roll += (targetRoll - roll) * 0.08;
+          drawHorizon();
+          requestAnimationFrame(animate);
+        }
+      }
+
+      drawHorizon();
+      if (!reducedMotion) {
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>
