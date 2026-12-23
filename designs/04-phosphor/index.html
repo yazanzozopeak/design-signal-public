@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <title>PHOSPHOR — Tomas Novak · Audio DSP &amp; Embedded Instrument Lab</title>
   <meta name="description" content="Retro-futurist Braun-inspired hardware lab portfolio with a real-time interactive dual-channel amber phosphor oscilloscope.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,6 +180,8 @@
       .wrap { padding: 1.2rem; }
       .log-table th:nth-child(3), .log-table td:nth-child(3) { display: none; }
     }
+      .intro-module, .scope-module { min-width: 0; max-width: 100%; }
+    @media (max-width: 640px) { .intro-module, .scope-module { padding: 1.35rem; } .meter-strip { grid-template-columns: 1fr; } .faceplate { padding: 0.9rem 1rem; } }
   </style>
 </head>
 <body>
