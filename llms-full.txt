@@ -1,0 +1,659 @@
+# Signal · 50 Creative Editions — Full LLM & Agent Reference
+
+Repository: https://github.com/yazanzozopeak/design-signal-public (branch: creative-collection-10)
+Live Gallery: https://yazanzozopeak.github.io/design-signal-public/designs/
+Structured JSON: designs/catalog.json (https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/catalog.json)
+Agent Guide: AGENTS.md (https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/AGENTS.md)
+
+Each design below is a single self-contained HTML file with inline CSS and JS, zero npm/build dependencies.
+
+## 01 · Monolith (مونوليث) — Swiss Editorial
+- ID: `01-monolith`
+- Local Path: `designs/01-monolith/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/01-monolith/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/01-monolith/index.html
+- Screenshot: `docs/editions/01-monolith.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #f4f1ea, #121211, #c83e2b
+- Fonts: Instrument Serif, Space Grotesk, JetBrains Mono
+- Interactive Mechanic: Sticky index rail, live dossier drawer, cursor-warping topographic ink contours
+- Summary (EN): Asymmetric Swiss architectural monograph with topographic ink contours and light/dark mode.
+- Summary (AR): تصميم سويسري معماري مع شريط فهرس ثابت ولوحة تفاصيل تفاعلية وخطوط طبوغرافية متحركة.
+
+## 02 · Meridian (ميريديان) — 3D Cartography
+- ID: `02-meridian`
+- Local Path: `designs/02-meridian/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/02-meridian/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/02-meridian/index.html
+- Screenshot: `docs/editions/02-meridian.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark/light` | Engine: `Three.js r170`
+- Palette: #081018, #cfa54f, #f2ede4
+- Fonts: Playfair Display, Plus Jakarta Sans, IBM Plex Mono
+- Interactive Mechanic: Rotating 3D wireframe astrolabe globe, live coordinates HUD, expandable dossiers
+- Summary (EN): Maritime navy & brass portfolio featuring a rotating Three.js 3D astrolabe globe.
+- Summary (AR): خرائط وملاحة بألوان الأزرق البحري والنحاسي مع كرة أسطرلاب ثلاثية الأبعاد بـ Three.js.
+
+## 03 · Kuro 黒 (كورو) — Wabi-Sabi Ink
+- ID: `03-kuro`
+- Local Path: `designs/03-kuro/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/03-kuro/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/03-kuro/index.html
+- Screenshot: `docs/editions/03-kuro.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #ede8df, #1a1816, #b53724
+- Fonts: Cormorant Garamond, Noto Sans, DM Mono
+- Interactive Mechanic: Vertical chapter marginalia, hanko seal motif, click-to-bloom sumi-e ink ripples
+- Summary (EN): Japanese washi paper & sumi ink layout with interactive sumi-e ink ripples.
+- Summary (AR): ورق الواشي الياباني وحبر السومي مع عناوين جانبية عمودية وتموجات حبر تفاعلية.
+
+## 04 · Phosphor (فوسفور) — Oscilloscope Lab
+- ID: `04-phosphor`
+- Local Path: `designs/04-phosphor/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/04-phosphor/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/04-phosphor/index.html
+- Screenshot: `docs/editions/04-phosphor.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #121311, #e8a035, #8f9486
+- Fonts: Syne, IBM Plex Sans, JetBrains Mono
+- Interactive Mechanic: Dual-channel amber phosphor Lissajous oscilloscope with frequency/drift sliders
+- Summary (EN): Braun-inspired hardware lab with a live interactive amber phosphor oscilloscope.
+- Summary (AR): مختبر هندسي مستوحى من Braun مع راسم إشارة كهرماني تفاعلي.
+
+## 05 · Atelier (أتيليه) — Editorial Lookbook
+- ID: `05-atelier`
+- Local Path: `designs/05-atelier/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/05-atelier/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/05-atelier/index.html
+- Screenshot: `docs/editions/05-atelier.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f6f2ec, #2d4233, #221a15
+- Fonts: Bodoni Moda, Manrope, Space Mono
+- Interactive Mechanic: Staggered editorial lookbook with procedurally drawn geometric print plates
+- Summary (EN): High-fashion magazine cover & staggered lookbook in limestone and forest olive.
+- Summary (AR): كتالوج أزياء ومجلة تحريرية فاخرة بألوان الحجر الجيري والزيتوني مع لوحات مولّدة.
+
+## 06 · Kinetic (كينيتيك) — 3D Fluid Metal
+- ID: `06-kinetic`
+- Local Path: `designs/06-kinetic/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/06-kinetic/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/06-kinetic/index.html
+- Screenshot: `docs/editions/06-kinetic.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Three.js r170`
+- Palette: #090a0c, #e6eaef, #d46a38
+- Fonts: Outfit, Inter, Fira Code
+- Interactive Mechanic: Sculptural PBR metallic torus-knot with moving copper point light
+- Summary (EN): Obsidian & molten copper showcase powered by a Three.js PBR metallic torus-knot.
+- Summary (AR): أوبسيديان ونحاس مصهور مع مجسم عقدة معدنية ثلاثية الأبعاد (PBR).
+
+## 07 · Solstice (سولستيس) — Solar Terracotta
+- ID: `07-solstice`
+- Local Path: `designs/07-solstice/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/07-solstice/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/07-solstice/index.html
+- Screenshot: `docs/editions/07-solstice.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #f3e7d7, #b84a27, #2b1d14
+- Fonts: Fraunces, DM Sans, JetBrains Mono
+- Interactive Mechanic: 4-phase Dawn-to-Dusk solar dial shifting entire page lighting and sun elevation
+- Summary (EN): Sun-baked desert terracotta & arched frames with an interactive Dawn-to-Dusk dial.
+- Summary (AR): طابع صحراوي دافئ وإطارات مقوّسة مع قرص إضاءة شمسية من 4 مراحل.
+
+## 08 · Bauhaus 26 (باوهاوس 26) — Constructivist
+- ID: `08-bauhaus`
+- Local Path: `designs/08-bauhaus/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/08-bauhaus/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/08-bauhaus/index.html
+- Screenshot: `docs/editions/08-bauhaus.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f5f2e8, #1a468c, #d13426, #d99b1e
+- Fonts: Archivo Black, Work Sans, Space Mono
+- Interactive Mechanic: Click-to-recompose Kandinsky geometric physics canvas and modular color blocks
+- Summary (EN): Bold constructivist poster grid with primary color blocks and interactive geometry.
+- Summary (AR): بوستر هندسي بنائي بألوان الكوبالت والأحمر والأوكر مع لوحة كاندينسكي تفاعلية.
+
+## 09 · Botanica (بوتانيكا) — Field Journal
+- ID: `09-botanica`
+- Local Path: `designs/09-botanica/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/09-botanica/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/09-botanica/index.html
+- Screenshot: `docs/editions/09-botanica.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark/light` | Engine: `Canvas 2D`
+- Palette: #101d17, #5c8a62, #c5a35e
+- Fonts: Newsreader, Source Sans 3, IBM Plex Mono
+- Interactive Mechanic: Procedural golden-angle phyllotaxis specimen (137.5°) with regrow & filter tabs
+- Summary (EN): Naturalist field journal in spruce & brass with a procedural phyllotaxis specimen.
+- Summary (AR): دفتر ميداني للأرشيف الطبيعي مع رسم نباتي توليدي بالزاوية الذهبية.
+
+## 10 · Nocturne (نوكتورن) — 35mm Cinema
+- ID: `10-nocturne`
+- Local Path: `designs/10-nocturne/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/10-nocturne/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/10-nocturne/index.html
+- Screenshot: `docs/editions/10-nocturne.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #0a0a09, #d9822b, #e6e2da
+- Fonts: Cormorant, Instrument Sans, JetBrains Mono
+- Interactive Mechanic: 2.39:1 widescreen letterbox, scrolling SMPTE timecode HUD, interactive scene monitor
+- Summary (EN): 35mm cinema director's reel with live SMPTE timecode and tungsten bokeh.
+- Summary (AR): واجهة مخرج سينمائي بنسبة 2.39:1 مع عداد SMPTE وشاشة معاينة مشاهد.
+
+## 11 · Vellum (فيلوم) — Manuscript
+- ID: `11-vellum`
+- Local Path: `designs/11-vellum/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/11-vellum/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/11-vellum/index.html
+- Screenshot: `docs/editions/11-vellum.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #f7f3e8, #9e2a2b, #b08a3e
+- Fonts: EB Garamond, Cinzel, IBM Plex Mono
+- Interactive Mechanic: Candlelight dark mode, interactive marginalia drawer, gold-leaf dust particles
+- Summary (EN): Illuminated editorial manuscript with drop caps and interactive marginalia.
+- Summary (AR): مخطوطة تحريرية كلاسيكية مع حواشٍ تفاعلية ووضع ضوء الشموع.
+
+## 12 · Fjord (فيورد) — Glacial Minimal
+- ID: `12-nordic-ice`
+- Local Path: `designs/12-nordic-ice/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/12-nordic-ice/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/12-nordic-ice/index.html
+- Screenshot: `docs/editions/12-nordic-ice.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f1f5f7, #3b6e8c, #132028
+- Fonts: Plus Jakarta Sans, Newsreader, JetBrains Mono
+- Interactive Mechanic: Metric/Imperial elevation toggle and pointer-reactive ice-refraction ribbons
+- Summary (EN): Ultra-airy glacial Scandinavian minimalism with asymmetric whitespace.
+- Summary (AR): بساطة إسكندنافية جليدية مع محوّل وحدات قياس وأشرطة انكسار جليدي.
+
+## 13 · Verdigris (فيرديغريس) — Copper Foundry
+- ID: `13-verdigris`
+- Local Path: `designs/13-verdigris/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/13-verdigris/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/13-verdigris/index.html
+- Screenshot: `docs/editions/13-verdigris.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Three.js r170`
+- Palette: #0f1816, #4fa38e, #c87544
+- Fonts: Syne, Work Sans, Space Mono
+- Interactive Mechanic: Rotating metallic copper icosahedron with patina wireframe cage and dual lights
+- Summary (EN): Oxidized copper & industrial foundry catalog with Three.js 3D centerpiece.
+- Summary (AR): كتالوج مسبك نحاس مؤكسد مع لوحات تسلسلية ومجسم نحاسي ثلاثي الأبعاد.
+
+## 14 · Carbon GT (كاربون GT) — Motorsport Aero
+- ID: `14-carbon-gt`
+- Local Path: `designs/14-carbon-gt/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/14-carbon-gt/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/14-carbon-gt/index.html
+- Screenshot: `docs/editions/14-carbon-gt.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #0d0e10, #dc2626, #eab308
+- Fonts: Barlow Condensed, Inter, JetBrains Mono
+- Interactive Mechanic: Wind-tunnel CFD airflow streamlines deflecting around cursor + Spa/Monza/Suzuka telemetry
+- Summary (EN): Motorsport telemetry & precision aero portfolio with interactive wind tunnel.
+- Summary (AR): تليميتري سباقات وديناميكا هوائية مع خطوط نفق هوائي تنحني حول المؤشر.
+
+## 15 · Take 竹 (تاكي) — Woodblock Scroll
+- ID: `15-kyoto-bamboo`
+- Local Path: `designs/15-kyoto-bamboo/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/15-kyoto-bamboo/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/15-kyoto-bamboo/index.html
+- Screenshot: `docs/editions/15-kyoto-bamboo.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #eff0e6, #4c6b48, #a87b3e
+- Fonts: Shippori Mincho, DM Sans, DM Mono
+- Interactive Mechanic: Minimalist bamboo stalks bending organically to pointer wind velocity
+- Summary (EN): Japanese woodblock print proportions in matcha-cream and forest ink.
+- Summary (AR): طباعة خشبية يابانية بألوان الماتشا وحبر الغابة مع سيقان خيزران متحركة.
+
+## 16 · Cobalt Press (كوبالت برس) — Risograph Zine
+- ID: `16-cobalt-press`
+- Local Path: `designs/16-cobalt-press/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/16-cobalt-press/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/16-cobalt-press/index.html
+- Screenshot: `docs/editions/16-cobalt-press.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #faf6ee, #1b45b5, #e85234
+- Fonts: Bricolage Grotesque, IBM Plex Sans, Space Mono
+- Interactive Mechanic: Live Misregistration Shift slider offsetting cobalt/coral print plates + halftone waves
+- Summary (EN): Two-color risograph print & zine studio with live plate misregistration.
+- Summary (AR): مجلة ريسوغراف ثنائية اللون مع شريط إزاحة طبقات الطباعة المباشر.
+
+## 17 · Alchemist (الخيميائي) — Celestial Brass
+- ID: `17-alchemist`
+- Local Path: `designs/17-alchemist/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/17-alchemist/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/17-alchemist/index.html
+- Screenshot: `docs/editions/17-alchemist.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #0c0c0e, #c9a653, #8c4a32
+- Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono
+- Interactive Mechanic: Rotating Ptolemaic epicycle orrery with harmonic ratio selectors (3:2, 5:3, 8:5)
+- Summary (EN): Esoteric brass & celestial mechanics almanac with engraved hairlines.
+- Summary (AR): تقويم فلكي نحاسي مع إطارات محفورة ونظام مدارات فلكية دوّار.
+
+## 18 · Terrazzo (تيرازو) — Mediterranean
+- ID: `18-terrazzo`
+- Local Path: `designs/18-terrazzo/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/18-terrazzo/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/18-terrazzo/index.html
+- Screenshot: `docs/editions/18-terrazzo.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f4efe8, #c75b39, #637a65, #d4a24c
+- Fonts: DM Serif Display, DM Sans, IBM Plex Mono
+- Interactive Mechanic: Material swatch selector and procedural terrazzo stone-chip slab generator
+- Summary (EN): Mediterranean architectural moodboard with tactile travertine stone slabs.
+- Summary (AR): لوحة معمارية متوسطية بألواح الترافرتين مع مولّد ترازو حجري تفاعلي.
+
+## 19 · Chrome 00 (كروم 00) — Swiss Photo-Essay
+- ID: `19-monochrome-ink`
+- Local Path: `designs/19-monochrome-ink/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/19-monochrome-ink/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/19-monochrome-ink/index.html
+- Screenshot: `docs/editions/19-monochrome-ink.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #ffffff, #0a0a0a, #e11d48
+- Fonts: Unbounded, Inter, JetBrains Mono
+- Interactive Mechanic: Kinetic moiré interference circles reacting to mouse movement with pitch controls
+- Summary (EN): Brutal pure black-and-white Swiss typographic contrast with giant numerals.
+- Summary (AR): تباين سويسري حاد بالأبيض والأسود مع أرقام فهرس ضخمة ودوائر مواريه.
+
+## 20 · Sonar (سونار) — Deep-Sea Lab
+- ID: `20-sonar`
+- Local Path: `designs/20-sonar/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/20-sonar/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/20-sonar/index.html
+- Screenshot: `docs/editions/20-sonar.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #061014, #45c4b0, #5d8084
+- Fonts: Space Grotesk, Inter, Fira Code
+- Interactive Mechanic: Live rotating radial sonar sweep with illuminated acoustic blips and click-to-ping
+- Summary (EN): Abyssal hydrography & acoustic lab with depth-sounder project index.
+- Summary (AR): مختبر هيدروغرافيا أعماق البحار مع رادار سونار دوّار حي ونبضات صوتية.
+
+## 21 · Origami (أوريغامي) — Tactile Paper 3D
+- ID: `21-papercut`
+- Local Path: `designs/21-papercut/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/21-papercut/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/21-papercut/index.html
+- Screenshot: `docs/editions/21-papercut.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Three.js r170`
+- Palette: #f5f3ef, #d95436, #3b5978
+- Fonts: Fraunces, Manrope, JetBrains Mono
+- Interactive Mechanic: Flat-shaded low-poly faceted Three.js paper sculpture with clickable refolding
+- Summary (EN): Layered folded-corner paper cards and floating Three.js origami sculpture.
+- Summary (AR): بطاقات ورقية بطبقات وزوايا مطوية مع مجسم أوريغامي ثلاثي الأبعاد.
+
+## 22 · Roastery (روستري) — Heritage Craft
+- ID: `22-espresso`
+- Local Path: `designs/22-espresso/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/22-espresso/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/22-espresso/index.html
+- Screenshot: `docs/editions/22-espresso.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #16110e, #c68b59, #e8dccb
+- Fonts: Playfair Display, Source Sans 3, IBM Plex Mono
+- Interactive Mechanic: Origin-card project tastings with filter and gentle rising warm steam ribbons
+- Summary (EN): Dark roasted espresso & crema artisanal heritage showcase.
+- Summary (AR): هوية حرفية بألوان الإسبريسو والكريما مع بطاقات تذوق للمشاريع.
+
+## 23 · Teletext 84 (تيليتكست 84) — Broadcast Archive
+- ID: `23-teletext`
+- Local Path: `designs/23-teletext/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/23-teletext/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/23-teletext/index.html
+- Screenshot: `docs/editions/23-teletext.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Vanilla JS`
+- Palette: #101214, #f0c419, #38bdf8, #ef4444
+- Fonts: Space Mono, IBM Plex Sans
+- Interactive Mechanic: Interactive Ceefax/Teletext P100–P400 page switcher, Fastext bar, live UTC clock
+- Summary (EN): Modernized European broadcast archive with live page-number navigation.
+- Summary (AR): واجهة تيليتكست أوروبية حديثة مع ساعة UTC وتنقل بأرقام الصفحات P100–P400.
+
+## 24 · Groove 33 (غروف 33) — Analog Hi-Fi
+- ID: `24-amber-vinyl`
+- Local Path: `designs/24-amber-vinyl/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/24-amber-vinyl/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/24-amber-vinyl/index.html
+- Screenshot: `docs/editions/24-amber-vinyl.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #14110f, #d97724, #586b52
+- Fonts: Syne, Plus Jakarta Sans, JetBrains Mono
+- Interactive Mechanic: Live spinning vinyl turntable with articulated tonearm, Play/Pause & 33⅓/45 RPM
+- Summary (EN): Analog hi-fi record-label portfolio with interactive turntable and liner notes.
+- Summary (AR): واجهة شركة تسجيلات مع أسطوانة فينيل دوّارة تفاعلية (33/45 دورة).
+
+## 25 · Cyanotype (سيانوتايب) — Sun-Print Draft
+- ID: `25-blueprint`
+- Local Path: `designs/25-blueprint/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/25-blueprint/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/25-blueprint/index.html
+- Screenshot: `docs/editions/25-blueprint.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #0d2b52, #8cb4e0, #f4f7fb
+- Fonts: Archivo, Work Sans, IBM Plex Mono
+- Interactive Mechanic: ISO engineering title block, white dimension callouts, interactive compass curves
+- Summary (EN): Prussian blue 19th-century cyanotype blueprint and architectural drafting sheet.
+- Summary (AR): مخطط أزرق هندسي (سيانوتايب) بأبعاد تقنية بيضاء ومنحنيات بوصلة معمارية.
+
+## 26 · Saffron (زعفران) — Geometric Modern
+- ID: `26-saffron`
+- Local Path: `designs/26-saffron/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/26-saffron/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/26-saffron/index.html
+- Screenshot: `docs/editions/26-saffron.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f8f4ec, #c98a1c, #165359, #9e2a3b
+- Fonts: Cormorant Garamond, Manrope, JetBrains Mono
+- Interactive Mechanic: Scroll-reactive procedural 8-fold Islamic geometric rosette and arched plates
+- Summary (EN): Alabaster, saffron gold & deep teal contemporary geometric modernism.
+- Summary (AR): حداثة هندسية بألوان الزعفران والتركواز الداكن مع وردة هندسية ثمانية.
+
+## 27 · Mercury (ميركوري) — Liquid Chrome 3D
+- ID: `27-mercury`
+- Local Path: `designs/27-mercury/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/27-mercury/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/27-mercury/index.html
+- Screenshot: `docs/editions/27-mercury.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Three.js r170`
+- Palette: #eceef2, #2563eb, #111317
+- Fonts: Outfit, Inter, Fira Code
+- Interactive Mechanic: Glossy liquid-chrome Three.js icosahedron with switchable Mirror/Titanium/Cobalt finishes
+- Summary (EN): Bright industrial silver-mist minimalism with precision CNC spec tables.
+- Summary (AR): تصميم صناعي فضي مشرق مع مجسم كروم سائل ثلاثي الأبعاد بـ Three.js.
+
+## 28 · Timber (تيمبر) — Nordic Woodcraft
+- ID: `28-forest-cabin`
+- Local Path: `designs/28-forest-cabin/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/28-forest-cabin/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/28-forest-cabin/index.html
+- Screenshot: `docs/editions/28-forest-cabin.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #efeae0, #2c4a37, #8c5a32
+- Fonts: Newsreader, DM Sans, IBM Plex Mono
+- Interactive Mechanic: Procedural organic tree-ring contour generator with Oak/Cedar/Pine species switch
+- Summary (EN): Craftsman's Nordic woodworking catalog in raw linen and pine green.
+- Summary (AR): كتالوج نجارة إسكندنافية بالكتان والأخضر الصنوبري مع مولّد حلقات خشب.
+
+## 29 · Pendulum (بندول) — Swiss Horology
+- ID: `29-pendulum`
+- Local Path: `designs/29-pendulum/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/29-pendulum/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/29-pendulum/index.html
+- Screenshot: `docs/editions/29-pendulum.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #111214, #d6c3a5, #4f7cac
+- Fonts: Bodoni Moda, Inter, JetBrains Mono
+- Interactive Mechanic: Real-time ticking mechanical watch escapement dial with selectable 3/4/5 Hz beat rate
+- Summary (EN): Anthracite & champagne Swiss horology showcase with caliber registry.
+- Summary (AR): صناعة ساعات سويسرية مع آلية ساعة ميكانيكية تعمل بالوقت الحقيقي.
+
+## 30 · Spectrum (طيف) — Optical Physics
+- ID: `30-prism-paper`
+- Local Path: `designs/30-prism-paper/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/30-prism-paper/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/30-prism-paper/index.html
+- Screenshot: `docs/editions/30-prism-paper.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #fafafa, #d9383a, #d98a26, #1d8a8a
+- Fonts: Space Grotesk, Instrument Sans, JetBrains Mono
+- Interactive Mechanic: Snell's-law equilateral optical prism refracting spectral light with BK7/F2/SF11 glass
+- Summary (EN): Museum of optics white gallery with interactive light-refraction prism.
+- Summary (AR): متحف بصريات أبيض نقي مع منشور زجاجي تفاعلي يحلّل الضوء مع حركة الفأرة.
+
+## 31 · Beton (بيتون) — Urban Brutalism
+- ID: `31-brutalist-concrete`
+- Local Path: `designs/31-brutalist-concrete/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/31-brutalist-concrete/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/31-brutalist-concrete/index.html
+- Screenshot: `docs/editions/31-brutalist-concrete.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Vanilla JS`
+- Palette: #d4d2cc, #171717, #e65100
+- Fonts: Archivo Black, Space Grotesk, Space Mono
+- Interactive Mechanic: Monumental structural concrete beams and interactive slab-stack spec sheet reveal
+- Summary (EN): Raw cast-concrete architectural brutalism with safety-orange accents.
+- Summary (AR): ألواح خرسانية وحشية ضخمة مع لمسات برتقالي صناعي ومستعرض مشاريع طبقي.
+
+## 32 · Cinnabar (زنجفر) — Lacquer Gallery
+- ID: `32-cinnabar`
+- Local Path: `designs/32-cinnabar/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/32-cinnabar/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/32-cinnabar/index.html
+- Screenshot: `docs/editions/32-cinnabar.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #100b0b, #b82925, #c9a050
+- Fonts: Playfair Display, Plus Jakarta Sans, DM Mono
+- Interactive Mechanic: Double gilded museum lacquer-box framing and slow-drifting crimson/gold arcs
+- Summary (EN): Obsidian, cinnabar red, and antique gold gallery monograph.
+- Summary (AR): إطارات متحفية باللك الأسود والأحمر الزنجفري والذهب العتيق.
+
+## 33 · Folio 68 (فوليو 68) — Literary Desk
+- ID: `33-typewriter`
+- Local Path: `designs/33-typewriter/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/33-typewriter/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/33-typewriter/index.html
+- Screenshot: `docs/editions/33-typewriter.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Vanilla JS`
+- Palette: #f3efe6, #1d1b18, #b92b27
+- Fonts: Courier Prime, Newsreader, IBM Plex Mono
+- Interactive Mechanic: Interactive Editor's Red Pen toggle revealing margin craft annotations across the page
+- Summary (EN): Investigative journalism & literary desk layout on newsprint stock.
+- Summary (AR): مكتب صحافة استقصائية وأدبية مع زر «القلم الأحمر للمحرر» للهوامش.
+
+## 34 · Polar (قطبي) — Atmospheric Lab
+- ID: `34-aurora-borealis`
+- Local Path: `designs/34-aurora-borealis/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/34-aurora-borealis/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/34-aurora-borealis/index.html
+- Screenshot: `docs/editions/34-aurora-borealis.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #070f14, #34d399, #5eead4
+- Fonts: Outfit, Plus Jakarta Sans, JetBrains Mono
+- Interactive Mechanic: Smooth undulating aurora borealis emerald/teal light curtains responding to cursor altitude
+- Summary (EN): High-latitude polar observatory interface with expedition logbook.
+- Summary (AR): مرصد قطبي لأبحاث الغلاف الجوي مع سجل رحلات وستائر شفق قطبي تفاعلية.
+
+## 35 · Kiln (فرن الخزف) — Tactile Pottery
+- ID: `35-ceramic`
+- Local Path: `designs/35-ceramic/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/35-ceramic/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/35-ceramic/index.html
+- Screenshot: `docs/editions/35-ceramic.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f5f2ed, #d8cec0, #2a4d7a
+- Fonts: Cormorant Garamond, Manrope, Space Mono
+- Interactive Mechanic: Live 4-Glaze Swatch switcher (Porcelain/Celadon/Cobalt/Iron) transforming vessel & palette
+- Summary (EN): Minimalist stoneware gallery plinth with 1260°C firing metadata.
+- Summary (AR): معرض خزف وفخار مع محوّل 4 أنواع طلاء زجاجي يغيّر الآنية والصفحة.
+
+## 36 · Avionics (إلكترونيات الطيران) — Aerospace HUD
+- ID: `36-flightdeck`
+- Local Path: `designs/36-flightdeck/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/36-flightdeck/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/36-flightdeck/index.html
+- Screenshot: `docs/editions/36-flightdeck.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #0b0e11, #4ade80, #f59e0b
+- Fonts: Barlow Condensed, IBM Plex Sans, JetBrains Mono
+- Interactive Mechanic: Pointer-coupled artificial horizon attitude indicator with pitch ladder & bank scale
+- Summary (EN): Cockpit aerospace HUD instrumentation and flight-plan project waypoints.
+- Summary (AR): قمرة قيادة طيران HUD مع أفق اصطناعي حي يميل ويتحرك مع المؤشر.
+
+## 37 · Marigold (ماريغولد) — Sunlit Agency
+- ID: `37-marigold`
+- Local Path: `designs/37-marigold/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/37-marigold/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/37-marigold/index.html
+- Screenshot: `docs/editions/37-marigold.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f2b705, #1a1612, #fbf7ee, #c4452b
+- Fonts: Syne, DM Sans, Space Mono
+- Interactive Mechanic: Kinetic radiating sun-beam lines following cursor angle with bold statement band
+- Summary (EN): High-energy sunlit creative agency poster in marigold yellow & espresso ink.
+- Summary (AR): وكالة إبداعية مشرقة بألوان الأصفر المخملي وحبر الإسبريسو وأشعة شمس حركية.
+
+## 38 · Basalt (بازلت) — Volcanic 3D Dark
+- ID: `38-basalt`
+- Local Path: `designs/38-basalt/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/38-basalt/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/38-basalt/index.html
+- Screenshot: `docs/editions/38-basalt.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Three.js r170`
+- Palette: #111112, #242426, #e0522b
+- Fonts: Unbounded, Instrument Sans, JetBrains Mono
+- Interactive Mechanic: Rotating flat-shaded volcanic low-poly Three.js dodecahedron lit by moving ember light
+- Summary (EN): Sculptural dark volcanic stone architecture with sharp chamfered cuts.
+- Summary (AR): عمارة حجر بازلت بركاني داكن مع مجسم ثلاثي الأبعاد وإضاءة جمر متحركة.
+
+## 39 · Index 99 (فهرس 99) — Swiss Directory
+- ID: `39-archive-index`
+- Local Path: `designs/39-archive-index/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/39-archive-index/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/39-archive-index/index.html
+- Screenshot: `docs/editions/39-archive-index.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `light` | Engine: `Vanilla JS`
+- Palette: #eff0ec, #111214, #1f6f4a
+- Fonts: IBM Plex Mono, IBM Plex Sans
+- Interactive Mechanic: Real-time search, category filters, clickable column sorting, expandable detail rows
+- Summary (EN): Pure typographic Swiss database directory of 8 cataloged projects.
+- Summary (AR): دليل أرشيفي سويسري بحت مع بحث فوري وفرز للأعمدة وصفوف قابلة للتوسيع.
+
+## 40 · Zenith (السمت) — Observatory 3D
+- ID: `40-zenith`
+- Local Path: `designs/40-zenith/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/40-zenith/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/40-zenith/index.html
+- Screenshot: `docs/editions/40-zenith.jpg`
+- Language / Direction: `en` / `ltr` | Theme: `dark` | Engine: `Three.js r170`
+- Palette: #080a0f, #d4b475, #8e99ab
+- Fonts: Cormorant, Plus Jakarta Sans, JetBrains Mono
+- Interactive Mechanic: Rotating golden Three.js constellation sphere & starfield with scroll-driven zoom
+- Summary (EN): Grand finale celestial observatory with serene centered manifesto.
+- Summary (AR): ختام فلكي هادئ مع قبة أبراج ذهبية وحقل نجوم ثلاثي الأبعاد بـ Three.js.
+
+## 41 · Diwan (ديوان) — Arabic Literary Monograph
+- ID: `41-diwan`
+- Local Path: `designs/41-diwan/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/41-diwan/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/41-diwan/index.html
+- Screenshot: `docs/editions/41-diwan.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #f6f0e4, #1f1914, #9b2626, #b38838
+- Fonts: Amiri, Aref Ruqaa, IBM Plex Sans Arabic
+- Interactive Mechanic: Night reading mode (وضع القراءة الليلي), interactive Arabic footnotes panel, golden ink-dust motes
+- Summary (EN): Contemporary Arabic publishing house & illuminated literary monograph (RTL).
+- Summary (AR): دار نشر ومخطوطة أدبية عربية معاصرة مع وضع القراءة الليلي وحواشٍ تفاعلية وجزيئات ذهب.
+
+## 42 · Qalam (قلم) — Kufic Type Studio
+- ID: `42-qalam`
+- Local Path: `designs/42-qalam/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/42-qalam/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/42-qalam/index.html
+- Screenshot: `docs/editions/42-qalam.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f5f4f0, #121212, #145943, #c93b2b
+- Fonts: Reem Kufi, IBM Plex Sans Arabic, JetBrains Mono
+- Interactive Mechanic: Live interactive Arabic Type Specimen Sandbox (editable text, size slider, weight toggle)
+- Summary (EN): Bold contemporary Kufic typography & visual identity studio (RTL).
+- Summary (AR): استوديو تايبوغرافي كوفي معاصر مع مختبر خطوط عربي تفاعلي مباشر لتجربة النص والحجم والوزن.
+
+## 43 · Qasr (قصر) — Andalusian Architecture
+- ID: `43-qasr`
+- Local Path: `designs/43-qasr/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/43-qasr/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/43-qasr/index.html
+- Screenshot: `docs/editions/43-qasr.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `light` | Engine: `Canvas 2D`
+- Palette: #f3ece1, #241c16, #b84a2a, #1c4866
+- Fonts: Amiri, Tajawal, IBM Plex Mono
+- Interactive Mechanic: Procedural Mashrabiya geometric lattice casting moving warm sunlight/shadow patterns
+- Summary (EN): Contemporary Andalusian architectural studio with arched frames and Mashrabiya light (RTL).
+- Summary (AR): استوديو عمارة أندلسية معاصرة مع أقواس ومشربية هندسية تلقي ظلال ضوء الشمس تفاعلياً.
+
+## 44 · Shihab (شهاب) — Arab Astronomy 3D
+- ID: `44-shihab`
+- Local Path: `designs/44-shihab/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/44-shihab/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/44-shihab/index.html
+- Screenshot: `docs/editions/44-shihab.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `dark` | Engine: `Three.js r170`
+- Palette: #080d14, #d4a84f, #4a9eb5, #eef2f7
+- Fonts: Cairo, Readex Pro, JetBrains Mono
+- Interactive Mechanic: Three.js rotating brass 3D astrolabe orbital rings + starfield and live Arabic celestial HUD
+- Summary (EN): Arab space-tech & astronomy engineering portfolio in Three.js 3D (RTL).
+- Summary (AR): هندسة فضاء وفلك عربي مع أسطرلاب ثلاثي الأبعاد بـ Three.js وعداد إحداثيات فلكي حي.
+
+## 45 · Bahr (بحر) — Mediterranean Maritime
+- ID: `45-bahr`
+- Local Path: `designs/45-bahr/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/45-bahr/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/45-bahr/index.html
+- Screenshot: `docs/editions/45-bahr.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `dark/light` | Engine: `Canvas 2D`
+- Palette: #091826, #2b8c96, #c99c4a, #f2f5f7
+- Fonts: Tajawal, Amiri, IBM Plex Mono
+- Interactive Mechanic: Wave-interference bathymetry contours reacting to cursor + Light/Dark mode + nautical logbook
+- Summary (EN): Mediterranean maritime design & oceanography studio (RTL).
+- Summary (AR): استوديو تصميم بحري وملاحة متوسطية مع خطوط أعماق وموجات تفاعلية ووضع نهاري/ليلي.
+
+## 46 · Nakhil (نخيل) — Sustainable Oasis
+- ID: `46-nakhil`
+- Local Path: `designs/46-nakhil/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/46-nakhil/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/46-nakhil/index.html
+- Screenshot: `docs/editions/46-nakhil.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #f2eadc, #2e5c3e, #c46233, #251e18
+- Fonts: Readex Pro, Amiri, IBM Plex Mono
+- Interactive Mechanic: Interactive 3-phase desert climate switcher (ظهيرة / غروب / ليل الواحة) + oasis water-light ripples
+- Summary (EN): Sustainable desert oasis architecture & landscape studio (RTL).
+- Summary (AR): عمارة واحات وتصميم بيئي مستدام مع محوّل إضاءة الصحراء (ظهيرة / غروب / ليل الواحة).
+
+## 47 · Mizan (ميزان) — Arabic Systems Studio
+- ID: `47-mizan`
+- Local Path: `designs/47-mizan/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/47-mizan/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/47-mizan/index.html
+- Screenshot: `docs/editions/47-mizan.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `light/dark` | Engine: `Canvas 2D`
+- Palette: #f6f7f5, #111315, #2b4c3f, #b8612c
+- Fonts: IBM Plex Sans Arabic, Cairo, IBM Plex Mono
+- Interactive Mechanic: Strict hairline financial/systems tables, category filter, Light/Dark toggle, harmonic pendulum curves
+- Summary (EN): Executive Arabic fintech & systems-engineering consultancy (RTL).
+- Summary (AR): مكتب استشارات رقمية وهندسة أنظمة بجداول دقيقة وفلاتر تفاعلية ووضع داكن.
+
+## 48 · Oud (عود) — Oriental Sound Lab
+- ID: `48-oud`
+- Local Path: `designs/48-oud/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/48-oud/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/48-oud/index.html
+- Screenshot: `docs/editions/48-oud.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #120e0c, #d68c32, #f0e7d8, #7a5336
+- Fonts: Amiri, Cairo, JetBrains Mono
+- Interactive Mechanic: Interactive 6-string Oud Canvas wave visualizer (hover/click plucks vibrating strings) + Maqam switcher
+- Summary (EN): Oriental sound design & interactive music studio with pluckable Oud strings (RTL).
+- Summary (AR): استوديو صوتيات وموسيقى شرقية مع أوتار عود تفاعلية تهتز عند اللمس واختيار المقام (حجاز/بياتي/نهاوند).
+
+## 49 · Madar (مدار) — 3D Digital Studio AR
+- ID: `49-madar`
+- Local Path: `designs/49-madar/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/49-madar/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/49-madar/index.html
+- Screenshot: `docs/editions/49-madar.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `dark` | Engine: `Three.js r170`
+- Palette: #0a0b0e, #d1723b, #e8ecf0, #8b95a3
+- Fonts: Changa, IBM Plex Sans Arabic, JetBrains Mono
+- Interactive Mechanic: Three.js sculptural metallic PBR torus-ring & orbital spheres with frosted Arabic case cards
+- Summary (EN): High-tech Arabic 3D creative-engineering studio powered by Three.js PBR (RTL).
+- Summary (AR): استوديو واجهات وتجارب رقمية ثلاثية الأبعاد بمجسم مداري معدني بـ Three.js وبطاقات زجاجية.
+
+## 50 · Fajr (فجر) — Arabic 35mm Cinema
+- ID: `50-fajr`
+- Local Path: `designs/50-fajr/index.html`
+- Live Preview: https://yazanzozopeak.github.io/design-signal-public/designs/50-fajr/
+- Raw Source: https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/50-fajr/index.html
+- Screenshot: `docs/editions/50-fajr.jpg`
+- Language / Direction: `ar` / `rtl` | Theme: `dark` | Engine: `Canvas 2D`
+- Palette: #0b0a09, #de8a35, #ebe6dc, #918a80
+- Fonts: Amiri, Tajawal, JetBrains Mono
+- Interactive Mechanic: 2.39:1 widescreen Arabic documentary reel, scrolling SMPTE timecode HUD, 4-scene selector, 35mm bokeh
+- Summary (EN): Arabic documentary film director showcase with widescreen letterbox & SMPTE HUD (RTL).
+- Summary (AR): إخراج سينمائي وتصوير وثائقي عربي بنسبة 2.39:1 مع عداد SMPTE ومشغّل مشاهد تفاعلي.
+

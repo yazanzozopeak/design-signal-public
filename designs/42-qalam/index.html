@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="42-qalam">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قلم — طارق الخطيب · استوديو تايبوغرافي وهوية بصرية كوفية</title>
+  <meta name="description" content="استوديو قلم لطارق الخطيب بين عمّان ودبي: تصميم الخطوط العربية الكوفية المعاصرة، أنظمة الهوية البصرية، والتايبوغرافي المعماري.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4f0;
+      --surface: #eceae2;
+      --surface-bright: #fbfaf7;
+      --ink: #121212;
+      --ink-muted: #52524e;
+      --emerald: #145943;
+      --vermilion: #c93b2b;
+      --rule: rgba(18, 18, 18, 0.14);
+      --rule-strong: #121212;
+      --font-kufi: "Reem Kufi", sans-serif;
+      --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #kufic-guides {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Top Header */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 2px solid var(--rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-glyph {
+      width: 38px;
+      height: 38px;
+      background: var(--emerald);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-kufi);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .logo-name {
+      font-family: var(--font-kufi);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .logo-loc {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      direction: ltr;
+      display: block;
+      margin-top: 3px;
+    }
+
+    .studio-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .studio-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .studio-nav a:hover {
+      color: var(--vermilion);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      background: var(--ink);
+      color: var(--bg) !important;
+      font-weight: 500;
+    }
+
+    .nav-cta:hover {
+      background: var(--emerald);
+      color: var(--bg) !important;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+      gap: 44px;
+      align-items: end;
+    }
+
+    .hero-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--emerald);
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: var(--font-kufi);
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    h1 .accent-word {
+      color: var(--vermilion);
+    }
+
+    .hero-statement {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      line-height: 1.9;
+    }
+
+    .hero-spec-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--rule-strong);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-key {
+      color: var(--ink-muted);
+    }
+
+    .spec-val {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .spec-val.mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--emerald);
+      direction: ltr;
+    }
+
+    /* Section Header */
+    .sec {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--vermilion);
+      display: block;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .sec-head h2 {
+      font-family: var(--font-kufi);
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sec-sub {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 36ch;
+    }
+
+    /* Live Interactive Arabic Type Specimen Sandbox */
+    .sandbox-shell {
+      background: var(--surface-bright);
+      border: 2px solid var(--rule-strong);
+    }
+
+    .sandbox-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .mono-readout {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--emerald);
+      min-width: 44px;
+      direction: ltr;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      accent-color: var(--emerald);
+      cursor: pointer;
+      width: 140px;
+    }
+
+    .weight-group,
+    .swatch-group {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-bright);
+    }
+
+    .weight-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      cursor: pointer;
+      border-left: 1px solid var(--rule);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .weight-btn:last-child {
+      border-left: none;
+    }
+
+    .weight-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-left: 1px solid var(--rule);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .swatch-btn:last-child {
+      border-left: none;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .swatch-btn.is-active {
+      background: var(--surface);
+      outline: 2px solid var(--ink);
+      outline-offset: -3px;
+    }
+
+    .sandbox-stage {
+      padding: 36px 28px;
+      position: relative;
+    }
+
+    .specimen-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-kufi);
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.45;
+      resize: vertical;
+      min-height: 165px;
+      outline: none;
+      direction: rtl;
+    }
+
+    .specimen-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--rule);
+      background: var(--bg);
+    }
+
+    .preset-chip {
+      border: 1px solid var(--rule);
+      background: var(--surface-bright);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Projects Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .work-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .work-specimen-banner {
+      padding: 34px 28px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-kufi);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .work-specimen-banner.emerald {
+      background: var(--emerald);
+    }
+
+    .work-specimen-banner.vermilion {
+      background: var(--vermilion);
+    }
+
+    .work-specimen-banner.light {
+      background: var(--surface);
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .work-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      opacity: 0.78;
+      direction: ltr;
+      align-self: flex-start;
+    }
+
+    .work-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .work-body h3 {
+      font-family: var(--font-kufi);
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .work-body p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* Experience Table */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.4fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .exp-bio {
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      line-height: 1.9;
+    }
+
+    .exp-bio strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .exp-table {
+      border-top: 2px solid var(--rule-strong);
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 140px;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--emerald);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .exp-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .exp-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-city {
+      text-align: left;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .studio-footer {
+      padding: 64px 0 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .footer-big {
+      font-family: var(--font-kufi);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .footer-note {
+      color: var(--ink-muted);
+      max-width: 42ch;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--surface-bright);
+      border: 1px solid var(--rule-strong);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      background: var(--emerald);
+      color: var(--bg);
+      border-color: var(--emerald);
+    }
+
+    .contact-item .mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      direction: ltr;
+    }
+
+    .copyright-bar {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .works-grid,
+      .exp-grid,
+      .studio-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .exp-city {
+        text-align: right;
+      }
+
+      .specimen-input {
+        font-size: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="kufic-guides" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <header class="studio-header">
+      <a href="#top" class="logo-lockup">
+        <span class="logo-glyph" aria-hidden="true">ق</span>
+        <div>
+          <span class="logo-name">استوديو قلم</span>
+          <span class="logo-loc">AMMAN / DUBAI · TYPE & IDENTITY</span>
+        </div>
+      </a>
+      <nav class="studio-nav" aria-label="التنقل الرئيسي">
+        <a href="#sandbox">مختبر الخط</a>
+        <a href="#works">الأعمال المختارة</a>
+        <a href="#practice">عن طارق الخطيب</a>
+        <a href="#contact" class="nav-cta">ابدأ مشروعاً</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="المقدمة">
+        <div>
+          <span class="hero-index">QALAM FOUNDRY · EST. 2019 · KUFIC SYSTEMS</span>
+          <h1>هندسة الحرف <span class="accent-word">الكوفي</span> في الفضاء المعاصر</h1>
+          <p class="hero-statement">
+            استوديو تايبوغرافي وهوية بصرية أسسه طارق الخطيب بين عمّان ودبي. نصمّم خطوطاً عربية مخصصة، هويات مؤسسية جريئة، وأنظمة توجيه معمارية تنطلق من صرامة النسبة الكوفية ووضوح القراءة الرقمية.
+          </p>
+        </div>
+
+        <aside class="hero-spec-card" aria-label="بطاقة الاستوديو">
+          <div class="spec-row">
+            <span class="spec-key">المؤسس والمدير الإبداعي</span>
+            <span class="spec-val">طارق الخطيب</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">المقرات</span>
+            <span class="spec-val">عمّان · دبي</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">الخطوط المنشورة</span>
+            <span class="spec-val mono">14 TYPEFACES</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">التوفر للمشاريع</span>
+            <span class="spec-val">الربع الثاني ٢٠٢٦</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="sandbox" class="sec" aria-labelledby="sandbox-title">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">01 / INTERACTIVE SPECIMEN</span>
+            <h2 id="sandbox-title">مختبر الحرف العربي المباشر</h2>
+          </div>
+          <p class="sec-sub">اكتب نصك العربي أدناه واختبر المقاس، الوزن، وتباين الألوان مباشرة على خط ريم كوفي المعاصر.</p>
+        </div>
+
+        <div class="sandbox-shell">
+          <div class="sandbox-toolbar">
+            <div class="control-group">
+              <label class="control-label" for="size-slider">المقاس</label>
+              <input type="range" id="size-slider" min="26" max="96" value="56" aria-label="حجم الخط بالبكسل">
+              <span class="mono-readout" id="size-readout">56px</span>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">الوزن</span>
+              <div class="weight-group" role="group" aria-label="اختيار وزن الخط">
+                <button type="button" class="weight-btn" data-weight="400">400</button>
+                <button type="button" class="weight-btn" data-weight="500">500</button>
+                <button type="button" class="weight-btn is-active" data-weight="600">600</button>
+                <button type="button" class="weight-btn" data-weight="700">700</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">اللون</span>
+              <div class="swatch-group" role="group" aria-label="لون النص">
+                <button type="button" class="swatch-btn is-active" data-color="#121212" aria-label="أسود كربوني">
+                  <span class="swatch-dot" style="background:#121212"></span>
+                </button>
+                <button type="button" class="swatch-btn" data-color="#145943" aria-label="أخضر زمردي">
+                  <span class="swatch-dot" style="background:#145943"></span>
+                </button>
+                <button type="button" class="swatch-btn" data-color="#c93b2b" aria-label="أحمر قرمزي">
+                  <span class="swatch-dot" style="background:#c93b2b"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sandbox-stage">
+            <label for="specimen-editor" style="position:absolute;width:1px;height:1px;overflow:hidden;">حقل اختبار النص العربي</label>
+            <textarea id="specimen-editor" class="specimen-input" spellcheck="false">الخطُّ هندسةٌ روحانية ظهرت بآلةٍ جسمانية</textarea>
+          </div>
+
+          <div class="specimen-presets" aria-label="جمل جاهزة للاختبار">
+            <button type="button" class="preset-chip" data-text="الخطُّ هندسةٌ روحانية ظهرت بآلةٍ جسمانية">مقولة إقليدس</button>
+            <button type="button" class="preset-chip" data-text="عمّان · دبي — تصميم خطوط كوفية معاصرة">عنوان استوديو</button>
+            <button type="button" class="preset-chip" data-text="صمتُ الفراغ هو ما يصنع إيقاع الحرف العربي">بيان تايبوغرافي</button>
+            <button type="button" class="preset-chip" data-text="أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي">الأبجدية الكاملة</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="sec" aria-labelledby="works-title">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">02 / SELECTED WORKS</span>
+            <h2 id="works-title">أعمال الخطوط والهوية البصرية</h2>
+          </div>
+          <p class="sec-sub">مشاريع مختارة لمتاحف، مؤسسات ثقافية، ومنصات رقمية في المشرق والخليج.</p>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="work-specimen-banner emerald">
+              <span>البتراء كوفي</span>
+              <span class="work-code">TYPE-01</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>عائلة خطوط مخصصة · ٦ أوزان</span>
+                <span>٢٠٢٥</span>
+              </div>
+              <h3>عائلة خطّ البتراء الهندسي</h3>
+              <p>
+                خط عرضٍ عربي ولاتيني متوازن البنية، مستلهم من حواف الصخر الوردي والخط الكوفي المربّع، طُوّر خصيصاً للوحات الإرشادية والعناوين المعمارية في المشاريع التراثية الأردنية.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-specimen-banner">
+              <span>متحف عمّان</span>
+              <span class="work-code">ID-02</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>هوية بصرية شاملة · لوحات توجيه</span>
+                <span>٢٠٢٤</span>
+              </div>
+              <h3>متحف عمّان للفن العربي الحديث</h3>
+              <p>
+                نظام هوية مرن يعتمد على التايبوغرافي وحده دون رموز زخرفية، مع شبكة ملصقات ثنائية اللغة ومطبوعات معارض تحتفي بالمساحة البيضاء واللون الزمردي الداكن.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-specimen-banner vermilion">
+              <span>بينالي الخط</span>
+              <span class="work-code">EXH-03</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>هوية معرض · دليل مطبوع</span>
+                <span>٢٠٢٤</span>
+              </div>
+              <h3>بينالي الشارقة ودبي للخط المعاصر</h3>
+              <p>
+                سلسلة ملصقات ولافتات حضرية تستثمر التباين الحاد بين الكوفي العريض والخط النسخي الدقيق، مع كتالوج ثنائي اللغة يوثق أعمال أربعين خطاطاً ومصمماً.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-specimen-banner light">
+              <span>دار المدار</span>
+              <span class="work-code">SYS-04</span>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span>نظام تصميم رقمي · خط قراءة</span>
+                <span>٢٠٢٣</span>
+              </div>
+              <h3>نظام القراءة الرقمي لمنصة المدار</h3>
+              <p>
+                إعادة هندسة التجربة التحريرية لمنصة أبحاث معمارية عربية، بما يشمل ضبط نسب العناوين الكوفية، جداول البيانات، وتناغم الأرقام العربية واللاتينية في الشاشات الصغيرة.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="practice" class="sec" aria-labelledby="practice-title">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">03 / STUDIO & BIO</span>
+            <h2 id="practice-title">طارق الخطيب — السيرة المهنية</h2>
+          </div>
+        </div>
+
+        <div class="exp-grid">
+          <p class="exp-bio">
+            <strong>طارق الخطيب</strong> مصمم خطوط وهوية بصرية تخرّج في التصميم الجرافيكي من عمّان، وتخصص في تصميم الخطوط العربية المعاصرة. يؤمن بأن التايبوغرافي العربي ليس حليةً تاريخية بل أداةٌ هندسية حية قادرة على قيادة أعقد الأنظمة البصرية الحديثة.
+          </p>
+
+          <div class="exp-table">
+            <div class="exp-row">
+              <span class="exp-period">2019 — NOW</span>
+              <div>
+                <div class="exp-title">مؤسس ومدير فني — استوديو قلم</div>
+                <p class="exp-desc">قيادة مشاريع تصميم الخطوط المخصصة والهويات الثقافية في الأردن والإمارات.</p>
+              </div>
+              <span class="exp-city">عمّان / دبي</span>
+            </div>
+            <div class="exp-row">
+              <span class="exp-period">2016 — 2019</span>
+              <div>
+                <div class="exp-title">مصمم خطوط أول — مسبك المشرق الرقمي</div>
+                <p class="exp-desc">تطوير عائلات خطوط متغيرة (Variable Fonts) وتوسيع مجموعات المحارف العربية والفارسية.</p>
+              </div>
+              <span class="exp-city">دبي</span>
+            </div>
+            <div class="exp-row">
+              <span class="exp-period">2014 — 2016</span>
+              <div>
+                <div class="exp-title">محاضر زائر في التايبوغرافي العربي</div>
+                <p class="exp-desc">تدريس مبادئ النسبة الكوفية والشبكات التحريرية لطلبة الفنون والتصميم.</p>
+              </div>
+              <span class="exp-city">عمّان</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" class="studio-footer">
+        <div>
+          <h2 class="footer-big">لنصمّم خطاً أو هويةً تدوم طويلاً.</h2>
+          <p class="footer-note">
+            نرحّب بطلبات تصميم الخطوط المخصصة، تراخيص العائلات الطباعية، والهويات البصرية للمتاحف والمؤسسات.
+          </p>
+        </div>
+        <div class="footer-contact">
+          <a class="contact-item" href="mailto:tariq@qalam-foundry.com">
+            <span>البريد المباشر</span>
+            <span class="mono">tariq@qalam-foundry.com</span>
+          </a>
+          <a class="contact-item" href="#sandbox">
+            <span>مختبر الخط التفاعلي</span>
+            <span class="mono">SPECIMEN LAB ↑</span>
+          </a>
+        </div>
+      </footer>
+
+      <div class="copyright-bar">
+        <span>© ٢٠٢٦ استوديو قلم — طارق الخطيب</span>
+        <span style="font-family: var(--font-mono); direction: ltr;">AMMAN 31.95°N · DUBAI 25.20°N</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // 1. Live Type Specimen Sandbox
+      const editor = document.getElementById("specimen-editor");
+      const sizeSlider = document.getElementById("size-slider");
+      const sizeReadout = document.getElementById("size-readout");
+      const weightBtns = document.querySelectorAll(".weight-btn");
+      const swatchBtns = document.querySelectorAll(".swatch-btn");
+      const presetChips = document.querySelectorAll(".preset-chip");
+
+      sizeSlider.addEventListener("input", () => {
+        const val = sizeSlider.value;
+        editor.style.fontSize = `${val}px`;
+        sizeReadout.textContent = `${val}px`;
+      });
+
+      weightBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          weightBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          editor.style.fontWeight = btn.dataset.weight;
+        });
+      });
+
+      swatchBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          swatchBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          editor.style.color = btn.dataset.color;
+        });
+      });
+
+      presetChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          editor.value = chip.dataset.text;
+          editor.focus();
+        });
+      });
+
+      // 2. Canvas 2D subtle geometric Kufic proportion guide lines (Alif circle & golden baseline arcs)
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("kufic-guides");
+      const ctx = canvas.getContext("2d");
+
+      let w = 0;
+      let h = 0;
+      let targetX = 0.25;
+      let targetY = 0.35;
+      let curX = 0.25;
+      let curY = 0.35;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        targetX = e.clientX / Math.max(w, 1);
+        targetY = e.clientY / Math.max(h, 1);
+      }, { passive: true });
+
+      function drawGuides() {
+        ctx.clearRect(0, 0, w, h);
+
+        if (!prefersReduced) {
+          curX += (targetX - curX) * 0.04;
+          curY += (targetY - curY) * 0.04;
+        }
+
+        // Classical Ibn Muqla Kufic proportion circle anchored on left side of viewport
+        const cx = w * (0.16 + (curX - 0.5) * 0.04);
+        const cy = h * (0.34 + (curY - 0.5) * 0.04);
+        const radius = Math.min(w, h) * 0.26;
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(20, 89, 67, 0.09)";
+        ctx.lineWidth = 1;
+
+        // Primary Alif proportion circle
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Inscribed Kufic square rotated 45deg (nuqta / rhomboid proportion)
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - radius);
+        ctx.lineTo(cx + radius, cy);
+        ctx.lineTo(cx, cy + radius);
+        ctx.lineTo(cx - radius, cy);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Inner half-radius proportion arc
+        ctx.strokeStyle = "rgba(201, 59, 43, 0.08)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 0.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Horizontal Kufic baseline & ascender reference lines (just 2 delicate hairlines)
+        ctx.strokeStyle = "rgba(18, 18, 18, 0.055)";
+        ctx.beginPath();
+        ctx.moveTo(0, cy + radius * 0.5);
+        ctx.lineTo(w, cy + radius * 0.5);
+        ctx.moveTo(0, cy - radius * 0.5);
+        ctx.lineTo(w, cy - radius * 0.5);
+        ctx.stroke();
+
+        // Small vermilion geometric nuqta diamond at center
+        const d = 6;
+        ctx.fillStyle = "rgba(201, 59, 43, 0.28)";
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - d);
+        ctx.lineTo(cx + d, cy);
+        ctx.lineTo(cx, cy + d);
+        ctx.lineTo(cx - d, cy);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      resize();
+      window.addEventListener("resize", () => {
+        resize();
+        drawGuides();
+      });
+
+      if (prefersReduced) {
+        drawGuides();
+      } else {
+        function animate() {
+          drawGuides();
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

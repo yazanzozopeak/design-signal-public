@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="46-nakhil" data-climate="noon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نخيل — كريم النعيمي | عمارة واحات وتصميم بيئي مستدام</title>
+  <meta name="description" content="استوديو نخيل لعمارة الواحات والتصميم البيئي المستدام بقيادة المعماري كريم النعيمي بين العلا ومسقط." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2eadc;
+      --bg-elev: #ebe0ce;
+      --bg-card: #f7f1e6;
+      --ink: #251e18;
+      --ink-muted: #615346;
+      --ink-soft: #877666;
+      --palm: #2e5c3e;
+      --palm-soft: rgba(46, 92, 62, 0.11);
+      --clay: #c46233;
+      --clay-soft: rgba(196, 98, 51, 0.12);
+      --line: rgba(37, 30, 24, 0.14);
+      --line-strong: rgba(37, 30, 24, 0.28);
+      --ripple-1: rgba(46, 92, 62, 0.16);
+      --ripple-2: rgba(196, 98, 51, 0.14);
+      --font-sans: 'Readex Pro', system-ui, sans-serif;
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --radius: 2px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-climate="dusk"] {
+      --bg: #e7d5be;
+      --bg-elev: #dcc5a9;
+      --bg-card: #efe0cb;
+      --ink: #271a13;
+      --ink-muted: #5d4335;
+      --ink-soft: #806150;
+      --palm: #274f38;
+      --palm-soft: rgba(39, 79, 56, 0.13);
+      --clay: #b54d23;
+      --clay-soft: rgba(181, 77, 35, 0.16);
+      --line: rgba(39, 26, 19, 0.16);
+      --line-strong: rgba(39, 26, 19, 0.32);
+      --ripple-1: rgba(181, 77, 35, 0.2);
+      --ripple-2: rgba(39, 79, 56, 0.15);
+    }
+
+    html[data-climate="night"] {
+      --bg: #171310;
+      --bg-elev: #211b16;
+      --bg-card: #1d1813;
+      --ink: #efe6d8;
+      --ink-muted: #b8aa98;
+      --ink-soft: #8a7c6c;
+      --palm: #659d78;
+      --palm-soft: rgba(101, 157, 120, 0.14);
+      --clay: #dc7c4b;
+      --clay-soft: rgba(220, 124, 75, 0.16);
+      --line: rgba(239, 230, 216, 0.13);
+      --line-strong: rgba(239, 230, 216, 0.28);
+      --ripple-1: rgba(101, 157, 120, 0.18);
+      --ripple-2: rgba(220, 124, 75, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
+    }
+
+    #oasis-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+      flex-wrap: wrap;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--line-strong);
+      padding-right: 12px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .main-nav a {
+      position: relative;
+      padding-block: 4px;
+      transition: color 0.25s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+      color: var(--ink);
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--clay);
+      transition: width 0.3s var(--ease);
+    }
+
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Climate Switcher */
+    .climate-switcher {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-card);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .climate-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+
+    .climate-btn[aria-pressed="true"] {
+      background: var(--palm);
+      color: #f7f2e8;
+    }
+
+    html[data-climate="night"] .climate-btn[aria-pressed="true"] {
+      color: #14100d;
+    }
+
+    .climate-btn:hover:not([aria-pressed="true"]) {
+      color: var(--ink);
+      background: var(--bg-elev);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(56px, 8vw, 108px) clamp(48px, 6vw, 80px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: end;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      color: var(--palm);
+      font-weight: 500;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--palm);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 5.4vw, 4.7rem);
+      line-height: 1.16;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--clay);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.25vw, 1.15rem);
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 13px 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--ink);
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--palm);
+      border-color: var(--palm);
+      color: #f7f1e6;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--ink);
+      padding: 13px 22px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--clay);
+      background: var(--clay-soft);
+    }
+
+    /* Telemetry Panel */
+    .climate-card {
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-card) 86%, transparent);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .climate-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: embed;
+      font-size: 0.82rem;
+    }
+
+    .climate-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .climate-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(56px, 7vw, 96px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--clay);
+      display: block;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 3.2vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      max-width: 44ch;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s var(--ease), border-color 0.35s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+    }
+
+    .project-visual {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .project-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .project-year {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      direction: ltr;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--palm);
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .project-summary {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .project-specs {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .spec-k {
+      display: block;
+      color: var(--ink-soft);
+      margin-bottom: 2px;
+    }
+
+    .spec-v {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Methodology */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pillar {
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg-card) 85%, transparent);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pillar-idx {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--clay);
+      direction: ltr;
+      align-self: flex-start;
+    }
+
+    .pillar h3 {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      color: var(--ink);
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .pillar-tag {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--palm);
+    }
+
+    /* Bio & Timeline */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .bio-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.3vw, 2rem);
+      line-height: 1.5;
+      color: var(--ink);
+      border-right: 3px solid var(--clay);
+      padding-right: 20px;
+      margin-bottom: 22px;
+    }
+
+    .bio-text {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .timeline {
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 20px;
+      padding-block: 18px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--clay);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .timeline-role {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .timeline-place {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+    }
+
+    .contact-channels {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .channel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      transition: border-color 0.25s ease;
+    }
+
+    .channel-row:hover {
+      border-color: var(--palm);
+    }
+
+    .channel-label {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .channel-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .contact-form {
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--palm);
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      color: var(--palm);
+      min-height: 1.4em;
+    }
+
+    .site-footer {
+      padding-block: 32px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .projects-grid,
+      .pillars-grid,
+      .bio-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .project-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="oasis-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrap">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="استوديو نخيل للعمارة البيئية">
+          <span class="brand-mark">نخيل</span>
+          <span class="brand-sub">كريم النعيمي · العلا / مسقط</span>
+        </a>
+
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a href="#projects">الأعمال</a>
+          <a href="#methodology">المنهج البيئي</a>
+          <a href="#biography">المسيرة</a>
+          <a href="#contact">التواصل</a>
+        </nav>
+
+        <div class="climate-switcher" role="group" aria-label="مبدّل مناخ وإضاءة الواحة">
+          <button type="button" class="climate-btn" data-climate-set="noon" aria-pressed="true">ظهيرة</button>
+          <button type="button" class="climate-btn" data-climate-set="dusk" aria-pressed="false">غروب</button>
+          <button type="button" class="climate-btn" data-climate-set="night" aria-pressed="false">ليل الواحة</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="hero-kicker">عمارة الواحات والتصميم البيئي المستدام</p>
+            <h1>نبني من <em>طين الأرض</em> وظلّ النخيل مساحات تتنفس مع الصحراء</h1>
+            <p class="hero-lead">
+              استوديو معماري مستقل بقيادة كريم النعيمي، يعيد قراءة العمارة الترابية الخليجية والعُمانية بأدوات هندسية معاصرة. نصمم مباني منخفضة الكربون تعتمد على التهوية الطبيعية، الكتلة الحرارية، وتدفق المياه الهادئ بين العلا ومسقط.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn-primary">استعراض المشاريع المنفذة</a>
+              <a href="#contact" class="btn-secondary">طلب استشارة معمارية</a>
+            </div>
+          </div>
+
+          <aside class="climate-card" aria-label="قراءة مناخية حية للتصميم">
+            <div class="climate-card-head">
+              <span id="climate-title">حالة الإضاءة: ظهيرة الواحة</span>
+              <span class="mono">26.6°N · 37.9°E</span>
+            </div>
+            <div class="climate-metrics">
+              <div class="metric-item">
+                <span class="metric-label">انخفاض الحرارة الداخلي</span>
+                <span class="metric-val" id="metric-temp">−11.4°م</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">نسبة التظليل السلبي</span>
+                <span class="metric-val" id="metric-shade">78%</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">مادة البناء الأساسية</span>
+                <span class="metric-val">طين مدكوك</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">استهلاك التبريد الميكانيكي</span>
+                <span class="metric-val" id="metric-energy">−64%</span>
+              </div>
+            </div>
+            <p class="climate-note" id="climate-note">
+              في ذروة شمس الظهيرة، تمتص الجدران الطينية بسماكة 65 سم الحرارة الزائدة وتمنح الفناء الداخلي ظلاً بارداً مع تبخير لطيف من قنوات الفلج.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">01 / PORTFOLIO</span>
+              <h2 class="section-title">الأعمال المختارة</h2>
+            </div>
+            <p class="section-desc">
+              أربعة مشاريع مختارة تجمع بين التربة المحلية، هندسة الظل، والحرف اليدوية في بيئات صحراوية وساحلية قاسية.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-visual">
+                <span class="project-year">2025</span>
+                <svg viewBox="0 0 480 280" fill="none" aria-hidden="true">
+                  <rect x="24" y="210" width="432" height="1" stroke="currentColor" stroke-opacity="0.35"/>
+                  <path d="M70 210V115L140 82H340L410 115V210" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M115 210V138H205V210M275 210V138H365V210" stroke="var(--clay)" stroke-width="1.4"/>
+                  <path d="M225 210V152C225 142 255 142 255 152V210" stroke="var(--palm)" stroke-width="1.6"/>
+                  <line x1="140" y1="82" x2="140" y2="210" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.35"/>
+                  <line x1="340" y1="82" x2="340" y2="210" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.35"/>
+                  <circle cx="385" cy="56" r="18" stroke="var(--clay)" stroke-width="1.2"/>
+                  <path d="M60 232C120 226 170 238 240 232C310 226 360 238 420 232" stroke="var(--palm)" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span>العلا، المملكة العربية السعودية</span>
+                  <span>مبنى ثقافي</span>
+                </div>
+                <h3 class="project-title">مكتبة الوادي الترابية</h3>
+                <p class="project-summary">
+                  مكتبة عامة ومركز أبحاث نباتية مبني بالكامل من تربة الوادي المدكوكة وجذوع النخيل المعالجة، مع فناء مائي يخفض حرارة القاعات دون تكييف مستمر.
+                </p>
+                <div class="project-specs">
+                  <div><span class="spec-k">المساحة</span><span class="spec-v">2,400 م²</span></div>
+                  <div><span class="spec-k">البصمة الكربونية</span><span class="spec-v">−71%</span></div>
+                  <div><span class="spec-k">النظام البيئي</span><span class="spec-v">ملقف هواء + فلج</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-visual">
+                <span class="project-year">2024</span>
+                <svg viewBox="0 0 480 280" fill="none" aria-hidden="true">
+                  <line x1="28" y1="215" x2="452" y2="215" stroke="currentColor" stroke-opacity="0.35"/>
+                  <rect x="64" y="130" width="110" height="85" stroke="currentColor" stroke-width="1.4"/>
+                  <rect x="196" y="102" width="128" height="113" stroke="var(--palm)" stroke-width="1.5"/>
+                  <rect x="346" y="146" width="76" height="69" stroke="var(--clay)" stroke-width="1.4"/>
+                  <path d="M52 130H186M184 102H336M336 146H432" stroke="currentColor" stroke-width="2"/>
+                  <line x1="220" y1="102" x2="220" y2="215" stroke="currentColor" stroke-opacity="0.25"/>
+                  <line x1="260" y1="102" x2="260" y2="215" stroke="currentColor" stroke-opacity="0.25"/>
+                  <line x1="300" y1="102" x2="300" y2="215" stroke="currentColor" stroke-opacity="0.25"/>
+                  <path d="M90 88C130 64 170 64 210 88" stroke="var(--clay)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span>ولاية بوشر، مسقط</span>
+                  <span>ضيافة بيئية</span>
+                </div>
+                <h3 class="project-title">منتجع ظلال النخيل</h3>
+                <p class="project-summary">
+                  اثنا عشر جناحاً متدرجاً على سفح جبلي يطل على بساتين النخيل، بأسقف مزدوجة من سعف النخيل المضغوط تسمح بمرور نسيم المساء الجبلي.
+                </p>
+                <div class="project-specs">
+                  <div><span class="spec-k">المساحة</span><span class="spec-v">3,850 م²</span></div>
+                  <div><span class="spec-k">إعادة تدوير المياه</span><span class="spec-v">92%</span></div>
+                  <div><span class="spec-k">الحرف المحلية</span><span class="spec-v">جص عُماني + حجر</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-visual">
+                <span class="project-year">2024</span>
+                <svg viewBox="0 0 480 280" fill="none" aria-hidden="true">
+                  <line x1="30" y1="215" x2="450" y2="215" stroke="currentColor" stroke-opacity="0.35"/>
+                  <path d="M110 215V120H370V215" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M175 120C175 76 305 76 305 120" stroke="var(--clay)" stroke-width="1.6"/>
+                  <rect x="330" y="54" width="26" height="161" stroke="var(--palm)" stroke-width="1.5"/>
+                  <line x1="145" y1="145" x2="310" y2="145" stroke="currentColor" stroke-opacity="0.3"/>
+                  <line x1="145" y1="168" x2="310" y2="168" stroke="currentColor" stroke-opacity="0.3"/>
+                  <circle cx="240" cy="100" r="7" fill="var(--clay)"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span>نزوى، سلطنة عُمان</span>
+                  <span>عمارة دينية</span>
+                </div>
+                <h3 class="project-title">مسجد السعف والضوء</h3>
+                <p class="project-summary">
+                  مصلى حيّ يعتمد على فتحات سقفية موجهة هندسياً لتتبع حركة الشمس طوال اليوم، مما يرسم ساعات الصلاة بالضوء الطبيعي داخل قاعة هادئة من الحجر الجيري.
+                </p>
+                <div class="project-specs">
+                  <div><span class="spec-k">السعة</span><span class="spec-v">420 مصلياً</span></div>
+                  <div><span class="spec-k">إضاءة نهارية</span><span class="spec-v">100% طبيعية</span></div>
+                  <div><span class="spec-k">الجوائز</span><span class="spec-v">القائمة القصيرة</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-visual">
+                <span class="project-year">2023</span>
+                <svg viewBox="0 0 480 280" fill="none" aria-hidden="true">
+                  <path d="M40 210L160 155L280 175L440 120V210H40Z" stroke="currentColor" stroke-opacity="0.3"/>
+                  <rect x="150" y="110" width="180" height="72" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="240" cy="146" r="24" stroke="var(--palm)" stroke-width="1.5"/>
+                  <line x1="240" y1="74" x2="240" y2="215" stroke="var(--clay)" stroke-dasharray="3 4"/>
+                  <line x1="120" y1="146" x2="360" y2="146" stroke="currentColor" stroke-opacity="0.25"/>
+                </svg>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span>تيماء، شمال المملكة</span>
+                  <span>مركز أبحاث</span>
+                </div>
+                <h3 class="project-title">مرصد الحجر الرملي</h3>
+                <p class="project-summary">
+                  منشأة فلكية وبيئية نصف مغمورة في الكثبان الصخرية لتقليل التلوث الضوئي، مع شرفة رصد ليلية مصممة من الحجر المحلي المصقول.
+                </p>
+                <div class="project-specs">
+                  <div><span class="spec-k">المساحة</span><span class="spec-v">1,150 م²</span></div>
+                  <div><span class="spec-k">الطاقة</span><span class="spec-v">شمسية بالكامل</span></div>
+                  <div><span class="spec-k">الموقع</span><span class="spec-v">محمية سماء مظلمة</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="methodology" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">02 / METHODOLOGY</span>
+              <h2 class="section-title">المنهج البيئي في نخيل</h2>
+            </div>
+            <p class="section-desc">
+              لا نبدأ بالكتلة الخرسانية، بل بدراسة اتجاه الرياح السائدة، زاوية الشمس الصيفية، ومصادر التربة على مسافة لا تتجاوز عشرين كيلومتراً من الموقع.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar">
+              <span class="pillar-idx">01</span>
+              <h3>التبريد السلبي بالرياح والماء</h3>
+              <p>
+                توظيف ملاقف الهواء والأفنية الداخلية المظللة مع قنوات مائية رفيعة مستلهمة من نظام الأفلاج العُماني لخفض درجة الحرارة المحسوسة دون ضجيج ميكانيكي.
+              </p>
+              <span class="pillar-tag">محاكاة ديناميكا الموائع CFD</span>
+            </div>
+
+            <div class="pillar">
+              <span class="pillar-idx">02</span>
+              <h3>العمارة الطينية المعاصرة</h3>
+              <p>
+                تطوير خلطات طين مدكوك مدعمة بألياف سعف النخيل والجير الطبيعي لتحقيق متانة إنشائية عالية وعمر افتراضي يتجاوز مئة عام بأقل بصمة كربونية.
+              </p>
+              <span class="pillar-tag">مواد محلية بنسبة 85%</span>
+            </div>
+
+            <div class="pillar">
+              <span class="pillar-idx">03</span>
+              <h3>هندسة الظل والضوء الموزون</h3>
+              <p>
+                تصميم مشربيات حجرية وفتحات سقفية محسوبة فلكياً تمنع الإشعاع المباشر صيفاً وتسمح بدفء الشمس شتاءً، فتتحول الجدران إلى ساعات ضوئية حية.
+              </p>
+              <span class="pillar-tag">دراسة مسار الشمس السنوي</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="biography" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">03 / PRACTICE</span>
+              <h2 class="section-title">كريم النعيمي — السيرة والممارسة</h2>
+            </div>
+            <p class="section-desc">
+              أكثر من أربعة عشر عاماً من البحث والتنفيذ الميداني في العمارة الصحراوية المستدامة بين الجزيرة العربية وحوض المتوسط.
+            </p>
+          </div>
+
+          <div class="bio-grid">
+            <div>
+              <blockquote class="bio-quote">
+                «العمارة الصحراوية الحقيقية لا تقاتل المناخ بالزجاج والتبريد المفرط، بل تصادق الظل والهواء لتصنع سكينة دائمة.»
+              </blockquote>
+              <p class="bio-text">
+                أسّس المعماري كريم النعيمي استوديو «نخيل» عام 2018 ليكون جسراً بين المعرفة المتوارثة لبنّائي الواحات وبين تقنيات التحليل المناخي الحديثة. يضم الاستوديو فريقاً متعدد التخصصات من معماريين، مهندسي تربة، وحرفيي جص وخشب يعملون بين مكتبي العلا ومسقط.
+              </p>
+              <p class="bio-text">
+                عُرضت أعمال الاستوديو في بينالي الفنون الإسلامية بجدة، وشارك كريم محاضراً زائراً في كلية العمارة بجامعة السلطان قابوس ومعهد العمارة البيئية في عمّان.
+              </p>
+            </div>
+
+            <div class="timeline" aria-label="المسيرة المهنية">
+              <div class="timeline-row">
+                <span class="timeline-year">2018 — الآن</span>
+                <div>
+                  <div class="timeline-role">المؤسس والمدير المعماري — استوديو نخيل</div>
+                  <div class="timeline-place">العلا ومسقط · مشاريع ثقافية وضيافة بيئية ومبانٍ ترابية</div>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-year">2023</span>
+                <div>
+                  <div class="timeline-role">عضو لجنة تحكيم — جائزة العمارة المستدامة الخليجية</div>
+                  <div class="timeline-place">الشارقة · تقييم مشاريع البناء منخفض الانبعاثات</div>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-year">2014 — 2018</span>
+                <div>
+                  <div class="timeline-role">معماري أول للتصميم البيئي — دار الحجر للاستشارات</div>
+                  <div class="timeline-place">مسقط · قيادة أبحاث التبريد السلبي وتأهيل الحارات الطينية</div>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-year">2012 — 2014</span>
+                <div>
+                  <div class="timeline-role">ماجستير العمارة والمناخ الجاف</div>
+                  <div class="timeline-place">الجامعة الأمريكية في الشارقة · بحث حول الكتلة الحرارية للطين المدكوك</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">04 / INQUIRIES</span>
+              <h2 class="section-title">لنبني بانسجام مع الأرض</h2>
+            </div>
+            <p class="section-desc">
+              نستقبل حالياً طلبات المشاريع الثقافية، المنتجعات البيئية، والمساكن الخاصة لعامي 2026 و2027.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div>
+              <p class="bio-text">
+                سواء كنت تخطط لمشروع ثقافي في واحة، أو مأوى بيئي في بيئة ساحلية أو جبلية، يسعدنا إجراء دراسة أولية للموقع ومناقشة إمكانات المواد المحلية.
+              </p>
+              <div class="contact-channels">
+                <a href="mailto:salam@nakhil-arch.com" class="channel-row">
+                  <span class="channel-label">البريد المباشر</span>
+                  <span class="channel-value mono">salam@nakhil-arch.com</span>
+                </a>
+                <div class="channel-row">
+                  <span class="channel-label">مكتب العلا</span>
+                  <span class="channel-value">البلدة القديمة، طريق الواحة الشمالي</span>
+                </div>
+                <div class="channel-row">
+                  <span class="channel-label">مكتب مسقط</span>
+                  <span class="channel-value">الشاطئ، القرم، سلطنة عُمان</span>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="nakhil-form" novalidate>
+              <div class="field">
+                <label for="sender-name">الاسم الكامل أو الجهة</label>
+                <input id="sender-name" name="name" type="text" placeholder="مثال: د. طارق العتيبي" required />
+              </div>
+              <div class="field">
+                <label for="project-type">طبيعة المشروع</label>
+                <select id="project-type" name="type">
+                  <option value="مشروع ثقافي أو تعليمي">مشروع ثقافي أو تعليمي</option>
+                  <option value="ضيافة بيئية ومنتجع">ضيافة بيئية ومنتجع</option>
+                  <option value="مسكن خاص مستدام">مسكن خاص مستدام</option>
+                  <option value="تأهيل تراث عمراني">تأهيل تراث عمراني</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="project-brief">نبذة عن الموقع والرؤية</label>
+                <textarea id="project-brief" name="brief" rows="4" placeholder="اذكر المدينة، المساحة التقريبية، والجدول الزمني المقترح..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary">إرسال رسالة الاستشارة</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 استوديو نخيل — كريم النعيمي. جميع الحقوق محفوظة.</span>
+        <span class="mono">ALULA · MUSCAT · EARTH ARCHITECTURE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('[data-climate-set]');
+      const titleEl = document.getElementById('climate-title');
+      const tempEl = document.getElementById('metric-temp');
+      const shadeEl = document.getElementById('metric-shade');
+      const energyEl = document.getElementById('metric-energy');
+      const noteEl = document.getElementById('climate-note');
+
+      const climateCopy = {
+        noon: {
+          title: 'حالة الإضاءة: ظهيرة الواحة',
+          temp: '−11.4°م',
+          shade: '78%',
+          energy: '−64%',
+          note: 'في ذروة شمس الظهيرة، تمتص الجدران الطينية بسماكة 65 سم الحرارة الزائدة وتمنح الفناء الداخلي ظلاً بارداً مع تبخير لطيف من قنوات الفلج.'
+        },
+        dusk: {
+          title: 'حالة الإضاءة: غروب رملي دافئ',
+          temp: '−6.2°م',
+          shade: '91%',
+          energy: '−72%',
+          note: 'عند الغروب، يبدأ الهواء الجبلي البارد بالانسياب عبر ملاقف الهواء، وتتلون الواجهات الجيرية بدرجات الصلصال الدافئ.'
+        },
+        night: {
+          title: 'حالة الإضاءة: ليل الواحة الهادئ',
+          temp: '+3.8°م',
+          shade: '100%',
+          energy: '−85%',
+          note: 'في برودة الليل الصحراوي، تطلق الجدران الترابية دفئها المخزون ببطء نحو الداخل لتحافظ على توازن حراري مريح حتى الفجر.'
+        }
+      };
+
+      function setClimate(mode) {
+        if (!climateCopy[mode]) return;
+        root.setAttribute('data-climate', mode);
+        buttons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.climateSet === mode));
+        });
+        const data = climateCopy[mode];
+        titleEl.textContent = data.title;
+        tempEl.textContent = data.temp;
+        shadeEl.textContent = data.shade;
+        energyEl.textContent = data.energy;
+        noteEl.textContent = data.note;
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => setClimate(btn.dataset.climateSet));
+      });
+
+      // Form feedback
+      const form = document.getElementById('nakhil-form');
+      const statusEl = document.getElementById('form-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const brief = form.brief.value.trim();
+        if (!name || !brief) {
+          statusEl.textContent = 'يرجى إدخال الاسم ونبذة مختصرة عن المشروع قبل الإرسال.';
+          return;
+        }
+        statusEl.textContent = `شكراً ${name}، تم استلام رسالتك بنجاح وسيتواصل معك فريق استوديو نخيل خلال يومي عمل.`;
+        form.reset();
+      });
+
+      // Canvas 2D gentle oasis water-light ripples
+      const canvas = document.getElementById('oasis-canvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      const ripples = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnRipple(x, y, maxR) {
+        ripples.push({
+          x,
+          y,
+          r: 8,
+          maxR: maxR || 140 + Math.random() * 140,
+          speed: 0.45 + Math.random() * 0.4,
+          alt: Math.random() > 0.45
+        });
+        if (ripples.length > 18) ripples.shift();
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      if (!reducedMotion) {
+        let lastMove = 0;
+        window.addEventListener('pointermove', (e) => {
+          const now = performance.now();
+          if (now - lastMove > 260) {
+            spawnRipple(e.clientX, e.clientY, 130);
+            lastMove = now;
+          }
+        }, { passive: true });
+
+        let lastAuto = 0;
+        function draw(now) {
+          ctx.clearRect(0, 0, width, height);
+
+          if (now - lastAuto > 2400) {
+            spawnRipple(
+              width * (0.15 + Math.random() * 0.7),
+              height * (0.15 + Math.random() * 0.7),
+              180 + Math.random() * 120
+            );
+            lastAuto = now;
+          }
+
+          const styles = getComputedStyle(root);
+          const color1 = styles.getPropertyValue('--ripple-1').trim();
+          const color2 = styles.getPropertyValue('--ripple-2').trim();
+
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += rp.speed;
+            const progress = rp.r / rp.maxR;
+            if (progress >= 1) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            const alpha = Math.sin(progress * Math.PI) * 0.85;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = rp.alt ? color1 : color2;
+            ctx.lineWidth = 1;
+
+            // Gentle organic elliptical water caustic
+            ctx.beginPath();
+            ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.62, 0.12, 0, Math.PI * 2);
+            ctx.stroke();
+
+            if (rp.r > 26) {
+              ctx.globalAlpha = alpha * 0.5;
+              ctx.beginPath();
+              ctx.ellipse(rp.x, rp.y, rp.r * 0.68, rp.r * 0.42, 0.12, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        // Seed two soft initial ripples
+        spawnRipple(width * 0.25, height * 0.3, 220);
+        spawnRipple(width * 0.75, height * 0.65, 240);
+        requestAnimationFrame(draw);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

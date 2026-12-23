@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <title>Signal · 40 Creative Editions Gallery</title>
-  <meta name="description" content="Exhibition gallery of 40 distinct creative portfolio designs inspired by Signal — spanning Swiss editorial, 3D WebGL, interactive instruments, cultural craft, and cinema.">
+  <title>Signal · 50 Creative Editions Gallery (EN + AR)</title>
+  <meta name="description" content="Exhibition gallery of 50 distinct creative portfolio designs (40 English LTR + 10 Native Arabic RTL) inspired by Signal, with AI agent discovery files.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0c0b0c;
@@ -24,7 +24,7 @@
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg); color: var(--text);
-      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-family: "Instrument Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -40,18 +40,18 @@
       letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--text);
     }
     .brand span { color: var(--burgundy); }
-    .orig-links { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .orig-links { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
     .orig-links a {
-      font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
-      letter-spacing: 0.12em; text-transform: uppercase;
+      font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--muted); text-decoration: none;
-      padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.42rem 0.85rem; border: 1px solid var(--line); border-radius: 999px;
       transition: all 0.2s;
     }
     .orig-links a:hover { color: var(--text); border-color: var(--burgundy); }
 
     .hero {
-      padding: 4rem 0 2.8rem;
+      padding: 3.8rem 0 2.6rem;
       display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2.5rem; align-items: end;
     }
     .eyebrow {
@@ -61,9 +61,9 @@
     }
     .hero h1 {
       font-family: "Syne", sans-serif; font-weight: 800;
-      font-size: clamp(2.5rem, 5.4vw, 4.6rem); line-height: 0.98; letter-spacing: -0.03em;
+      font-size: clamp(2.4rem, 5.2vw, 4.5rem); line-height: 0.98; letter-spacing: -0.03em;
     }
-    .hero p { color: var(--muted); font-size: 1rem; max-width: 48ch; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 48ch; }
 
     /* Controls: Search + Filters */
     .controls {
@@ -72,33 +72,29 @@
       border-bottom: 1px solid var(--line);
       margin-bottom: 2.4rem;
     }
-    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filters { display: flex; gap: 0.48rem; flex-wrap: wrap; }
     .f-btn {
       font-family: "JetBrains Mono", monospace; font-size: 0.68rem;
-      text-transform: uppercase; letter-spacing: 0.11em;
+      text-transform: uppercase; letter-spacing: 0.1em;
       background: var(--surface); color: var(--muted);
       border: 1px solid var(--line); border-radius: 999px;
-      padding: 0.48rem 0.95rem; cursor: pointer;
+      padding: 0.48rem 0.92rem; cursor: pointer;
       transition: all 0.2s;
     }
     .f-btn.active, .f-btn:hover {
       background: var(--burgundy); color: #fff; border-color: var(--burgundy);
     }
-    .search-box {
-      display: flex; align-items: center; gap: 0.75rem;
-    }
+    .search-box { display: flex; align-items: center; gap: 0.75rem; }
     .search-box input {
       background: var(--surface); border: 1px solid var(--line); color: var(--text);
       border-radius: 999px; padding: 0.52rem 1rem; width: 240px;
-      font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+      font-family: "JetBrains Mono", "IBM Plex Sans Arabic", monospace; font-size: 0.74rem;
       outline: none; transition: border-color 0.2s;
     }
     .search-box input:focus { border-color: var(--burgundy); }
-    .count-label {
-      font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--muted);
-    }
+    .count-label { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--muted); }
 
-    /* 40-card Gallery Grid */
+    /* 50-card Gallery Grid */
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
       gap: 1.4rem;
@@ -127,15 +123,14 @@
       font-family: "JetBrains Mono", monospace; font-size: 0.64rem;
       letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .prev-title {
-      font-size: 1.75rem; line-height: 1; letter-spacing: -0.02em; font-weight: 700;
-    }
+    .prev-title { font-size: 1.72rem; line-height: 1.05; letter-spacing: -0.02em; font-weight: 700; }
     .swatches { display: flex; gap: 5px; }
     .sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.35); }
 
     .body { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
-    .body h2 { font-family: "Syne", sans-serif; font-size: 1.15rem; font-weight: 700; }
+    .body h2 { font-family: "Syne", "IBM Plex Sans Arabic", sans-serif; font-size: 1.12rem; font-weight: 700; }
     .body p { font-size: 0.85rem; color: var(--muted); }
+    .body p.ar { direction: rtl; text-align: right; font-family: "IBM Plex Sans Arabic", sans-serif; }
     .card-foot {
       margin-top: auto; padding-top: 0.85rem;
       display: flex; justify-content: space-between; align-items: center;
@@ -162,8 +157,11 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="#" class="brand">SIGNAL <span>· 40 EDITIONS</span></a>
+      <a href="#" class="brand">SIGNAL <span>· 50 EDITIONS</span></a>
       <div class="orig-links">
+        <a href="./catalog.json">catalog.json</a>
+        <a href="../llms.txt">llms.txt</a>
+        <a href="../AGENTS.md">AGENTS.md</a>
         <a href="../index.html">Original (NL)</a>
         <a href="../en/index.html">Original (EN)</a>
       </div>
@@ -171,18 +169,19 @@
 
     <section class="hero">
       <div>
-        <span class="eyebrow">Creative Collection · Branch creative-collection-10</span>
-        <h1>Forty distinct worlds, inspired by Signal.</h1>
+        <span class="eyebrow">Creative Collection · 40 EN LTR + 10 Arabic RTL</span>
+        <h1>Fifty distinct worlds, inspired by Signal.</h1>
       </div>
       <p>
-        Every edition is a complete, standalone HTML/CSS/JS portfolio with its own architecture, typography pairing,
-        curated palette, procedural 3D/Canvas art, and interactive mechanics — zero build tools required.
+        Every edition is a complete, standalone HTML/CSS/JS portfolio — powered by a single machine-readable
+        <code>catalog.json</code> index for humans, coding agents, and LLMs.
       </p>
     </section>
 
     <div class="controls">
       <div class="filters" role="tablist" aria-label="Filter editions">
-        <button class="f-btn active" data-filter="all" type="button">All (40)</button>
+        <button class="f-btn active" data-filter="all" type="button">All (50)</button>
+        <button class="f-btn" data-filter="arabic" type="button">Arabic RTL (10)</button>
         <button class="f-btn" data-filter="3d" type="button">3D / WebGL</button>
         <button class="f-btn" data-filter="editorial" type="button">Editorial</button>
         <button class="f-btn" data-filter="lab" type="button">Interactive Lab</button>
@@ -190,97 +189,78 @@
         <button class="f-btn" data-filter="dark" type="button">Dark / Moody</button>
       </div>
       <div class="search-box">
-        <input type="search" id="search-input" placeholder="Search 40 editions..." aria-label="Search designs">
-        <span class="count-label" id="count-label">40 / 40</span>
+        <input type="search" id="search-input" placeholder="Search 50 editions / ابحث..." aria-label="Search designs">
+        <span class="count-label" id="count-label">50 / 50</span>
       </div>
     </div>
 
-    <main class="grid" id="gallery-grid"></main>
+    <main class="grid" id="gallery-grid" aria-live="polite"></main>
 
     <footer>
-      <span>SIGNAL CREATIVE COLLECTION · 40 STANDALONE EDITIONS</span>
+      <span>SIGNAL CREATIVE COLLECTION · 50 STANDALONE EDITIONS (40 EN + 10 AR RTL)</span>
       <span><a href="../index.html">&larr; Back to original Signal template</a></span>
     </footer>
   </div>
 
   <script>
-    const ITEMS = [
-      { id:"01-monolith", num:"01", name:"Monolith", cat:"Swiss Editorial", bg:"#f4f1ea", fg:"#121211", acc:"#c83e2b", sw:["#f4f1ea","#121211","#c83e2b"], font:"Georgia,serif", tags:"editorial light", tech:"Canvas 2D · Light/Dark", desc:"Asymmetric Swiss architectural monograph with sticky index rail, live dossier drawer, and topographic ink contours." },
-      { id:"02-meridian", num:"02", name:"Meridian", cat:"3D Cartography", bg:"#081018", fg:"#f1ece2", acc:"#cfa54f", sw:["#081018","#cfa54f","#f2ede4"], font:"Georgia,serif", tags:"3d dark", tech:"Three.js r170 · Light/Dark", desc:"Maritime navy & brass portfolio featuring a rotating Three.js 3D wireframe astrolabe globe and live coordinates HUD." },
-      { id:"03-kuro", num:"03", name:"Kuro 黒", cat:"Wabi-Sabi Ink", bg:"#ede8df", fg:"#1a1816", acc:"#b53724", sw:["#ede8df","#1a1816","#b53724"], font:"Georgia,serif", tags:"editorial light", tech:"Canvas 2D · Washi/Sumi", desc:"Japanese washi paper & sumi ink layout with vertical marginalia, hanko seal motif, and click-to-bloom ink ripples." },
-      { id:"04-phosphor", num:"04", name:"Phosphor", cat:"Oscilloscope Lab", bg:"#121311", fg:"#e8a035", acc:"#e8a035", sw:["#121311","#e8a035","#8f9486"], font:"'Syne',sans-serif", tags:"lab dark", tech:"Interactive DSP Scope", desc:"Braun-inspired hardware faceplate featuring a live dual-channel amber phosphor Lissajous oscilloscope with sliders." },
-      { id:"05-atelier", num:"05", name:"Atelier", cat:"Lookbook", bg:"#f6f2ec", fg:"#221a15", acc:"#2d4233", sw:["#f6f2ec","#2d4233","#221a15"], font:"Georgia,serif", tags:"editorial light", tech:"Generative Print Plates", desc:"High-fashion magazine cover & staggered lookbook in limestone and forest olive with procedurally drawn editorial plates." },
-      { id:"06-kinetic", num:"06", name:"Kinetic", cat:"3D Fluid Metal", bg:"#090a0c", fg:"#e6eaef", acc:"#d46a38", sw:["#090a0c","#e6eaef","#d46a38"], font:"'Syne',sans-serif", tags:"3d dark", tech:"Three.js PBR · WebGL", desc:"Obsidian & molten copper showcase powered by a sculptural Three.js PBR metallic torus-knot and frosted case sheets." },
-      { id:"07-solstice", num:"07", name:"Solstice", cat:"Solar Terracotta", bg:"#f3e7d7", fg:"#2b1d14", acc:"#b84a27", sw:["#f3e7d7","#b84a27","#2b1d14"], font:"Georgia,serif", tags:"lab light", tech:"4-Phase Solar Dial", desc:"Sun-baked desert terracotta & arched frames with an interactive Dawn-to-Dusk solar dial shifting page lighting." },
-      { id:"08-bauhaus", num:"08", name:"Bauhaus 26", cat:"Constructivist", bg:"#f5f2e8", fg:"#141413", acc:"#1a468c", sw:["#1a468c","#d13426","#d99b1e"], font:"'Syne',sans-serif", tags:"lab light", tech:"Interactive Geometry", desc:"Bold constructivist poster grid with 2px ink hairlines, primary color blocks, and a click-to-recompose physics canvas." },
-      { id:"09-botanica", num:"09", name:"Botanica", cat:"Field Journal", bg:"#101d17", fg:"#f1ece0", acc:"#c5a35e", sw:["#101d17","#5c8a62","#c5a35e"], font:"Georgia,serif", tags:"editorial dark", tech:"Phyllotaxis · Spruce/Cream", desc:"Naturalist field journal in spruce & brass with a procedural golden-angle phyllotaxis specimen that grows on demand." },
-      { id:"10-nocturne", num:"10", name:"Nocturne", cat:"35mm Cinema", bg:"#0a0a09", fg:"#e6e2da", acc:"#d9822b", sw:["#0a0a09","#d9822b","#e6e2da"], font:"Georgia,serif", tags:"editorial dark", tech:"SMPTE HUD · Cinema Reel", desc:"2.39:1 widescreen letterbox director's reel with a live scrolling SMPTE timecode HUD and interactive scene monitor." },
-      { id:"11-vellum", num:"11", name:"Vellum", cat:"Manuscript", bg:"#f7f3e8", fg:"#241c15", acc:"#9e2a2b", sw:["#f7f3e8","#9e2a2b","#b08a3e"], font:"Georgia,serif", tags:"editorial light", tech:"Gold-Leaf Canvas · Candle", desc:"Illuminated editorial manuscript with classical drop caps, interactive marginalia drawer, and candlelight dark mode." },
-      { id:"12-nordic-ice", num:"12", name:"Fjord", cat:"Glacial Minimal", bg:"#f1f5f7", fg:"#132028", acc:"#3b6e8c", sw:["#f1f5f7","#3b6e8c","#132028"], font:"'Instrument Sans',sans-serif", tags:"editorial light", tech:"Ice Refraction Canvas", desc:"Ultra-airy Scandinavian minimalism with asymmetric whitespace, metric/imperial elevation toggle, and ice ribbons." },
-      { id:"13-verdigris", num:"13", name:"Verdigris", cat:"Copper Foundry", bg:"#0f1816", fg:"#e8ebe9", acc:"#4fa38e", sw:["#0f1816","#4fa38e","#c87544"], font:"'Syne',sans-serif", tags:"3d dark", tech:"Three.js PBR Copper", desc:"Oxidized copper & patina foundry catalog with stamped serial plates and a rotating Three.js metallic icosahedron." },
-      { id:"14-carbon-gt", num:"14", name:"Carbon GT", cat:"Motorsport Aero", bg:"#0d0e10", fg:"#e4e7ec", acc:"#dc2626", sw:["#0d0e10","#dc2626","#eab308"], font:"'Syne',sans-serif", tags:"lab dark", tech:"Wind-Tunnel Streamlines", desc:"Motorsport telemetry & precision aero portfolio featuring interactive CFD airflow streamlines bending around the cursor." },
-      { id:"15-kyoto-bamboo", num:"15", name:"Take 竹", cat:"Woodblock Scroll", bg:"#eff0e6", fg:"#1a241b", acc:"#4c6b48", sw:["#eff0e6","#4c6b48","#a87b3e"], font:"Georgia,serif", tags:"editorial light", tech:"Wind-Reactive Bamboo", desc:"Japanese woodblock print proportions in matcha-cream & forest ink with bamboo stalks swaying to pointer wind." },
-      { id:"16-cobalt-press", num:"16", name:"Cobalt Press", cat:"Risograph Zine", bg:"#faf6ee", fg:"#1c1c1e", acc:"#1b45b5", sw:["#faf6ee","#1b45b5","#e85234"], font:"'Syne',sans-serif", tags:"lab light", tech:"Riso Misregistration", desc:"Two-color cobalt & coral risograph zine with a live misregistration plate-shift slider and halftone dot-wave canvas." },
-      { id:"17-alchemist", num:"17", name:"Alchemist", cat:"Celestial Brass", bg:"#0c0c0e", fg:"#ede7d9", acc:"#c9a653", sw:["#0c0c0e","#c9a653","#8c4a32"], font:"Georgia,serif", tags:"lab dark", tech:"Celestial Orrery Canvas", desc:"Esoteric brass & celestial mechanics almanac with engraved hairlines and a rotating Ptolemaic epicycle orrery." },
-      { id:"18-terrazzo", num:"18", name:"Terrazzo", cat:"Mediterranean", bg:"#f4efe8", fg:"#231f1c", acc:"#c75b39", sw:["#f4efe8","#c75b39","#637a65"], font:"Georgia,serif", tags:"editorial light", tech:"Procedural Stone Chips", desc:"Mediterranean architectural moodboard with tactile travertine slabs, swatch selector, and procedural terrazzo generator." },
-      { id:"19-monochrome-ink", num:"19", name:"Chrome 00", cat:"Swiss Photo-Essay", bg:"#ffffff", fg:"#0a0a0a", acc:"#e11d48", sw:["#ffffff","#0a0a0a","#e11d48"], font:"'Syne',sans-serif", tags:"editorial light", tech:"Kinetic Moiré Canvas", desc:"Brutal pure black-and-white typographic contrast with giant index numbers and kinetic moiré interference circles." },
-      { id:"20-sonar", num:"20", name:"Sonar", cat:"Deep-Sea Lab", bg:"#061014", fg:"#d8f3ee", acc:"#45c4b0", sw:["#061014","#45c4b0","#5d8084"], font:"'Syne',sans-serif", tags:"lab dark", tech:"Radial Sonar Sweep", desc:"Abyssal hydrography & acoustic instrument panel with live rotating radial sonar sweep and click-to-ping depth rings." },
-      { id:"21-papercut", num:"21", name:"Origami", cat:"Tactile Paper 3D", bg:"#f5f3ef", fg:"#22201e", acc:"#d95436", sw:["#f5f3ef","#d95436","#3b5978"], font:"Georgia,serif", tags:"3d light", tech:"Three.js Low-Poly Paper", desc:"Layered folded-corner paper cards, tactile drop shadows, and a floating Three.js faceted origami sculpture." },
-      { id:"22-espresso", num:"22", name:"Roastery", cat:"Heritage Craft", bg:"#16110e", fg:"#e8dccb", acc:"#c68b59", sw:["#16110e","#c68b59","#e8dccb"], font:"Georgia,serif", tags:"editorial dark", tech:"Aroma Ribbon Canvas", desc:"Dark roasted espresso & crema heritage portfolio with tasting-note project cards and gentle rising steam ribbons." },
-      { id:"23-teletext", num:"23", name:"Teletext 84", cat:"Broadcast Archive", bg:"#101214", fg:"#f2f0e6", acc:"#f0c419", sw:["#101214","#f0c419","#38bdf8"], font:"'JetBrains Mono',monospace", tags:"lab dark", tech:"P100–P400 Page Switcher", desc:"Modernized European Ceefax/Teletext broadcast interface with live UTC clock and interactive page-number navigation." },
-      { id:"24-amber-vinyl", num:"24", name:"Groove 33", cat:"Analog Hi-Fi", bg:"#14110f", fg:"#f2eadc", acc:"#d97724", sw:["#14110f","#d97724","#586b52"], font:"'Syne',sans-serif", tags:"lab dark", tech:"Spinning 33/45 RPM Vinyl", desc:"Analog record-label portfolio with a live spinning Canvas 2D vinyl turntable (Play/Pause & 33/45 RPM) and liner notes." },
-      { id:"25-blueprint", num:"25", name:"Cyanotype", cat:"Sun-Print Draft", bg:"#0d2b52", fg:"#f4f7fb", acc:"#8cb4e0", sw:["#0d2b52","#8cb4e0","#f4f7fb"], font:"'Syne',sans-serif", tags:"editorial dark", tech:"Architectural Compass", desc:"Prussian blue 19th-century cyanotype blueprint sheet with white technical callouts, title block, and drafting curves." },
-      { id:"26-saffron", num:"26", name:"Saffron", cat:"Geometric Modern", bg:"#f8f4ec", fg:"#1c1816", acc:"#c98a1c", sw:["#f8f4ec","#c98a1c","#165359"], font:"Georgia,serif", tags:"editorial light", tech:"8-Fold Rosette Canvas", desc:"Contemporary alabaster, saffron gold & deep teal modernism with a scroll-reactive procedural 8-fold geometric rosette." },
-      { id:"27-mercury", num:"27", name:"Mercury", cat:"Liquid Chrome 3D", bg:"#eceef2", fg:"#111317", acc:"#2563eb", sw:["#eceef2","#2563eb","#111317"], font:"'Syne',sans-serif", tags:"3d light", tech:"Three.js Studio Chrome", desc:"Bright industrial silver-mist minimalism with precision spec tables and a glossy Three.js liquid-chrome icosahedron." },
-      { id:"28-forest-cabin", num:"28", name:"Timber", cat:"Nordic Woodcraft", bg:"#efeae0", fg:"#241c17", acc:"#2c4a37", sw:["#efeae0","#2c4a37","#8c5a32"], font:"Georgia,serif", tags:"editorial light", tech:"Procedural Tree Rings", desc:"Craftsman's woodworking catalog in raw linen & pine green with joinery-numbered cards and organic wood-grain rings." },
-      { id:"29-pendulum", num:"29", name:"Pendulum", cat:"Swiss Horology", bg:"#111214", fg:"#f3f0ea", acc:"#d6c3a5", sw:["#111214","#d6c3a5","#4f7cac"], font:"Georgia,serif", tags:"lab dark", tech:"Live Mechanical Watch", desc:"Anthracite & champagne horology showcase with caliber spec tables and a real-time ticking watch escapement canvas." },
-      { id:"30-prism-paper", num:"30", name:"Spectrum", cat:"Optical Physics", bg:"#fafafa", fg:"#141416", acc:"#d9383a", sw:["#fafafa","#d9383a","#1d8a8a"], font:"'Syne',sans-serif", tags:"lab light", tech:"Interactive Light Prism", desc:"Museum of optics aesthetic featuring an interactive triangular prism refracting spectral light rays with cursor movement." },
-      { id:"31-brutalist-concrete", num:"31", name:"Beton", cat:"Urban Brutalism", bg:"#d4d2cc", fg:"#171717", acc:"#e65100", sw:["#d4d2cc","#171717","#e65100"], font:"'Syne',sans-serif", tags:"editorial light", tech:"Slab-Stack Selector", desc:"Monumental cast-concrete slabs, heavy horizontal beams, safety-orange accents, and an interactive spec-sheet stack." },
-      { id:"32-cinnabar", num:"32", name:"Cinnabar", cat:"Lacquer Gallery", bg:"#100b0b", fg:"#f2ebe1", acc:"#b82925", sw:["#100b0b","#b82925","#c9a050"], font:"Georgia,serif", tags:"editorial dark", tech:"Lacquer Arcs Canvas", desc:"Museum lacquer-box framing in obsidian, cinnabar red, and antique gold with slow-drifting lacquered geometric arcs." },
-      { id:"33-typewriter", num:"33", name:"Folio 68", cat:"Literary Desk", bg:"#f3efe6", fg:"#1d1b18", acc:"#b92b27", sw:["#f3efe6","#1d1b18","#b92b27"], font:"'JetBrains Mono',monospace", tags:"editorial light", tech:"Editor's Red-Pen Mode", desc:"Investigative journalism & literary desk layout with an interactive Editor's Red Pen toggle revealing margin craft notes." },
-      { id:"34-aurora-borealis", num:"34", name:"Polar", cat:"Atmospheric Lab", bg:"#070f14", fg:"#e2f1f5", acc:"#34d399", sw:["#070f14","#34d399","#5eead4"], font:"'Syne',sans-serif", tags:"lab dark", tech:"Aurora Curtain Canvas", desc:"High-latitude polar observatory with expedition logbook, station telemetry, and cursor-reactive aurora light curtains." },
-      { id:"35-ceramic", num:"35", name:"Kiln", cat:"Tactile Pottery", bg:"#f5f2ed", fg:"#262320", acc:"#2a4d7a", sw:["#f5f2ed","#d8cec0","#2a4d7a"], font:"Georgia,serif", tags:"lab light", tech:"4-Glaze Vessel Switcher", desc:"Minimalist stoneware gallery plinth with 1260°C firing specs and a live Glaze Swatch switcher (Porcelain/Celadon/Cobalt/Iron)." },
-      { id:"36-flightdeck", num:"36", name:"Avionics", cat:"Aerospace HUD", bg:"#0b0e11", fg:"#e2e8f0", acc:"#4ade80", sw:["#0b0e11","#4ade80","#f59e0b"], font:"'Syne',sans-serif", tags:"lab dark", tech:"Artificial Horizon HUD", desc:"Cockpit flight-deck instrumentation featuring a live pitch-and-roll artificial horizon driven by pointer attitude." },
-      { id:"37-marigold", num:"37", name:"Marigold", cat:"Sunlit Agency", bg:"#f2b705", fg:"#1a1612", acc:"#c4452b", sw:["#f2b705","#1a1612","#fbf7ee"], font:"'Syne',sans-serif", tags:"editorial light", tech:"Radiating Sun-Beam Canvas", desc:"High-energy sunlit creative studio poster in marigold yellow & espresso ink with kinetic radiating sun-beam lines." },
-      { id:"38-basalt", num:"38", name:"Basalt", cat:"Volcanic 3D Dark", bg:"#111112", fg:"#f0efec", acc:"#e0522b", sw:["#111112","#242426","#e0522b"], font:"'Syne',sans-serif", tags:"3d dark", tech:"Three.js Volcanic Stone", desc:"Sculptural dark volcanic stone architecture with a rotating Three.js low-poly dodecahedron lit by a moving ember light." },
-      { id:"39-archive-index", num:"39", name:"Index 99", cat:"Swiss Directory", bg:"#eff0ec", fg:"#111214", acc:"#1f6f4a", sw:["#eff0ec","#111214","#1f6f4a"], font:"'JetBrains Mono',monospace", tags:"lab light", tech:"Live Search & Sort Table", desc:"Pure typographic Swiss database directory featuring real-time search, column sorting, and expandable project rows." },
-      { id:"40-zenith", num:"40", name:"Zenith", cat:"Observatory 3D", bg:"#080a0f", fg:"#f4f2ec", acc:"#d4b475", sw:["#080a0f","#d4b475","#8e99ab"], font:"Georgia,serif", tags:"3d dark", tech:"Three.js Constellation", desc:"Grand finale celestial observatory with serene centered manifesto and a Three.js golden constellation dome & starfield." }
-    ];
-
     const grid = document.getElementById("gallery-grid");
     const countLabel = document.getElementById("count-label");
     const searchInput = document.getElementById("search-input");
     let activeFilter = "all";
 
-    grid.innerHTML = ITEMS.map((it) => `
-      <a class="card" href="./${it.id}/index.html" data-tags="${it.tags}" data-search="${(it.num + ' ' + it.name + ' ' + it.cat + ' ' + it.desc + ' ' + it.tech).toLowerCase()}">
-        <div class="preview" style="background:${it.bg};color:${it.fg};">
-          <div class="prev-top">
-            <span style="color:${it.acc}">${it.num} · ${it.cat}</span>
-            <div class="swatches">${it.sw.map((c) => `<span class="sw" style="background:${c}"></span>`).join("")}</div>
-          </div>
-          <div class="prev-title" style="font-family:${it.font};">${it.name}</div>
-        </div>
-        <div class="body">
-          <h2>${it.num} · ${it.name}</h2>
-          <p>${it.desc}</p>
-          <div class="card-foot"><span class="tech">${it.tech}</span><span class="launch">Open Design &rarr;</span></div>
-        </div>
-      </a>
-    `).join("");
+    function isLightHex(hex) {
+      const c = hex.replace("#", "");
+      const r = parseInt(c.slice(0, 2), 16);
+      const g = parseInt(c.slice(2, 4), 16);
+      const b = parseInt(c.slice(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 140;
+    }
+
+    fetch("./catalog.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const items = data.editions || [];
+        grid.innerHTML = items.map((it) => {
+          const bg = it.palette[0] || "#141214";
+          const fg = isLightHex(bg) ? "#161412" : "#f3eff2";
+          const acc = it.palette[1] || "#b83b62";
+          const isAr = it.dir === "rtl";
+          const title = isAr ? `${it.nameAr} · ${it.name}` : it.name;
+          const desc = isAr ? it.summaryAr : it.summaryEn;
+          const searchStr = [it.number, it.id, it.name, it.nameAr, it.category, it.engine, it.summaryEn, it.summaryAr, ...(it.tags || [])].join(" ").toLowerCase();
+          return `
+            <a class="card" href="./${it.id}/index.html" data-tags="${(it.tags || []).join(" ")}" data-search="${searchStr.replace(/"/g, "")}">
+              <div class="preview" style="background:${bg};color:${fg};">
+                <div class="prev-top">
+                  <span style="color:${acc}">${it.number} · ${it.category}</span>
+                  <div class="swatches">${it.palette.slice(0, 3).map((c) => `<span class="sw" style="background:${c}"></span>`).join("")}</div>
+                </div>
+                <div class="prev-title" style="direction:${it.dir};text-align:${isAr ? "right" : "left"};">${title}</div>
+              </div>
+              <div class="body">
+                <h2>${it.number} · ${title}</h2>
+                <p class="${isAr ? "ar" : ""}">${desc}</p>
+                <div class="card-foot"><span class="tech">${it.engine}${isAr ? " · RTL" : ""}</span><span class="launch">Open Design &rarr;</span></div>
+              </div>
+            </a>
+          `;
+        }).join("");
+        applyFilters();
+      });
 
     function applyFilters() {
       const q = searchInput.value.trim().toLowerCase();
       let shown = 0;
-      document.querySelectorAll("#gallery-grid .card").forEach((c) => {
-        const tags = c.dataset.tags.split(" ");
+      const cards = document.querySelectorAll("#gallery-grid .card");
+      cards.forEach((c) => {
+        const tags = (c.dataset.tags || "").split(" ");
         const matchTag = activeFilter === "all" || tags.includes(activeFilter);
         const matchQ = !q || c.dataset.search.includes(q);
         const vis = matchTag && matchQ;
         c.hidden = !vis;
         if (vis) shown++;
       });
-      countLabel.textContent = `${shown} / 40`;
+      countLabel.textContent = `${shown} / ${cards.length || 50}`;
     }
 
     document.querySelectorAll(".f-btn").forEach((btn) => {

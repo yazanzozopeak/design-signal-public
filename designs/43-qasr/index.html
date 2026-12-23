@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="43-qasr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قصر — استوديو عمارة أندلسية ومشربيات معاصرة · غرناطة / الرباط</title>
+  <meta name="description" content="استوديو قصر للعمارة المعاصرة بين غرناطة والرباط: تصميم المباني الثقافية، الأفنية المائية، والمشربيات المناخية المستلهمة من الهندسة الأندلسية.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ece1;
+      --surface: #e9dfd0;
+      --surface-bright: #faf6ef;
+      --ink: #241c16;
+      --ink-soft: #5c4e43;
+      --ink-muted: #7e6e60;
+      --terracotta: #b84a2a;
+      --cobalt: #1c4866;
+      --rule: rgba(36, 28, 22, 0.16);
+      --rule-strong: rgba(36, 28, 22, 0.34);
+      --font-serif: "Amiri", Georgia, serif;
+      --font-sans: "Tajawal", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.8;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    .arch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule-strong);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-ar {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .brand-tag {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      border-right: 1px solid var(--rule-strong);
+      padding-right: 14px;
+    }
+
+    .arch-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .arch-nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .arch-nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .sun-telemetry {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cobalt);
+      background: var(--surface-bright);
+      border: 1px solid var(--rule);
+      padding: 6px 12px;
+      direction: ltr;
+    }
+
+    /* Hero with Procedural Mashrabiya Arch */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 48px;
+      padding: 58px 0 64px;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cobalt);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.7rem, 5.2vw, 4.5rem);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--terracotta);
+    }
+
+    .hero-copy {
+      font-size: 1.12rem;
+      color: var(--ink-soft);
+      max-width: 44ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-terracotta {
+      padding: 12px 24px;
+      background: var(--terracotta);
+      color: #faf6ef;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid var(--terracotta);
+      transition: background-color 0.25s ease;
+    }
+
+    .btn-terracotta:hover {
+      background: #983a1f;
+    }
+
+    .btn-cobalt-outline {
+      padding: 12px 24px;
+      background: transparent;
+      color: var(--cobalt);
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid var(--cobalt);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-cobalt-outline:hover {
+      background: var(--cobalt);
+      color: #faf6ef;
+    }
+
+    /* Arched Mashrabiya Interactive Light Chamber */
+    .mashrabiya-frame {
+      position: relative;
+      background: #241c16;
+      border: 1px solid var(--rule-strong);
+      border-radius: 260px 260px 10px 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.7;
+      box-shadow: 0 24px 60px rgba(36, 28, 22, 0.16);
+    }
+
+    #mashrabiya-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mashrabiya-caption {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      left: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: rgba(36, 28, 22, 0.78);
+      color: #f3ece1;
+      font-size: 0.8rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .mashrabiya-caption .mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #e4b496;
+      direction: ltr;
+    }
+
+    /* Section Head */
+    .section-block {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 38px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* Filter Pills for Dossiers */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface-bright);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn.is-active,
+    .filter-btn:hover {
+      background: var(--cobalt);
+      color: #faf6ef;
+      border-color: var(--cobalt);
+    }
+
+    /* Arched Architectural Project Dossiers */
+    .dossiers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .dossier-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--rule);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: start;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .dossier-card:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-3px);
+    }
+
+    .dossier-card.is-hidden {
+      display: none;
+    }
+
+    .arch-thumb {
+      width: 150px;
+      height: 210px;
+      border-radius: 90px 90px 4px 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      color: #faf6ef;
+    }
+
+    .arch-thumb.terracotta {
+      background: linear-gradient(160deg, #c65d3b 0%, #7d2e17 100%);
+    }
+
+    .arch-thumb.cobalt {
+      background: linear-gradient(160deg, #275e84 0%, #112d42 100%);
+    }
+
+    .arch-thumb.cedar {
+      background: linear-gradient(160deg, #523d2e 0%, #241c16 100%);
+    }
+
+    .arch-thumb.sand {
+      background: linear-gradient(160deg, #a67c52 0%, #5c3f24 100%);
+    }
+
+    .arch-thumb svg {
+      position: absolute;
+      inset: 14px;
+      width: calc(100% - 28px);
+      height: calc(100% - 28px);
+      opacity: 0.26;
+      stroke: #faf6ef;
+      fill: none;
+    }
+
+    .arch-thumb-code {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      direction: ltr;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--cobalt);
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .dossier-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .dossier-info p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .dossier-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.82rem;
+    }
+
+    .dossier-specs span {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+    }
+
+    .dossier-specs strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Three Principles */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .principle-box {
+      background: var(--surface);
+      padding: 30px 26px;
+      border-top: 3px solid var(--terracotta);
+    }
+
+    .principle-box:nth-child(2) {
+      border-top-color: var(--cobalt);
+    }
+
+    .principle-box:nth-child(3) {
+      border-top-color: var(--ink);
+    }
+
+    .principle-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      display: block;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .principle-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .principle-box p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    /* Practice / Studio */
+    .practice-split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .practice-lead {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+
+    .awards-list {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .award-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .award-item strong {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .award-item span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--terracotta);
+      direction: ltr;
+    }
+
+    /* Footer */
+    .arch-footer {
+      padding: 60px 0 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .arch-footer h2 {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+    }
+
+    .arch-footer p {
+      color: var(--ink-soft);
+      max-width: 44ch;
+    }
+
+    .office-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .office-card {
+      background: var(--surface-bright);
+      border: 1px solid var(--rule);
+      padding: 20px;
+    }
+
+    .office-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .office-card p {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .office-card a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cobalt);
+      text-decoration: none;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .footer-bottom {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .dossiers-grid,
+      .principles-grid,
+      .practice-split,
+      .arch-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-card {
+        grid-template-columns: 1fr;
+      }
+
+      .arch-thumb {
+        width: 100%;
+        height: 170px;
+        border-radius: 120px 120px 4px 4px;
+      }
+
+      .office-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="arch-header">
+      <a href="#top" class="brand">
+        <span class="brand-ar">قصر</span>
+        <span class="brand-tag">استوديو عمارة · غرناطة / الرباط</span>
+      </a>
+      <nav class="arch-nav" aria-label="التنقل الرئيسي">
+        <a href="#dossiers">ملفات المشاريع</a>
+        <a href="#principles">المبادئ المعمارية</a>
+        <a href="#studio">عن الاستوديو</a>
+        <a href="#contact">المكاتب</a>
+        <span class="sun-telemetry" id="sun-telemetry" aria-live="polite">SOLAR 37.1°N · AZ 142°</span>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="واجهة استوديو قصر">
+        <div>
+          <span class="hero-eyebrow">QASR ARCHITECTS · GRANADA / RABAT · EST. 2018</span>
+          <h1>عمارةٌ تنحت <em>الضوءَ</em> كما تنحت الحجر</h1>
+          <p class="hero-copy">
+            استوديو قصر مكتبٌ معماري يعمل بين ضفتي المتوسط في غرناطة والرباط. نعيد قراءة الفناء الأندلسي والمشربية الخشبية كحلول مناخية معاصرة تمنح المباني الثقافية والسكنية سكينةً وظلاً متجدداً على مدار النهار.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#dossiers" class="btn-terracotta">استعراض ملفات المشاريع</a>
+            <a href="#contact" class="btn-cobalt-outline">طلب استشارة معمارية</a>
+          </div>
+        </div>
+
+        <figure class="mashrabiya-frame">
+          <canvas id="mashrabiya-canvas" aria-label="مشربية هندسية أندلسية تفاعلية تُسقط ظلالاً وضوء شمس متحركاً مع حركة المؤشر"></canvas>
+          <figcaption class="mashrabiya-caption">
+            <span>حرّك المؤشر لتغيير زاوية الشمس عبر المشربية</span>
+            <span class="mono" id="shadow-vector">OFFSET +12, +08</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="dossiers" class="section-block" aria-labelledby="dossiers-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-code">01 / ARCHITECTURAL DOSSIERS</span>
+            <h2 id="dossiers-heading">ملفات المشاريع المعمارية</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="تصفية المشاريع حسب التصنيف">
+            <button type="button" class="filter-btn is-active" data-filter="all">الكل (٤)</button>
+            <button type="button" class="filter-btn" data-filter="cultural">ثقافي</button>
+            <button type="button" class="filter-btn" data-filter="residential">سكني</button>
+          </div>
+        </div>
+
+        <div class="dossiers-grid">
+          <article class="dossier-card" data-category="cultural">
+            <div class="arch-thumb terracotta">
+              <svg viewBox="0 0 120 160" aria-hidden="true">
+                <path d="M20 150 V60 A40 40 0 0 1 100 60 V150"/>
+                <polygon points="60,28 74,56 60,84 46,56"/>
+              </svg>
+              <span class="arch-thumb-code">GRX-01 / 2025</span>
+            </div>
+            <div class="dossier-info">
+              <div class="dossier-meta">GRANADA · 37.1773° N</div>
+              <h3>رواق النور ومتحف الخزف الأندلسي</h3>
+              <p>
+                متحف معاصر على سفح البيازين، تحيط بواجهته الجنوبية مشربية من الطين المشوي بعمق ٤٥ سم تخفف الحرارة صيفاً وترسم هندسةً ضوئية متبدلة على الجدران الجيرية.
+              </p>
+              <div class="dossier-specs">
+                <div><span>المساحة</span><strong>٣,٤٠٠ م²</strong></div>
+                <div><span>المواد</span><strong>طين غرناطة · خشب أرز</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card" data-category="residential">
+            <div class="arch-thumb cobalt">
+              <svg viewBox="0 0 120 160" aria-hidden="true">
+                <path d="M18 150 V55 A42 42 0 0 1 102 55 V150"/>
+                <circle cx="60" cy="64" r="22"/>
+              </svg>
+              <span class="arch-thumb-code">RBA-02 / 2024</span>
+            </div>
+            <div class="dossier-info">
+              <div class="dossier-meta">RABAT · 34.0209° N</div>
+              <h3>دار الأرز والفناء الصامت</h3>
+              <p>
+                منزل عائلي في حي حسان بالرباط يتمحور حول فناء مائي مركزي وحوض من الزليج الأزرق العميق، مع أروقة مظللة تتيح تهويةً طبيعية دون تكييف اصطناعي طوال الربيع والخريف.
+              </p>
+              <div class="dossier-specs">
+                <div><span>المساحة</span><strong>٧٨٠ م²</strong></div>
+                <div><span>المواد</span><strong>حجر سلا · زليج فاسي</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card" data-category="cultural">
+            <div class="arch-thumb cedar">
+              <svg viewBox="0 0 120 160" aria-hidden="true">
+                <path d="M22 150 V58 A38 38 0 0 1 98 58 V150"/>
+                <rect x="40" y="42" width="40" height="40" transform="rotate(45 60 62)"/>
+              </svg>
+              <span class="arch-thumb-code">TNG-03 / 2024</span>
+            </div>
+            <div class="dossier-info">
+              <div class="dossier-meta">TANGIER · 35.7595° N</div>
+              <h3>مكتبة البوغاز المطلة على المضيق</h3>
+              <p>
+                قاعات قراءة متدرجة تطل عبر عقودٍ شاهقة نحو البحر، صُممت سقوفها بألواح أرز الأطلس المثقبة هندسياً لامتصاص الصدى وتوزيع الضوء الشمالي الهادئ على طاولات الباحثين.
+              </p>
+              <div class="dossier-specs">
+                <div><span>المساحة</span><strong>٥,٢٠٠ م²</strong></div>
+                <div><span>المواد</span><strong>أرز الأطلس · جصّ تقليدي</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dossier-card" data-category="residential">
+            <div class="arch-thumb sand">
+              <svg viewBox="0 0 120 160" aria-hidden="true">
+                <path d="M20 150 V58 A40 40 0 0 1 100 58 V150"/>
+                <line x1="60" y1="22" x2="60" y2="145"/>
+              </svg>
+              <span class="arch-thumb-code">SVQ-04 / 2023</span>
+            </div>
+            <div class="dossier-info">
+              <div class="dossier-meta">SEVILLE · 37.3891° N</div>
+              <h3>رياض البساتين السكني</h3>
+              <p>
+                إعادة تأهيل قصر صغير من القرن الثامن عشر بتدخل معماري هادئ يجمع بين العقود الحجرية الأصلية ومشربيات معدنية مخرّمة تحفظ الخصوصية وتُنعش الحدائق الداخلية.
+              </p>
+              <div class="dossier-specs">
+                <div><span>المساحة</span><strong>١,١٥٠ م²</strong></div>
+                <div><span>المواد</span><strong>حجر رملي · نحاس مؤكسد</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="principles" class="section-block" aria-labelledby="principles-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-code">02 / METHODOLOGY</span>
+            <h2 id="principles-heading">ثلاثية العمارة في استوديو قصر</h2>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-box">
+            <span class="principle-num">01 · LIGHT & SHADOW</span>
+            <h3>المشربية كآلة مناخية</h3>
+            <p>
+              لا نعامل الزخرفة الهندسية كقشرة خارجية، بل كفلتر ضوئي وهوائي مدروس هندسياً يوازن بين سطوع الشمس المتوسطية وحاجة الفضاء الداخلي إلى السكون البصري.
+            </p>
+          </article>
+          <article class="principle-box">
+            <span class="principle-num">02 · COURTYARD</span>
+            <h3>الفناء قلبُ المبنى</h3>
+            <p>
+              يجمع الفناء الداخلي بين العزلة والانفتاح على السماء؛ ومع حضور خيط ماءٍ هادئ، يتحول إلى منظم حراري وصوتي يربط أجنحة المبنى بسلاسة.
+            </p>
+          </article>
+          <article class="principle-box">
+            <span class="principle-num">03 · CRAFT</span>
+            <h3>حرفية المواد المحلية</h3>
+            <p>
+              نتعاون مباشرة مع معلمي الزليج الفاسي ونحاتي الحجر الرملي ونجاري الأرز، لنمزج دقة النمذجة الهندسية الحديثة بحرارة اليد الصانعة.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="studio" class="section-block" aria-labelledby="studio-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-code">03 / PRACTICE & RECOGNITION</span>
+            <h2 id="studio-heading">عن الاستوديو والجوائز</h2>
+          </div>
+        </div>
+
+        <div class="practice-split">
+          <p class="practice-lead">
+            تأسس استوديو قصر عام ٢٠١٨ على يد المعماريَّين نادية الإدريسي ويوسف الزهراني. يضم الفريق اليوم اثني عشر معمارياً ومهندس مناخ وباحثاً في التراث الهندسي الأندلسي والمغربي.
+          </p>
+
+          <div class="awards-list">
+            <div class="award-item">
+              <strong>القائمة القصيرة — جائزة العمارة المتوسطية المعاصرة</strong>
+              <span>2025</span>
+            </div>
+            <div class="award-item">
+              <strong>جائزة التميز في العمارة المستدامة — الرباط</strong>
+              <span>2024</span>
+            </div>
+            <div class="award-item">
+              <strong>مشاركة رسمية — بينالي البندقية للعمارة (جناح الضوء)</strong>
+              <span>2023</span>
+            </div>
+            <div class="award-item">
+              <strong>تنويه خاص — جائزة تميّز للعمارة العربية</strong>
+              <span>2022</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" class="arch-footer">
+        <div>
+          <h2>مكاتب استوديو قصر</h2>
+          <p>
+            نعمل على مشاريع المتاحف، المراكز الثقافية، والعمارة السكنية الخاصة في المغرب، إسبانيا، وحوض البحر المتوسط.
+          </p>
+        </div>
+        <div class="office-grid">
+          <div class="office-card">
+            <h3>مكتب غرناطة</h3>
+            <p>حي البيازين، ساحة القديس نيقولا ١٤، غرناطة</p>
+            <a href="mailto:granada@qasr-arch.com">granada@qasr-arch.com</a>
+          </div>
+          <div class="office-card">
+            <h3>مكتب الرباط</h3>
+            <p>شارع علال بن عبد الله ٢٨، حسان، الرباط</p>
+            <a href="mailto:rabat@qasr-arch.com">rabat@qasr-arch.com</a>
+          </div>
+        </div>
+      </footer>
+
+      <div class="footer-bottom">
+        <span>© ٢٠٢٦ استوديو قصر للعمارة — غرناطة / الرباط</span>
+        <span style="font-family: var(--font-mono); direction: ltr;">37.17°N · 34.02°N</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // 1. Dossier category filter
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".dossier-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+
+      // 2. Canvas 2D Procedural Mashrabiya Geometric Lattice with Moving Sunlight & Shadows
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("mashrabiya-canvas");
+      const ctx = canvas.getContext("2d");
+      const sunTelemetry = document.getElementById("sun-telemetry");
+      const shadowVector = document.getElementById("shadow-vector");
+
+      let width = 0;
+      let height = 0;
+      let targetX = 0.62;
+      let targetY = 0.34;
+      let curX = 0.62;
+      let curY = 0.34;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        targetX = Math.max(0.05, Math.min(0.95, e.clientX / Math.max(window.innerWidth, 1)));
+        targetY = Math.max(0.05, Math.min(0.95, e.clientY / Math.max(window.innerHeight, 1)));
+        const az = Math.round(95 + targetX * 130);
+        const alt = (18 + (1 - targetY) * 48).toFixed(1);
+        sunTelemetry.textContent = `SOLAR ${alt}°ALT · AZ ${az}°`;
+      }, { passive: true });
+
+      // Draw an 8-pointed Andalusian star (Rub el Hizb) cell
+      function drawStarCell(cx, cy, r) {
+        ctx.beginPath();
+        const s = r * 0.68;
+        // First square
+        ctx.rect(cx - s, cy - s, s * 2, s * 2);
+        // Rotated 45deg square
+        ctx.moveTo(cx, cy - r * 0.96);
+        ctx.lineTo(cx + r * 0.96, cy);
+        ctx.lineTo(cx, cy + r * 0.96);
+        ctx.lineTo(cx - r * 0.96, cy);
+        ctx.closePath();
+      }
+
+      function renderMashrabiya(t) {
+        if (!prefersReduced) {
+          curX += (targetX - curX) * 0.06;
+          curY += (targetY - curY) * 0.06;
+        }
+
+        // Shadow offset vector driven by pointer (sun position)
+        const dx = (0.5 - curX) * 46;
+        const dy = (0.5 - curY) * 46 + 10;
+
+        if (!prefersReduced) {
+          const sx = (dx >= 0 ? "+" : "") + Math.round(dx);
+          const sy = (dy >= 0 ? "+" : "") + Math.round(dy);
+          shadowVector.textContent = `SHADOW ${sx}, ${sy}`;
+        }
+
+        // Warm sunlit sandstone wall behind the Mashrabiya
+        const sunX = width * curX;
+        const sunY = height * curY;
+        const wallGrad = ctx.createRadialGradient(sunX, sunY, 18, width * 0.5, height * 0.5, Math.max(width, height) * 0.95);
+        wallGrad.addColorStop(0, "#fff2d6");
+        wallGrad.addColorStop(0.45, "#e6c394");
+        wallGrad.addColorStop(0.85, "#a66440");
+        wallGrad.addColorStop(1, "#3b2318");
+
+        ctx.fillStyle = wallGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const cell = Math.max(54, Math.min(76, width / 6.2));
+        const cols = Math.ceil(width / cell) + 2;
+        const rows = Math.ceil(height / cell) + 2;
+
+        // 1. Cast warm deep shadows onto the sandstone wall (shifted by sun vector)
+        ctx.save();
+        ctx.translate(dx, dy);
+        ctx.strokeStyle = "rgba(36, 24, 16, 0.42)";
+        ctx.lineWidth = 7.5;
+        ctx.lineJoin = "miter";
+
+        for (let r = -1; r < rows; r++) {
+          for (let c = -1; c < cols; c++) {
+            const cx = c * cell + (r % 2 === 0 ? 0 : cell * 0.5);
+            const cy = r * cell * 0.85;
+            drawStarCell(cx, cy, cell * 0.44);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // 2. Soft sunlit bloom through apertures
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        const beamGrad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, width * 0.65);
+        beamGrad.addColorStop(0, "rgba(255, 236, 188, 0.34)");
+        beamGrad.addColorStop(1, "rgba(255, 236, 188, 0)");
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+
+        // 3. Foreground carved cedar Mashrabiya lattice
+        ctx.save();
+        ctx.strokeStyle = "#241c16";
+        ctx.lineWidth = 6;
+        ctx.lineJoin = "miter";
+        for (let r = -1; r < rows; r++) {
+          for (let c = -1; c < cols; c++) {
+            const cx = c * cell + (r % 2 === 0 ? 0 : cell * 0.5);
+            const cy = r * cell * 0.85;
+            drawStarCell(cx, cy, cell * 0.44);
+            ctx.stroke();
+          }
+        }
+
+        // Fine terracotta/brass inlay accent on lattice intersections
+        ctx.strokeStyle = "rgba(184, 74, 42, 0.45)";
+        ctx.lineWidth = 1.2;
+        for (let r = -1; r < rows; r++) {
+          for (let c = -1; c < cols; c++) {
+            const cx = c * cell + (r % 2 === 0 ? 0 : cell * 0.5);
+            const cy = r * cell * 0.85;
+            ctx.beginPath();
+            ctx.arc(cx, cy, cell * 0.14, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // 4. Inner subtle vignette for arch depth
+        const vig = ctx.createRadialGradient(width * 0.5, height * 0.45, width * 0.25, width * 0.5, height * 0.5, width * 0.85);
+        vig.addColorStop(0, "rgba(36, 28, 22, 0)");
+        vig.addColorStop(1, "rgba(36, 28, 22, 0.52)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      resize();
+      window.addEventListener("resize", () => {
+        resize();
+        renderMashrabiya(0);
+      });
+
+      if (prefersReduced) {
+        renderMashrabiya(0);
+      } else {
+        function loop(t) {
+          renderMashrabiya(t);
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

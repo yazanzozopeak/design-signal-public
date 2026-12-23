@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="50-fajr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فجر — نديم الشامي | إخراج سينمائي وتصوير وثائقي عربي</title>
+  <meta name="description" content="أعمال المخرج والمصور الوثائقي نديم الشامي — سينما واقعية وتصوير شاعري بين عمّان وبيروت." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cinema: #0b0a09;
+      --cinema-elev: #141210;
+      --cinema-card: #110f0d;
+      --silver: #ebe6dc;
+      --stone: #918a80;
+      --stone-dim: #635d55;
+      --amber: #de8a35;
+      --amber-soft: rgba(222, 138, 53, 0.14);
+      --line: rgba(235, 230, 220, 0.12);
+      --line-strong: rgba(235, 230, 220, 0.24);
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-sans: 'Tajawal', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--cinema);
+      color: var(--silver);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cinema);
+      color: var(--silver);
+      line-height: 1.75;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bokeh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .page-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: embed;
+      font-size: 0.78rem;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Sticky Cinema HUD Header */
+    .cinema-hud {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 10, 9, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hud-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 70px;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--silver);
+      line-height: 1;
+    }
+
+    .brand-role {
+      font-size: 0.82rem;
+      color: var(--stone);
+      border-right: 1px solid var(--line-strong);
+      padding-right: 12px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--stone);
+    }
+
+    .nav a:hover {
+      color: var(--amber);
+    }
+
+    .smpte-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--cinema-elev);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      direction: ltr;
+      color: var(--silver);
+    }
+
+    .smpte-tag {
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    /* Hero & 2.39:1 Film Monitor */
+    .hero {
+      padding-block: clamp(44px, 6vw, 84px) clamp(48px, 6vw, 76px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: end;
+      margin-bottom: 38px;
+    }
+
+    .hero-kicker {
+      font-size: 0.88rem;
+      color: var(--amber);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.65rem);
+      font-weight: 700;
+      line-height: 1.14;
+      color: var(--silver);
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      color: var(--stone);
+      font-size: 1.04rem;
+      max-width: 58ch;
+    }
+
+    .reel-specs {
+      border-right: 1px solid var(--line-strong);
+      padding-right: 20px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--stone);
+    }
+
+    .reel-specs strong {
+      color: var(--silver);
+      font-weight: 500;
+    }
+
+    /* 2.39:1 Anamorphic Monitor */
+    .monitor-shell {
+      border: 1px solid var(--line-strong);
+      background: #070606;
+    }
+
+    .monitor-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.39 / 1;
+      overflow: hidden;
+      background: #070606;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #scene-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .monitor-overlay-top,
+    .monitor-overlay-bottom {
+      position: absolute;
+      inset-inline: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: rgba(235, 230, 220, 0.8);
+      direction: ltr;
+    }
+
+    .monitor-overlay-top {
+      top: 14px;
+    }
+
+    .monitor-overlay-bottom {
+      bottom: 14px;
+    }
+
+    .monitor-caption {
+      position: absolute;
+      bottom: 38px;
+      inset-inline: 24px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .monitor-caption p {
+      display: inline-block;
+      background: rgba(11, 10, 9, 0.72);
+      padding: 6px 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      color: var(--silver);
+      border: 1px solid rgba(235, 230, 220, 0.14);
+    }
+
+    .monitor-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      background: var(--cinema-elev);
+    }
+
+    .scene-btn {
+      appearance: none;
+      border: 0;
+      border-left: 1px solid var(--line);
+      background: transparent;
+      color: var(--stone);
+      text-align: right;
+      padding: 16px 18px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      display: grid;
+      gap: 4px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .scene-btn:last-child {
+      border-left: 0;
+    }
+
+    .scene-btn[aria-pressed="true"] {
+      background: var(--amber-soft);
+      color: var(--silver);
+      border-top: 2px solid var(--amber);
+    }
+
+    .scene-btn strong {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .scene-btn span {
+      font-size: 0.78rem;
+      color: var(--stone);
+    }
+
+    .monitor-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--cinema-card);
+      font-size: 0.86rem;
+    }
+
+    .director-note {
+      color: var(--stone);
+    }
+
+    .play-toggle {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--amber);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      cursor: pointer;
+    }
+
+    .play-toggle:hover {
+      background: var(--amber-soft);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(54px, 7vw, 92px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.3vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--stone);
+      max-width: 46ch;
+      font-size: 0.96rem;
+    }
+
+    /* Filmography List */
+    .film-list {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .film-row {
+      display: grid;
+      grid-template-columns: 78px 1.3fr 1fr 0.8fr;
+      gap: 24px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      transition: background-color 0.25s ease;
+    }
+
+    .film-row:hover {
+      background: rgba(235, 230, 220, 0.025);
+    }
+
+    .film-year {
+      font-family: var(--font-mono);
+      color: var(--amber);
+      font-size: 0.84rem;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .film-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--silver);
+      margin-bottom: 4px;
+    }
+
+    .film-logline {
+      font-size: 0.92rem;
+      color: var(--stone);
+    }
+
+    .film-tech {
+      font-size: 0.84rem;
+      color: var(--stone);
+    }
+
+    .film-festival {
+      font-size: 0.86rem;
+      color: var(--silver);
+      text-align: left;
+    }
+
+    /* Director Statement */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .bio-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+      line-height: 1.5;
+      color: var(--silver);
+      border-right: 3px solid var(--amber);
+      padding-right: 20px;
+      margin-bottom: 20px;
+    }
+
+    .bio-p {
+      color: var(--stone);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .festival-card {
+      border: 1px solid var(--line);
+      background: var(--cinema-card);
+      padding: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .festival-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .festival-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      border: 1px solid var(--line);
+      background: var(--cinema-card);
+      padding: 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      color: var(--stone);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--cinema);
+      color: var(--silver);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .btn-amber {
+      appearance: none;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #0b0a09;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      cursor: pointer;
+      justify-self: start;
+    }
+
+    .btn-amber:hover {
+      opacity: 0.9;
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      color: var(--amber);
+      min-height: 1.4em;
+    }
+
+    footer {
+      padding-block: 30px;
+      font-size: 0.84rem;
+      color: var(--stone-dim);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-head,
+      .bio-grid,
+      .contact-grid,
+      .film-row {
+        grid-template-columns: 1fr;
+      }
+
+      .film-festival {
+        text-align: right;
+      }
+
+      .monitor-controls {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+      .monitor-controls {
+        grid-template-columns: 1fr;
+      }
+      .monitor-viewport {
+        aspect-ratio: 16 / 9;
+      }
+      .brand-role {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-layer">
+    <header class="cinema-hud">
+      <div class="container hud-inner">
+        <a href="#top" class="brand">
+          <span class="brand-name">فجر</span>
+          <span class="brand-role">نديم الشامي · إخراج سينمائي وتصوير وثائقي</span>
+        </a>
+
+        <nav class="nav" aria-label="التنقل الرئيسي">
+          <a href="#reel">شاشة العرض</a>
+          <a href="#filmography">السجل السينمائي</a>
+          <a href="#statement">رؤية المخرج</a>
+          <a href="#contact">الإنتاج والتواصل</a>
+        </nav>
+
+        <div class="smpte-box" aria-label="عدّاد التوقيت السينمائي">
+          <span class="smpte-tag">TC 24FPS</span>
+          <span id="smpte-clock">00:00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section id="reel" class="hero">
+        <div class="container">
+          <div class="hero-head">
+            <div>
+              <p class="hero-kicker">إخراج سينمائي وتصوير وثائقي عربي · عمّان / بيروت</p>
+              <h1>نلتقط <em>الضوء الأول</em> قبل أن يروي المكان حكايته</h1>
+              <p class="hero-lead">
+                نديم الشامي، مخرج ومدير تصوير وثائقي يوثّق ذاكرة المدن العربية، الحرف المهددة بالنسيان، والتحولات الإنسانية الهادئة بعدسة سينمائية عريضة (2.39:1) وإيقاع بصري متأمل.
+              </p>
+            </div>
+            <div class="reel-specs">
+              <span>النسبة السينمائية: <strong class="mono">2.39:1 ANAMORPHIC</strong></span>
+              <span>التصوير الأساسي: <strong class="mono">ARRI ALEXA 35 / 35MM</strong></span>
+              <span>التمثيل الإنتاجي: <strong>عمّان · بيروت · أوروبا</strong></span>
+            </div>
+          </div>
+
+          <div class="monitor-shell" aria-label="شاشة عرض تفاعلية لأربعة مشاهد وثائقية">
+            <div class="monitor-viewport">
+              <canvas id="scene-canvas" aria-label="عرض سينمائي للمشهد المختار"></canvas>
+              <div class="monitor-overlay-top">
+                <span id="hud-scene-code">REEL 01 // SCENE 01</span>
+                <span id="hud-lens">40mm ANAMORPHIC · T2.0 · 24 FPS</span>
+              </div>
+              <div class="monitor-caption">
+                <p id="scene-subtitle">«في البادية، لا يبدأ النهار عند الشروق، بل حين يبرد الرمل تحت خطوات الرعاة.»</p>
+              </div>
+              <div class="monitor-overlay-bottom">
+                <span id="hud-loc">WADI RUM, JORDAN</span>
+                <span id="hud-frame">FRAME 0001</span>
+              </div>
+            </div>
+
+            <div class="monitor-controls" role="group" aria-label="اختيار المشهد في الشاشة السينمائية">
+              <button type="button" class="scene-btn" data-scene="0" aria-pressed="true">
+                <strong>01 · فجر البادية</strong>
+                <span>وثائقي طويل · وادي رم</span>
+              </button>
+              <button type="button" class="scene-btn" data-scene="1" aria-pressed="false">
+                <strong>02 · مرفأ الضباب</strong>
+                <span>فيلم قصير · صيدا وبيروت</span>
+              </button>
+              <button type="button" class="scene-btn" data-scene="2" aria-pressed="false">
+                <strong>03 · ذاكرة الحجر</strong>
+                <span>دراسة معمارية · السلط</span>
+              </button>
+              <button type="button" class="scene-btn" data-scene="3" aria-pressed="false">
+                <strong>04 · أصوات الوادي</strong>
+                <span>بورتريه موسيقي · البقاع</span>
+              </button>
+            </div>
+
+            <div class="monitor-meta-bar">
+              <span class="director-note" id="director-note">ملاحظة المخرج: صُوّر المشهد في الساعة الزرقاء دون إضاءة صناعية باستخدام عدسة أنامورفيك 40 مم.</span>
+              <button type="button" class="play-toggle" id="play-toggle" aria-pressed="true">إيقاف العرض ❚❚</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="filmography" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-code">01 // FILMOGRAPHY</span>
+              <h2>السجل السينمائي والأفلام المختارة</h2>
+            </div>
+            <p class="section-sub">
+              أفلام وثائقية طويلة وقصيرة عُرضت في مهرجانات دولية ومنصات ثقافية في العالم العربي وأوروبا.
+            </p>
+          </div>
+
+          <div class="film-list">
+            <article class="film-row">
+              <span class="film-year">2025</span>
+              <div>
+                <h3 class="film-title">فجر البادية</h3>
+                <p class="film-logline">رحلة بصرية على مدار أربعة فصول مع آخر قوافل النجعة في جنوب الأردن، توثّق العلاقة الحميمة بين الصوت والصحراء.</p>
+              </div>
+              <div class="film-tech">وثائقي طويل · 78 دقيقة<br />إخراج وتصوير</div>
+              <div class="film-festival">مهرجان البحر الأحمر<br /><span style="color: var(--stone);">الاختيار الرسمي</span></div>
+            </article>
+
+            <article class="film-row">
+              <span class="film-year">2024</span>
+              <div>
+                <h3 class="film-title">مرفأ الضباب</h3>
+                <p class="film-logline">يوميات ثلاثة صيادين ومرمّم قوارب خشبية يواجهون تحولات الساحل اللبناني بهدوء وصبر بحري.</p>
+              </div>
+              <div class="film-tech">وثائقي قصير · 24 دقيقة<br />إخراج ومونتاج</div>
+              <div class="film-festival">أيام قرطاج السينمائية<br /><span style="color: var(--amber);">أفضل تصوير وثائقي</span></div>
+            </article>
+
+            <article class="film-row">
+              <span class="film-year">2023</span>
+              <div>
+                <h3 class="film-title">ذاكرة الحجر الأصفر</h3>
+                <p class="film-logline">تأمل شاعري في البيوت الحجرية التراثية بمدينة السلط، عبر شهادات بنّائين تجاوزوا الثمانين عاماً.</p>
+              </div>
+              <div class="film-tech">فيلم مقالي · 42 دقيقة<br />مدير تصوير ومخرج</div>
+              <div class="film-festival">مهرجان الجونة السينمائي<br /><span style="color: var(--stone);">تنويه خاص</span></div>
+            </article>
+
+            <article class="film-row">
+              <span class="film-year">2022</span>
+              <div>
+                <h3 class="film-title">أصوات الوادي</h3>
+                <p class="film-logline">توثيق سمعي وبصري لمواسم الحصاد والأغاني الشعبية الشفوية في قرى سهل البقاع قبل اندثارها.</p>
+              </div>
+              <div class="film-tech">وثائقي طويل · 64 دقيقة<br />إخراج مشترك وتصوير</div>
+              <div class="film-festival">مهرجان أمستردام IDFA<br /><span style="color: var(--stone);">برنامج لومينوس</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="statement" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-code">02 // DIRECTOR STATEMENT</span>
+              <h2>نديم الشامي — رؤية الإخراج والتصوير</h2>
+            </div>
+          </div>
+
+          <div class="bio-grid">
+            <div>
+              <blockquote class="bio-quote">
+                «السينما الوثائقية لا تفرض إيقاعها على الواقع؛ إنها تنتظر بصمت حتى يكشف الضوء الطبيعي عن صدق اللحظة.»
+              </blockquote>
+              <p class="bio-p">
+                نديم الشامي مخرج ومدير تصوير سينمائي يعمل بين عمّان وبيروت منذ عام 2014. تخرّج في معهد الفنون السمعية والبصرية في بيروت، وتخصص في التصوير الطبيعي والسينما الوثائقية التأملية.
+              </p>
+              <p class="bio-p">
+                أسّس وحدة «فجر» للإنتاج الوثائقي المستقل لتطوير أفلام عربية طويلة، وأفلام متاحف ومعارض فنية تعتمد على جماليات الكادر السينمائي العريض والتسجيل الصوتي الميداني الدقيق.
+              </p>
+            </div>
+
+            <aside class="festival-card" aria-label="المهرجانات والمنح السينمائية">
+              <h3 style="font-family: var(--font-serif); font-size: 1.45rem; color: var(--silver);">المهرجانات والمنح الإنتاجية</h3>
+              <div class="festival-item">
+                <span>منحة الهيئة الملكية للأفلام — عمّان</span>
+                <span class="mono" style="color: var(--amber);">2025</span>
+              </div>
+              <div class="festival-item">
+                <span>الصندوق العربي للثقافة والفنون (آفاق)</span>
+                <span class="mono" style="color: var(--amber);">2024</span>
+              </div>
+              <div class="festival-item">
+                <span>جائزة أفضل تصوير — أيام قرطاج</span>
+                <span class="mono" style="color: var(--amber);">2024</span>
+              </div>
+              <div class="festival-item">
+                <span>الاختيار الرسمي — IDFA أمستردام</span>
+                <span class="mono" style="color: var(--amber);">2022</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-code">03 // PRODUCTION</span>
+              <h2>التعاون الإنتاجي وطلبات الإخراج</h2>
+            </div>
+            <p class="section-sub">
+              لإنتاج الأفلام الوثائقية، الأفلام الثقافية للمتاحف، أو الاستفسار عن عروض الأفلام في المهرجانات.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-panel">
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">مكتب الإنتاج</h3>
+              <p style="color: var(--stone); font-size: 0.94rem;">
+                نتعاون مع شركات إنتاج مستقلة، مؤسسات ثقافية، ومنصات بث وثائقية في المنطقة العربية وأوروبا.
+              </p>
+              <div class="festival-item">
+                <span style="color: var(--stone);">البريد الإنتاجي</span>
+                <a href="mailto:nadeem@fajr-films.com" class="mono">nadeem@fajr-films.com</a>
+              </div>
+              <div class="festival-item">
+                <span style="color: var(--stone);">عمّان</span>
+                <span>جبل اللويبدة، استوديو فجر</span>
+              </div>
+              <div class="festival-item">
+                <span style="color: var(--stone);">بيروت</span>
+                <span>الجميزة، شارع غورو</span>
+              </div>
+            </div>
+
+            <form class="contact-panel" id="fajr-form" novalidate>
+              <div class="field">
+                <label for="f-name">الاسم أو شركة الإنتاج</label>
+                <input id="f-name" name="name" type="text" placeholder="مثال: سارة منصور — منتجة تنفيذية" required />
+              </div>
+              <div class="field">
+                <label for="f-msg">نبذة عن الفيلم أو التعاون المقترح</label>
+                <textarea id="f-msg" name="msg" rows="4" placeholder="نوع العمل (وثائقي، فيلم ثقافي، تصوير)، الموقع والجدول المقترح..." required></textarea>
+              </div>
+              <button type="submit" class="btn-amber">إرسال رسالة للإنتاج</button>
+              <p class="form-status" id="fajr-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 فجر — نديم الشامي. عمّان · بيروت.</span>
+        <span class="mono">FAJR DOCUMENTARY CINEMA // 2.39:1</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Live Scrolling SMPTE Timecode HUD (24fps)
+      const clockEl = document.getElementById('smpte-clock');
+      let tickFrame = 0;
+
+      function pad2(n) {
+        return String(Math.floor(n)).padStart(2, '0');
+      }
+
+      function updateSMPTE() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const scrollRatio = window.scrollY / maxScroll;
+        // Map page scroll across a 12-minute documentary reel + live frame progression
+        const totalFrames = Math.floor(scrollRatio * 12 * 60 * 24) + tickFrame;
+        const frames = totalFrames % 24;
+        const totalSec = Math.floor(totalFrames / 24);
+        const secs = totalSec % 60;
+        const mins = Math.floor(totalSec / 60) % 60;
+        const hrs = Math.floor(totalSec / 3600) % 24;
+        clockEl.textContent = `${pad2(hrs)}:${pad2(mins)}:${pad2(secs)}:${pad2(frames)}`;
+      }
+
+      window.addEventListener('scroll', updateSMPTE, { passive: true });
+      if (!reducedMotion) {
+        setInterval(() => {
+          tickFrame = (tickFrame + 1) % 240;
+          updateSMPTE();
+        }, 1000 / 24);
+      }
+      updateSMPTE();
+
+      // Interactive 4-Scene 2.39:1 Film Monitor
+      const scenes = [
+        {
+          code: 'REEL 01 // SCENE 01',
+          lens: '40mm ANAMORPHIC · T2.0 · 24 FPS',
+          loc: 'WADI RUM, JORDAN',
+          subtitle: '«في البادية، لا يبدأ النهار عند الشروق، بل حين يبرد الرمل تحت خطوات الرعاة.»',
+          note: 'ملاحظة المخرج: صُوّر المشهد في الساعة الزرقاء دون إضاءة صناعية باستخدام عدسة أنامورفيك 40 مم.',
+          skyTop: '#16110e',
+          skyBot: '#5c3419',
+          horizon: '#de8a35',
+          ridge1: '#231811',
+          ridge2: '#130e0b'
+        },
+        {
+          code: 'REEL 02 // SCENE 02',
+          lens: '65mm ANAMORPHIC · T2.8 · 24 FPS',
+          loc: 'SIDON & BEIRUT HARBOR',
+          subtitle: '«الضباب الصباحي يمحو الحدود بين البحر القديم وأرصفة المدينة.»',
+          note: 'ملاحظة المخرج: تصوير محمول على الكتف من قارب صيد خشبي مع مرشح ضباب خفيف 1/4 Black Pro-Mist.',
+          skyTop: '#111518',
+          skyBot: '#3a4247',
+          horizon: '#b89f7e',
+          ridge1: '#181e22',
+          ridge2: '#0d1012'
+        },
+        {
+          code: 'REEL 03 // SCENE 03',
+          lens: '32mm PRIME · T1.8 · 24 FPS',
+          loc: 'AS-SALT, JORDAN',
+          subtitle: '«كل حجر أصفر في هذه الحارة يحفظ بصمة اليد التي نحتته قبل مئة عام.»',
+          note: 'ملاحظة المخرج: لقطة ثابتة طويلة داخل فناء بيت تراثي تتابع انحدار شعاع الشمس على الجدار الحجري.',
+          skyTop: '#1a1510',
+          skyBot: '#6a4b29',
+          horizon: '#e6b166',
+          ridge1: '#2c2219',
+          ridge2: '#14100c'
+        },
+        {
+          code: 'REEL 04 // SCENE 04',
+          lens: '50mm ANAMORPHIC · T2.0 · 24 FPS',
+          loc: 'BEQAA VALLEY, LEBANON',
+          subtitle: '«الأغنية التي تُغنى وقت الحصاد تبقى عالقة في هواء الوادي حتى المساء.»',
+          note: 'ملاحظة المخرج: تسجيل صوتي ثنائي الأذن بالتوازي مع حركة كاميرا أفقية بطيئة عبر حقول القمح.',
+          skyTop: '#14110f',
+          skyBot: '#4c3823',
+          horizon: '#d8923e',
+          ridge1: '#221c15',
+          ridge2: '#0f0d0a'
+        }
+      ];
+
+      let activeScene = 0;
+      let playing = !reducedMotion;
+      let frameCount = 1;
+
+      const sceneCanvas = document.getElementById('scene-canvas');
+      const sCtx = sceneCanvas.getContext('2d');
+      const sceneBtns = document.querySelectorAll('[data-scene]');
+      const hudCode = document.getElementById('hud-scene-code');
+      const hudLens = document.getElementById('hud-lens');
+      const hudLoc = document.getElementById('hud-loc');
+      const hudFrame = document.getElementById('hud-frame');
+      const subtitleEl = document.getElementById('scene-subtitle');
+      const noteEl = document.getElementById('director-note');
+      const playToggle = document.getElementById('play-toggle');
+
+      if (!playing) {
+        playToggle.setAttribute('aria-pressed', 'false');
+        playToggle.textContent = 'تشغيل العرض ▶';
+      }
+
+      function selectScene(idx) {
+        activeScene = idx;
+        frameCount = 1;
+        const sc = scenes[idx];
+        sceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.scene) === idx)));
+        hudCode.textContent = sc.code;
+        hudLens.textContent = sc.lens;
+        hudLoc.textContent = sc.loc;
+        subtitleEl.textContent = sc.subtitle;
+        noteEl.textContent = sc.note;
+        drawScene(0);
+      }
+
+      sceneBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectScene(Number(btn.dataset.scene)));
+      });
+
+      playToggle.addEventListener('click', () => {
+        playing = !playing;
+        playToggle.setAttribute('aria-pressed', String(playing));
+        playToggle.textContent = playing ? 'إيقاف العرض ❚❚' : 'تشغيل العرض ▶';
+      });
+
+      let sw = 0, sh = 0;
+      function resizeScene() {
+        const rect = sceneCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sw = rect.width;
+        sh = rect.height;
+        sceneCanvas.width = sw * dpr;
+        sceneCanvas.height = sh * dpr;
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawScene(frameCount * 0.02);
+      }
+
+      function drawScene(t) {
+        if (!sw || !sh) return;
+        const sc = scenes[activeScene];
+
+        // Atmospheric horizon gradient
+        const grad = sCtx.createLinearGradient(0, 0, 0, sh);
+        grad.addColorStop(0, sc.skyTop);
+        grad.addColorStop(0.58, sc.skyBot);
+        grad.addColorStop(0.72, sc.horizon);
+        grad.addColorStop(1, sc.ridge2);
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, sw, sh);
+
+        // Soft anamorphic sun / dawn flare streak
+        const sunX = sw * (0.34 + activeScene * 0.12) + Math.sin(t * 0.4) * 18;
+        const sunY = sh * 0.56;
+        const sunGlow = sCtx.createRadialGradient(sunX, sunY, 4, sunX, sunY, sw * 0.24);
+        sunGlow.addColorStop(0, 'rgba(235, 210, 170, 0.42)');
+        sunGlow.addColorStop(0.4, 'rgba(222, 138, 53, 0.16)');
+        sunGlow.addColorStop(1, 'rgba(222, 138, 53, 0)');
+        sCtx.fillStyle = sunGlow;
+        sCtx.fillRect(0, 0, sw, sh);
+
+        // Horizontal anamorphic lens streak
+        const flare = sCtx.createLinearGradient(0, sunY, sw, sunY);
+        flare.addColorStop(0, 'rgba(222, 138, 53, 0)');
+        flare.addColorStop(0.5, 'rgba(235, 200, 150, 0.18)');
+        flare.addColorStop(1, 'rgba(222, 138, 53, 0)');
+        sCtx.fillStyle = flare;
+        sCtx.fillRect(0, sunY - 2, sw, 4);
+
+        // Layered silhouette horizon unique per scene
+        sCtx.fillStyle = sc.ridge1;
+        sCtx.beginPath();
+        sCtx.moveTo(0, sh);
+        for (let x = 0; x <= sw; x += 24) {
+          const nx = x / sw;
+          const wave =
+            Math.sin(nx * (4 + activeScene * 1.5) + activeScene + t * 0.12) * (sh * 0.08) +
+            Math.cos(nx * 9 - activeScene) * (sh * 0.03);
+          sCtx.lineTo(x, sh * 0.68 + wave);
+        }
+        sCtx.lineTo(sw, sh);
+        sCtx.closePath();
+        sCtx.fill();
+
+        sCtx.fillStyle = sc.ridge2;
+        sCtx.beginPath();
+        sCtx.moveTo(0, sh);
+        for (let x = 0; x <= sw; x += 24) {
+          const nx = x / sw;
+          const wave = Math.sin(nx * 5.2 - activeScene * 1.7 - t * 0.08) * (sh * 0.05);
+          sCtx.lineTo(x, sh * 0.8 + wave);
+        }
+        sCtx.lineTo(sw, sh);
+        sCtx.closePath();
+        sCtx.fill();
+
+        // Subtle viewfinder crop marks
+        sCtx.strokeStyle = 'rgba(235, 230, 220, 0.25)';
+        sCtx.lineWidth = 1;
+        const m = 18;
+        const l = 14;
+        // Top-left & top-right
+        sCtx.beginPath();
+        sCtx.moveTo(m, m + l); sCtx.lineTo(m, m); sCtx.lineTo(m + l, m);
+        sCtx.moveTo(sw - m - l, m); sCtx.lineTo(sw - m, m); sCtx.lineTo(sw - m, m + l);
+        // Bottom-left & bottom-right
+        sCtx.moveTo(m, sh - m - l); sCtx.lineTo(m, sh - m); sCtx.lineTo(m + l, sh - m);
+        sCtx.moveTo(sw - m - l, sh - m); sCtx.lineTo(sw - m, sh - m); sCtx.lineTo(sw - m, sh - m - l);
+        sCtx.stroke();
+      }
+
+      // Subtle 35mm warm bokeh background canvas
+      const bokehCanvas = document.getElementById('bokeh-canvas');
+      const bCtx = bokehCanvas.getContext('2d');
+      let bw = 0, bh = 0;
+      const orbs = Array.from({ length: 14 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 44 + Math.random() * 110,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: -0.00012 - Math.random() * 0.00015,
+        amber: i % 2 === 0,
+        alpha: 0.03 + Math.random() * 0.045
+      }));
+
+      function resizeBokeh() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        bw = window.innerWidth;
+        bh = window.innerHeight;
+        bokehCanvas.width = bw * dpr;
+        bokehCanvas.height = bh * dpr;
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawBokeh() {
+        bCtx.clearRect(0, 0, bw, bh);
+        orbs.forEach((o) => {
+          if (!reducedMotion) {
+            o.x += o.vx;
+            o.y += o.vy;
+            if (o.y < -0.15) o.y = 1.15;
+            if (o.x < -0.15) o.x = 1.15;
+            if (o.x > 1.15) o.x = -0.15;
+          }
+          const cx = o.x * bw;
+          const cy = o.y * bh;
+          const g = bCtx.createRadialGradient(cx, cy, o.r * 0.1, cx, cy, o.r);
+          if (o.amber) {
+            g.addColorStop(0, `rgba(222, 138, 53, ${o.alpha})`);
+            g.addColorStop(0.7, `rgba(222, 138, 53, ${o.alpha * 0.35})`);
+            g.addColorStop(1, 'rgba(222, 138, 53, 0)');
+          } else {
+            g.addColorStop(0, `rgba(235, 230, 220, ${o.alpha * 0.7})`);
+            g.addColorStop(0.7, `rgba(235, 230, 220, ${o.alpha * 0.2})`);
+            g.addColorStop(1, 'rgba(235, 230, 220, 0)');
+          }
+          bCtx.fillStyle = g;
+          bCtx.beginPath();
+          bCtx.arc(cx, cy, o.r, 0, Math.PI * 2);
+          bCtx.fill();
+        });
+      }
+
+      resizeScene();
+      resizeBokeh();
+      window.addEventListener('resize', () => {
+        resizeScene();
+        resizeBokeh();
+      });
+
+      function loop() {
+        if (playing) {
+          frameCount++;
+          hudFrame.textContent = `FRAME ${String(frameCount).padStart(4, '0')}`;
+          drawScene(frameCount * 0.02);
+        }
+        drawBokeh();
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      // Contact form
+      const form = document.getElementById('fajr-form');
+      const statusEl = document.getElementById('fajr-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.msg.value.trim()) {
+          statusEl.textContent = 'يرجى إدخال الاسم ونبذة عن المشروع الإنتاجي.';
+          return;
+        }
+        statusEl.textContent = `شكراً ${form.name.value.trim()}، تم استلام رسالتك وسيعود إليك مكتب إنتاج فجر قريباً.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

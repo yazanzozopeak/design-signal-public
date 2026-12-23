@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="48-oud">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عود — زياد الحلبي | استوديو صوتيات وموسيقى شرقية تفاعلية</title>
+  <meta name="description" content="استوديو عود للصوتيات والموسيقى الشرقية التفاعلية بإدارة المؤلف ومهندس الصوت زياد الحلبي بين حلب وإسطنبول." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --walnut: #120e0c;
+      --walnut-elev: #1a1411;
+      --walnut-card: #17120f;
+      --ivory: #f0e7d8;
+      --ivory-muted: #bfb29e;
+      --ivory-soft: #8d7f6d;
+      --amber: #d68c32;
+      --amber-soft: rgba(214, 140, 50, 0.14);
+      --cedar: #7a5336;
+      --line: rgba(240, 231, 216, 0.12);
+      --line-strong: rgba(240, 231, 216, 0.24);
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-sans: 'Cairo', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--walnut);
+      color: var(--ivory);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--walnut);
+      color: var(--ivory);
+      line-height: 1.75;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: embed;
+      font-size: 0.8rem;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 14, 12, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-block: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1;
+    }
+
+    .brand-city {
+      font-size: 0.8rem;
+      color: var(--ivory-soft);
+      border-right: 1px solid var(--cedar);
+      padding-right: 12px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-size: 0.9rem;
+      color: var(--ivory-muted);
+    }
+
+    .nav a:hover {
+      color: var(--amber);
+    }
+
+    .audio-btn {
+      appearance: none;
+      border: 1px solid var(--cedar);
+      background: var(--walnut-elev);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .audio-btn[aria-pressed="true"] {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(48px, 7vw, 92px) clamp(44px, 6vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+      gap: clamp(28px, 4vw, 60px);
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    .hero-kicker {
+      font-size: 0.86rem;
+      color: var(--amber);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ivory);
+      margin-bottom: 18px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      color: var(--ivory-muted);
+      font-size: 1.04rem;
+      max-width: 56ch;
+    }
+
+    .hero-aside {
+      border-right: 1px solid var(--cedar);
+      padding-right: 22px;
+      display: grid;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--ivory-muted);
+    }
+
+    .hero-aside strong {
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+    }
+
+    /* Interactive 6-String Oud Stage */
+    .oud-stage {
+      border: 1px solid var(--line-strong);
+      background: var(--walnut-card);
+      overflow: hidden;
+    }
+
+    .oud-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--walnut-elev);
+    }
+
+    .maqam-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .maqam-label {
+      font-size: 0.82rem;
+      color: var(--ivory-soft);
+      margin-left: 6px;
+    }
+
+    .maqam-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ivory-muted);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      padding: 5px 16px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .maqam-btn[aria-pressed="true"] {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #120e0c;
+      font-weight: 700;
+    }
+
+    .maqam-btn:hover:not([aria-pressed="true"]) {
+      border-color: var(--amber);
+      color: var(--ivory);
+    }
+
+    .oud-hint {
+      font-size: 0.8rem;
+      color: var(--ivory-soft);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .strum-btn {
+      appearance: none;
+      border: 1px solid var(--cedar);
+      background: transparent;
+      color: var(--amber);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .strum-btn:hover {
+      background: var(--amber-soft);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      height: 310px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #oud-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .oud-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--walnut-elev);
+      font-size: 0.84rem;
+    }
+
+    .maqam-desc {
+      color: var(--ivory-muted);
+    }
+
+    .active-note {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(54px, 7vw, 92px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--ivory-muted);
+      max-width: 46ch;
+      font-size: 0.94rem;
+    }
+
+    /* Works Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .work-card {
+      border: 1px solid var(--line);
+      background: var(--walnut-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.3s ease, transform 0.4s var(--ease);
+    }
+
+    .work-card:hover {
+      border-color: var(--cedar);
+      transform: translateY(-3px);
+    }
+
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--amber);
+    }
+
+    .work-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      line-height: 1.3;
+      color: var(--ivory);
+    }
+
+    .work-card p {
+      font-size: 0.92rem;
+      color: var(--ivory-muted);
+    }
+
+    .work-meta {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--ivory-soft);
+    }
+
+    /* Studio Craft */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .craft-item {
+      border: 1px solid var(--line);
+      background: var(--walnut-elev);
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .craft-item h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--ivory);
+    }
+
+    .craft-item p {
+      font-size: 0.9rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Bio */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .bio-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+      line-height: 1.5;
+      color: var(--ivory);
+      border-right: 3px solid var(--amber);
+      padding-right: 20px;
+      margin-bottom: 20px;
+    }
+
+    .bio-p {
+      color: var(--ivory-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .rosette-box {
+      border: 1px solid var(--line);
+      background: var(--walnut-card);
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .rosette-box svg {
+      width: 140px;
+      height: 140px;
+      margin-inline: auto;
+      display: block;
+    }
+
+    .credits-list {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .credits-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ivory-muted);
+    }
+
+    .credits-row strong {
+      color: var(--ivory);
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      background: var(--walnut-card);
+      transition: border-color 0.25s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--amber);
+    }
+
+    .contact-form {
+      border: 1px solid var(--line);
+      background: var(--walnut-card);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--ivory-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--walnut);
+      color: var(--ivory);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .submit-btn {
+      appearance: none;
+      border: 1px solid var(--amber);
+      background: var(--amber);
+      color: #120e0c;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 24px;
+      cursor: pointer;
+      justify-self: start;
+      transition: opacity 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      color: var(--amber);
+      min-height: 1.4em;
+    }
+
+    footer {
+      padding-block: 30px;
+      font-size: 0.82rem;
+      color: var(--ivory-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-top,
+      .works-grid,
+      .craft-grid,
+      .bio-grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+      .canvas-wrap {
+        height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title">عود</span>
+        <span class="brand-city">زياد الحلبي · حلب / إسطنبول</span>
+      </a>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#instrument">الأوتار التفاعلية</a>
+        <a href="#works">الأعمال الصوتية</a>
+        <a href="#craft">الاستوديو</a>
+        <a href="#bio">السيرة</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+
+      <button type="button" class="audio-btn" id="audio-toggle" aria-pressed="false">
+        <span id="audio-label">تفعيل صوت الأوتار</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="instrument" class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <p class="hero-kicker">استوديو صوتيات وموسيقى شرقية تفاعلية</p>
+            <h1>حين يصبح <em>رنين الوتر</em> عمارةً صوتية للمكان</h1>
+            <p class="hero-lead">
+              استوديو «عود» بإدارة المؤلف الموسيقي ومهندس الصوت زياد الحلبي يمزج بين تقاليد المقام الشرقي الحلبي وتقنيات الصوت المكاني التفاعلي للمتاحف، السينما، والمسارح المعاصرة بين حلب وإسطنبول.
+            </p>
+          </div>
+
+          <div class="hero-aside">
+            <strong>مختبر المقام الحيّ</strong>
+            <p>حرّك المؤشر فوق الأوتار الستة أدناه أو انقر عليها لمداعبة أوتار العود التوافقية، وجرّب التبديل بين مقامات الحجاز والبياتي والنهاوند.</p>
+          </div>
+        </div>
+
+        <div class="oud-stage">
+          <div class="oud-toolbar">
+            <div class="maqam-controls" role="group" aria-label="اختيار المقام الشرقي">
+              <span class="maqam-label">المقام:</span>
+              <button type="button" class="maqam-btn" data-maqam="hijaz" aria-pressed="true">حجاز</button>
+              <button type="button" class="maqam-btn" data-maqam="bayati" aria-pressed="false">بياتي</button>
+              <button type="button" class="maqam-btn" data-maqam="nahawand" aria-pressed="false">نهاوند</button>
+            </div>
+
+            <div class="oud-hint">
+              <span>مرّر أو انقر على الأوتار</span>
+              <button type="button" class="strum-btn" id="strum-all">ريشة كاملة ⇣</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="oud-canvas" aria-label="محاكي أوتار العود التفاعلي"></canvas>
+          </div>
+
+          <div class="oud-footer">
+            <span class="maqam-desc" id="maqam-desc">مقام الحجاز: طابع صحراوي عميق وشجي، يتميز بالبعد الزائد بين الدرجة الثانية والثالثة.</span>
+            <span class="active-note" id="active-note">الوتر النشط: —</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-code">01 // SONIC ARCHIVE</span>
+            <h2>المشاريع الصوتية والموسيقية</h2>
+          </div>
+          <p class="section-sub">
+            تأليف موسيقي أصلي، تصميم صوتي للمعارض الثقافية، وتجارب سمعية تستجيب لحركة الزوار داخل الفضاء المعماري.
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="work-top">
+              <span>تركيب صوتي مكاني</span>
+              <span class="mono">2025 · 16-CH</span>
+            </div>
+            <h3>مقامات الفضاء — بينالي إسطنبول الصوتي</h3>
+            <p>
+              منظومة صوتية تفاعلية من ست عشرة سماعة مخفية داخل خان تاريخي، تترجم خطوات الزوار إلى أصداء وتريه هادئة مبنية على مقام البياتي الحلبي.
+            </p>
+            <div class="work-meta">
+              <span>متحف الفن المعاصر · إسطنبول</span>
+              <span class="mono">48kHz / 24-bit</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-top">
+              <span>موسيقى تصويرية أصلية</span>
+              <span class="mono">2024 · DOLBY ATMOS</span>
+            </div>
+            <h3>صمت القلعة — فيلم وثائقي طويل</h3>
+            <p>
+              تسجيل حي لآلة العود والناي والكمان الشرقي داخل قبو حجري قديم لالتقاط الرنين الطبيعي للجدران، مع معالجة إلكترونية خفيفة تحفظ دفء الخشب.
+            </p>
+            <div class="work-meta">
+              <span>إنتاج مشترك · عمّان / برلين</span>
+              <span class="mono">54 MIN SCORE</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-top">
+              <span>أرشفة وتوليف رقمي</span>
+              <span class="mono">2024 · MICROTONAL</span>
+            </div>
+            <h3>مكتبة الإيقاع الحلبي والموشحات</h3>
+            <p>
+              توثيق صوتي عالي الدقة لأربعة وعشرين إيقاعاً شرقياً نادراً (السماعي الثقيل، المحجر، والمدوّر) وتحويلها إلى مكتبة عينات تفاعلية للملحنين.
+            </p>
+            <div class="work-meta">
+              <span>مبادرة تراثية مفتوحة · حلب / إسطنبول</span>
+              <span class="mono">24 RHYTHM CYCLES</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-top">
+              <span>هوية صوتية تفاعلية</span>
+              <span class="mono">2023 · WEB AUDIO</span>
+            </div>
+            <h3>محرك الصوت المكاني لدار المخطوطات</h3>
+            <p>
+              تصميم بيئة سمعية هادئة ومولّدة برمجياً ترافق الزائر أثناء تصفح المخطوطات الموسيقية العربية القديمة في المعرض الرقمي والميداني.
+            </p>
+            <div class="work-meta">
+              <span>مركز الفنون والعمارة · الشارقة</span>
+              <span class="mono">GENERATIVE DSP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="craft" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-code">02 // STUDIO CRAFT</span>
+            <h2>حرفة الصوت والعتاد التناظري</h2>
+          </div>
+          <p class="section-sub">
+            نجمع بين حساسية التسجيل التناظري للآلات الوترية الخشبية وبين دقة البرمجة الصوتية الحديثة.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-item">
+            <span class="mono" style="color: var(--amber);">01 / ACOUSTICS</span>
+            <h3>تسجيل الآلات الشرقية</h3>
+            <p>غرفة تسجيل معالجة بخشب الجوز والأرز، وميكروفونات شريطية (Ribbon) تلتقط دفء العود والقانون والناي دون حدة رقمية.</p>
+          </div>
+          <div class="craft-item">
+            <span class="mono" style="color: var(--amber);">02 / MICROTONAL DSP</span>
+            <h3>التوليف المقامي الدقيق</h3>
+            <p>تطوير أدوات برمجية ومولّدات صوتية تدعم أرباع الصوت والكمّات الموسيقية الشرقية بدقة فيزيائية عالية.</p>
+          </div>
+          <div class="craft-item">
+            <span class="mono" style="color: var(--amber);">03 / SPATIAL AUDIO</span>
+            <h3>هندسة الصوت للمتاحف والسينما</h3>
+            <p>تصميم مشاهد صوتية متعددة القنوات تتفاعل مع الإضاءة والحركة في المعارض الفنية والأفلام الوثائقية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-code">03 // FOUNDER</span>
+            <h2>زياد الحلبي — المؤلف ومهندس الصوت</h2>
+          </div>
+        </div>
+
+        <div class="bio-grid">
+          <div>
+            <blockquote class="bio-quote">
+              «المقام الشرقي ليس سلّماً من النغمات فحسب، بل هو حالة زمنية ومزاجية تتغير مع ضوء النهار وصمت الغرفة.»
+            </blockquote>
+            <p class="bio-p">
+              نشأ زياد الحلبي في بيئة موسيقية حلبية وتعلم العزف على العود وصناعته في ورش المدينة القديمة، قبل أن يتخصص في هندسة الصوتيات والتأليف التفاعلي في إسطنبول.
+            </p>
+            <p class="bio-p">
+              تعاون على مدى أحد عشر عاماً مع مخرجين سينمائيين، متاحف دولية، ومصممي تجارب رقمية لإنتاج أعمال صوتية تحتفي بالروح الشرقية بأسلوب معاصر بعيد عن النمطية.
+            </p>
+          </div>
+
+          <aside class="rosette-box" aria-label="زخرفة شمسية العود وبيانات الاستوديو">
+            <svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <circle cx="80" cy="80" r="72" stroke="#7a5336" stroke-width="1.2"/>
+              <circle cx="80" cy="80" r="60" stroke="#d68c32" stroke-width="1" stroke-dasharray="3 3"/>
+              <polygon points="80,22 96,64 138,80 96,96 80,138 64,96 22,80 64,64" stroke="#f0e7d8" stroke-opacity="0.55" stroke-width="1"/>
+              <polygon points="80,34 112,48 126,80 112,112 80,126 48,112 34,80 48,48" stroke="#d68c32" stroke-width="1"/>
+              <circle cx="80" cy="80" r="14" stroke="#f0e7d8" stroke-width="1.2"/>
+            </svg>
+            <div class="credits-list">
+              <div class="credits-row"><span>المقر الرئيسي</span><strong>غلاطة، إسطنبول</strong></div>
+              <div class="credits-row"><span>الأرشيف والمختبر</span><strong>حلب / عمّان</strong></div>
+              <div class="credits-row"><span>الآلات الأساسية</span><strong>عود حلبي · قانون · مولّدات تناظرية</strong></div>
+              <div class="credits-row"><span>الأعمال المنفذة</span><strong>+32 فيلماً ومعرضاً</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-code">04 // COLLABORATE</span>
+            <h2>لنتعاون في مشروعك الصوتي القادم</h2>
+          </div>
+          <p class="section-sub">
+            متاح للتأليف السينمائي، تصميم الصوت للمتاحف والمعارض، والهويات الصوتية للمشاريع الثقافية.
+          </p>
+        </div>
+
+        <div class="contact-wrap">
+          <div>
+            <p class="bio-p">
+              يسعدنا الاستماع إلى فكرة فيلمك أو معرضك وإعداد دراسة صوتية ومقترح مقامي أولي يتناغم مع سردية العمل.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:ziad@oud-studio.art" class="contact-link">
+                <span style="color: var(--ivory-soft);">البريد المباشر</span>
+                <span class="mono">ziad@oud-studio.art</span>
+              </a>
+              <div class="contact-link">
+                <span style="color: var(--ivory-soft);">الاستوديو</span>
+                <span>حي غلاطة، إسطنبول</span>
+              </div>
+              <div class="contact-link">
+                <span style="color: var(--ivory-soft);">الحجوزات</span>
+                <span style="color: var(--amber);">مفتوح لموسم 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="oud-form" novalidate>
+            <div class="field">
+              <label for="o-name">الاسم أو شركة الإنتاج</label>
+              <input id="o-name" name="name" type="text" placeholder="مثال: ليلى خوري — دار سينما" required />
+            </div>
+            <div class="field">
+              <label for="o-msg">تفاصيل المشروع الصوتي</label>
+              <textarea id="o-msg" name="msg" rows="4" placeholder="نوع المشروع (فيلم، معرض، هوية صوتية) والجدول الزمني..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">إرسال رسالة للاستوديو</button>
+            <p class="form-status" id="oud-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 استوديو عود — زياد الحلبي. حلب · إسطنبول.</span>
+      <span class="mono">OUD INTERACTIVE ORIENTAL SOUND STUDIO</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const maqamat = {
+        hijaz: {
+          name: 'حجاز',
+          desc: 'مقام الحجاز: طابع صحراوي عميق وشجي، يتميز بالبعد الزائد بين الدرجة الثانية والثالثة.',
+          strings: [
+            { label: 'كردان (دو)', ratio: '523.2 Hz', freq: 523.25 },
+            { label: 'عجم (سي♭)', ratio: '466.2 Hz', freq: 466.16 },
+            { label: 'حسيني (لا)', ratio: '440.0 Hz', freq: 440.0 },
+            { label: 'نوى (صول)', ratio: '392.0 Hz', freq: 392.0 },
+            { label: 'حجاز (فا#)', ratio: '369.9 Hz', freq: 369.99 },
+            { label: 'دوكاه (ري)', ratio: '293.7 Hz', freq: 293.66 }
+          ]
+        },
+        bayati: {
+          name: 'بياتي',
+          desc: 'مقام البياتي: روحاني ودافئ ومفعم بالحنين، يعتمد على درجة المي نصف مخفوضة (ربع تون).',
+          strings: [
+            { label: 'محير (ري)', ratio: '587.3 Hz', freq: 587.33 },
+            { label: 'عجم (سي♭)', ratio: '466.2 Hz', freq: 466.16 },
+            { label: 'حسيني (لا)', ratio: '440.0 Hz', freq: 440.0 },
+            { label: 'نوى (صول)', ratio: '392.0 Hz', freq: 392.0 },
+            { label: 'سيكاه (مي½♭)', ratio: '320.2 Hz', freq: 320.24 },
+            { label: 'دوكاه (ري)', ratio: '293.7 Hz', freq: 293.66 }
+          ]
+        },
+        nahawand: {
+          name: 'نهاوند',
+          desc: 'مقام النهاوند: عاطفي وسلس ذو بناء هارموني شاعري قريب من السلم الصغير المتوازن.',
+          strings: [
+            { label: 'كردان (دو)', ratio: '523.2 Hz', freq: 523.25 },
+            { label: 'عجم (سي♭)', ratio: '466.2 Hz', freq: 466.16 },
+            { label: 'نوى (صول)', ratio: '392.0 Hz', freq: 392.0 },
+            { label: 'جهاركاه (فا)', ratio: '349.2 Hz', freq: 349.23 },
+            { label: 'كردي (مي♭)', ratio: '311.1 Hz', freq: 311.13 },
+            { label: 'راست (دو)', ratio: '261.6 Hz', freq: 261.63 }
+          ]
+        }
+      };
+
+      let currentMaqam = 'hijaz';
+      let audioEnabled = false;
+      let audioCtx = null;
+
+      const audioBtn = document.getElementById('audio-toggle');
+      const audioLabel = document.getElementById('audio-label');
+      const descEl = document.getElementById('maqam-desc');
+      const activeNoteEl = document.getElementById('active-note');
+      const maqamBtns = document.querySelectorAll('[data-maqam]');
+      const strumBtn = document.getElementById('strum-all');
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      audioBtn.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        if (audioEnabled) ensureAudio();
+        audioBtn.setAttribute('aria-pressed', String(audioEnabled));
+        audioLabel.textContent = audioEnabled ? 'صوت الأوتار مُفعّل' : 'تفعيل صوت الأوتار';
+      });
+
+      function playOudTone(freq) {
+        if (!audioEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc2.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 1.0015, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * 5.2, now);
+        filter.frequency.exponentialRampToValueAtTime(freq * 1.3, now + 0.9);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.55);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 1.6);
+        osc2.stop(now + 1.6);
+      }
+
+      // 6-string Canvas 2D harmonic visualizer
+      const canvas = document.getElementById('oud-canvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0, height = 0;
+      const strings = Array.from({ length: 6 }, (_, i) => ({
+        index: i,
+        amp: 0,
+        phase: 0,
+        pluckX: 0.5,
+        energy: 0,
+        lastPluck: 0
+      }));
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function stringY(i) {
+        const pad = 42;
+        const usable = height - pad * 2;
+        return pad + (usable / 5) * i;
+      }
+
+      function pluckString(i, xRatio, force) {
+        const s = strings[i];
+        if (!s) return;
+        const now = performance.now();
+        if (!force && now - s.lastPluck < 140) return;
+        s.lastPluck = now;
+        s.amp = reducedMotion ? 3 : 16 + (5 - i) * 1.4;
+        s.energy = 1;
+        s.pluckX = Math.max(0.12, Math.min(0.88, xRatio || 0.5));
+        const info = maqamat[currentMaqam].strings[i];
+        activeNoteEl.textContent = `الوتر النشط: ${info.label} (${info.ratio})`;
+        playOudTone(info.freq);
+      }
+
+      function strumAll() {
+        strings.forEach((_, idx) => {
+          setTimeout(() => pluckString(idx, 0.45 + idx * 0.04, true), idx * 75);
+        });
+      }
+
+      maqamBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentMaqam = btn.dataset.maqam;
+          maqamBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          descEl.textContent = maqamat[currentMaqam].desc;
+          strumAll();
+        });
+      });
+
+      strumBtn.addEventListener('click', strumAll);
+
+      let prevY = null;
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xRatio = x / width;
+
+        strings.forEach((s, i) => {
+          const sy = stringY(i);
+          if (prevY !== null) {
+            const crossed = (prevY < sy && y >= sy) || (prevY > sy && y <= sy);
+            if (crossed || Math.abs(y - sy) < 6) {
+              pluckString(i, xRatio, false);
+            }
+          }
+        });
+        prevY = y;
+      });
+
+      canvas.addEventListener('pointerleave', () => { prevY = null; });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        let closest = 0;
+        let minDist = Infinity;
+        strings.forEach((_, i) => {
+          const d = Math.abs(y - stringY(i));
+          if (d < minDist) {
+            minDist = d;
+            closest = i;
+          }
+        });
+        pluckString(closest, x / width, true);
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle wooden soundboard rosette watermark in center
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(122, 83, 54, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.min(width, height) * 0.34, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.min(width, height) * 0.25, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Bridge and nut markers
+        ctx.strokeStyle = 'rgba(240, 231, 216, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(86, 20);
+        ctx.lineTo(86, height - 20);
+        ctx.moveTo(width - 110, 20);
+        ctx.lineTo(width - 110, height - 20);
+        ctx.stroke();
+        ctx.restore();
+
+        const data = maqamat[currentMaqam].strings;
+
+        strings.forEach((s, i) => {
+          const y0 = stringY(i);
+          s.phase += 0.36 + (5 - i) * 0.04;
+          s.amp *= 0.962;
+          s.energy *= 0.965;
+          if (s.amp < 0.05) s.amp = 0;
+
+          const startX = 86;
+          const endX = width - 110;
+          const span = Math.max(40, endX - startX);
+
+          // Glowing resonance halo when plucked
+          if (s.energy > 0.04) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(214, 140, 50, ${s.energy * 0.35})`;
+            ctx.lineWidth = 5 + s.energy * 4;
+            ctx.beginPath();
+            for (let step = 0; step <= 64; step++) {
+              const t = step / 64;
+              const x = startX + t * span;
+              const env = Math.sin(t * Math.PI);
+              const wave = Math.sin(t * Math.PI * 2 + s.phase) * s.amp * env * 0.5 +
+                           Math.sin(s.phase) * s.amp * env;
+              const y = y0 + wave;
+              if (step === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Primary vibrating string
+          ctx.save();
+          const thickness = 1 + i * 0.24;
+          ctx.lineWidth = thickness;
+          ctx.strokeStyle = s.energy > 0.08
+            ? `rgba(214, 140, 50, ${0.55 + s.energy * 0.45})`
+            : 'rgba(240, 231, 216, 0.38)';
+          ctx.beginPath();
+          for (let step = 0; step <= 80; step++) {
+            const t = step / 80;
+            const x = startX + t * span;
+            const env = Math.sin(t * Math.PI);
+            const harmonic = Math.sin(s.phase) * s.amp * env +
+                             Math.sin(s.phase * 2.1 + t * Math.PI * 2) * s.amp * 0.24 * env;
+            const y = y0 + harmonic;
+            if (step === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Right Arabic label (note name)
+          ctx.save();
+          ctx.font = '500 13px Cairo, sans-serif';
+          ctx.fillStyle = s.energy > 0.15 ? '#d68c32' : '#bfb29e';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(data[i].label, width - 16, y0);
+
+          // Left frequency readout
+          ctx.font = '400 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = s.energy > 0.15 ? '#d68c32' : '#8d7f6d';
+          ctx.textAlign = 'left';
+          ctx.fillText(data[i].ratio, 14, y0);
+          ctx.restore();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(draw);
+
+      // Gentle welcome pluck on load (visual only unless audio enabled)
+      if (!reducedMotion) {
+        setTimeout(() => pluckString(2, 0.5, true), 400);
+      }
+
+      // Form feedback
+      const form = document.getElementById('oud-form');
+      const statusEl = document.getElementById('oud-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.msg.value.trim()) {
+          statusEl.textContent = 'يرجى كتابة الاسم وتفاصيل المشروع قبل الإرسال.';
+          return;
+        }
+        statusEl.textContent = `أهلاً ${form.name.value.trim()}، وصلت رسالتك إلى استوديو عود وسنرد عليك قريباً.`;
+        form.reset();
+      });
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

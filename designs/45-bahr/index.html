@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="45-bahr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بحر — ليلى الساحلي · استوديو تصميم بحري وملاحة متوسطية</title>
+  <meta name="description" content="استوديو بحر لليلى الساحلي بين الإسكندرية وتونس: تصميم الخرائط الملاحية، بصرية علوم المحيطات، وواجهات القياس الهيدروغرافي.">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #091826;
+      --surface: #0f2336;
+      --surface-alt: #142e45;
+      --ink: #f2f5f7;
+      --ink-soft: #b3c6d4;
+      --ink-muted: #7d96aa;
+      --teal: #2b8c96;
+      --brass: #c99c4a;
+      --rule: rgba(242, 245, 247, 0.14);
+      --rule-brass: rgba(201, 156, 74, 0.36);
+      --font-sans: "Tajawal", system-ui, sans-serif;
+      --font-serif: "Amiri", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f2f5f7;
+      --surface: #e6edf2;
+      --surface-alt: #ffffff;
+      --ink: #091826;
+      --ink-soft: #354e63;
+      --ink-muted: #5c758a;
+      --teal: #1d7079;
+      --brass: #9b7228;
+      --rule: rgba(9, 24, 38, 0.14);
+      --rule-brass: rgba(155, 114, 40, 0.38);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.8;
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      position: relative;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    #bathymetry-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .vessel {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    .nautical-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .compass-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--brass);
+      display: grid;
+      place-items: center;
+      color: var(--brass);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nautical-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nautical-nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nautical-nav a:hover {
+      color: var(--brass);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border: 1px solid var(--rule-brass);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 64px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+      gap: 44px;
+      align-items: end;
+    }
+
+    .chart-ref {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--teal);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      display: block;
+      direction: ltr;
+      text-align: right;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5.4vw, 4.7rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    h1 .brass {
+      color: var(--brass);
+    }
+
+    .hero-copy {
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      max-width: 46ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-teal {
+      padding: 12px 24px;
+      background: var(--teal);
+      color: #f2f5f7;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid var(--teal);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-teal:hover {
+      background: #23747d;
+    }
+
+    .btn-brass-outline {
+      padding: 12px 22px;
+      background: transparent;
+      color: var(--brass);
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid var(--rule-brass);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-brass-outline:hover {
+      background: var(--brass);
+      color: #091826;
+    }
+
+    /* Depth Sounding Instrument Card */
+    .sounding-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--brass);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sounding-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--brass);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      direction: ltr;
+    }
+
+    .sounding-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sounding-metric span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .sounding-metric strong {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--ink);
+      font-weight: 500;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .sounding-note {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+    }
+
+    /* Sections */
+    .sec {
+      padding: 70px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 38px;
+      flex-wrap: wrap;
+    }
+
+    .sec-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--brass);
+      display: block;
+      margin-bottom: 6px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .sec-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sec-sub {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      max-width: 38ch;
+    }
+
+    /* Projects Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .chart-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-3px);
+    }
+
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--teal);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      direction: ltr;
+    }
+
+    .chart-depth {
+      color: var(--brass);
+    }
+
+    .chart-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .chart-card p {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
+    .chart-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .chart-tags span {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 3px 10px;
+      border: 1px solid var(--rule);
+    }
+
+    /* Nautical Logbook Timeline */
+    .logbook {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+
+    .logbook-header {
+      display: grid;
+      grid-template-columns: 140px 180px 1fr 120px;
+      gap: 16px;
+      padding: 14px 24px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--brass);
+    }
+
+    .log-entry {
+      display: grid;
+      grid-template-columns: 140px 180px 1fr 120px;
+      gap: 16px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+
+    .log-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--teal);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .log-coords {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .log-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .log-body p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .log-port {
+      text-align: left;
+      font-size: 0.86rem;
+      color: var(--brass);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .harbor-footer {
+      padding: 60px 0 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .harbor-footer h2 {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+
+    .harbor-footer p {
+      color: var(--ink-soft);
+      max-width: 44ch;
+    }
+
+    .harbor-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .harbor-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .harbor-link:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+
+    .harbor-link .mono {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--teal);
+      direction: ltr;
+    }
+
+    .footer-sign {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .charts-grid,
+      .harbor-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .logbook-header {
+        display: none;
+      }
+
+      .log-entry {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .log-port {
+        text-align: right;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bathymetry-canvas" aria-hidden="true"></canvas>
+
+  <div class="vessel">
+    <header class="nautical-header">
+      <a href="#top" class="brand">
+        <span class="compass-emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="12,5 14.5,12 12,19 9.5,12" fill="currentColor" opacity="0.25"/>
+            <polygon points="12,5 14.5,12 12,19 9.5,12"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">بحر</span>
+          <span class="brand-sub">ليلى الساحلي · الإسكندرية / تونس</span>
+        </div>
+      </a>
+
+      <nav class="nautical-nav" aria-label="التنقل الرئيسي">
+        <a href="#charts">الخرائط والمشاريع</a>
+        <a href="#logbook">دفتر الملاحة</a>
+        <a href="#contact">الميناء والمراسلة</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">
+          <span id="theme-label">وضع الخريطة النهارية</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="المقدمة البحرية">
+        <div>
+          <span class="chart-ref">MEDITERRANEAN HYDROGRAPHY · ALEXANDRIA / TUNIS</span>
+          <h1>نرسمُ للأعماق <span class="brass">خرائطها</span> وللتيارات صوتها</h1>
+          <p class="hero-copy">
+            أنا ليلى الساحلي، مصممة بحرية وباحثة في بصرية علوم المحيطات بين الإسكندرية وتونس. أعمل مع المعاهد الهيدروغرافية والموانئ والمتاحف البحرية على تحويل بيانات السونار والأعماق إلى خرائط ملاحية وواجهات دقيقة وهادئة.
+          </p>
+          <div class="hero-actions">
+            <a href="#charts" class="btn-teal">استكشاف المشاريع البحرية</a>
+            <a href="#logbook" class="btn-brass-outline">تصفح دفتر الرحلات</a>
+          </div>
+        </div>
+
+        <aside class="sounding-card" aria-label="قراءات الأعماق المباشرة">
+          <div class="sounding-head">
+            <span>BATHYMETRIC TELEMETRY</span>
+            <span id="cursor-depth">-1,240 m</span>
+          </div>
+          <div class="sounding-grid">
+            <div class="sounding-metric">
+              <span>حوض شرق المتوسط</span>
+              <strong>31.20°N 29.91°E</strong>
+            </div>
+            <div class="sounding-metric">
+              <span>خليج تونس</span>
+              <strong>36.80°N 10.18°E</strong>
+            </div>
+            <div class="sounding-metric">
+              <span>دقة الكنتور</span>
+              <strong>25 m ISO</strong>
+            </div>
+            <div class="sounding-metric">
+              <span>المشاريع المنجزة</span>
+              <strong>26 CHART</strong>
+            </div>
+          </div>
+          <p class="sounding-note">
+            حرّك المؤشر فوق الصفحة لملاحظة تداخل الموجات وخطوط الأعماق الهيدروغرافية في الخلفية.
+          </p>
+        </aside>
+      </section>
+
+      <section id="charts" class="sec" aria-labelledby="charts-title">
+        <div class="sec-head">
+          <div>
+            <span class="sec-code">01 / MARITIME & OCEANOGRAPHY WORKS</span>
+            <h2 id="charts-title">مشاريع الخرائط والتصميم البحري</h2>
+          </div>
+          <p class="sec-sub">أعمال مختارة تجمع بين دقة القياس الهيدروغرافي وجماليات المخطوطات الملاحية المتوسطية.</p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div>
+              <div class="chart-top">
+                <span>CHART-01 · BATHYMETRY</span>
+                <span class="chart-depth">MAX -4,390 m</span>
+              </div>
+              <h3>أطلس أعماق شرق البحر المتوسط</h3>
+              <p>
+                مشروع خرائط تفاعلية ومطبوعة يرسم تضاريس القاع البحري بين دلتا النيل وخندق هيلينيك، باستخدام تدرجات لونية دقيقة للعمق ومفاتيح قراءة عربية-لاتينية مخصصة للباحثين.
+              </p>
+            </div>
+            <div class="chart-tags">
+              <span>رسم خرائط الأعماق</span>
+              <span>المعهد القومي لعلوم البحار</span>
+              <span>٢٠٢٥</span>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div>
+              <div class="chart-top">
+                <span>UI-02 · SONAR INTERFACE</span>
+                <span class="chart-depth">REALTIME 12Hz</span>
+              </div>
+              <h3>واجهة أجهزة القياس الهيدروغرافي «موج-٤»</h3>
+              <p>
+                تصميم لوحة تشغيل ليلية ونهارية لقوارب المسح البحري الذاتية، تضمن قراءة واضحة لبيانات الملوحة والعمق واتجاه التيار تحت شمس الظهيرة أو أثناء الإبحار الليلي.
+              </p>
+            </div>
+            <div class="chart-tags">
+              <span>واجهات بحرية</span>
+              <span>وضع ليلي / نهاري</span>
+              <span>٢٠٢٤</span>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div>
+              <div class="chart-top">
+                <span>EXH-03 · ARCHIVE MAP</span>
+                <span class="chart-depth">1154 CE → 2024</span>
+              </div>
+              <h3>معرض «خرائط الإدريسي والبحر» — الإسكندرية</h3>
+              <p>
+                هوية بصرية وخرائط تفاعلية تقارن مسارات السفن التجارية في القرن الثاني عشر بالمسارات البحرية المعاصرة، مع مطبوعات بصرية على ورق قطني مقاوم للرطوبة.
+              </p>
+            </div>
+            <div class="chart-tags">
+              <span>تصميم معارض</span>
+              <span>أرشيف ملاحي</span>
+              <span>٢٠٢٤</span>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div>
+              <div class="chart-top">
+                <span>WAY-04 · HARBOR SYSTEM</span>
+                <span class="chart-depth">CARTHAGE PORT</span>
+              </div>
+              <h3>نظام التوجيه الملاحي لمرسى قرطاج</h3>
+              <p>
+                تصميم لوحات إرشادية ومخططات أرصفة مقاومة للأملاح البحرية، تستلهم رموز الملاحة الدولية والنقوش البحرية التونسية التقليدية بوضوح عالٍ من مسافات بعيدة.
+              </p>
+            </div>
+            <div class="chart-tags">
+              <span>توجيه معماري وبحري</span>
+              <span>تونس</span>
+              <span>٢٠٢٣</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="logbook" class="sec" aria-labelledby="logbook-title">
+        <div class="sec-head">
+          <div>
+            <span class="sec-code">02 / NAUTICAL LOGBOOK</span>
+            <h2 id="logbook-title">دفتر الملاحة والسيرة المهنية</h2>
+          </div>
+          <p class="sec-sub">محطات مهنية وبحثية بين موانئ شمال أفريقيا ومراكز أبحاث البحر المتوسط.</p>
+        </div>
+
+        <div class="logbook">
+          <div class="logbook-header" aria-hidden="true">
+            <span>الفترة</span>
+            <span>الإحداثيات</span>
+            <span>المحطة والدور</span>
+            <span style="text-align:left;">الميناء</span>
+          </div>
+
+          <div class="log-entry">
+            <span class="log-date">2021 — NOW</span>
+            <span class="log-coords">31°12'N · 29°55'E</span>
+            <div class="log-body">
+              <h3>مؤسِّسة ومديرة التصميم — استوديو بحر</h3>
+              <p>تطوير الخرائط العلمية وواجهات الأجهزة البحرية والهويات البصرية للمؤسسات الساحلية والمتاحف.</p>
+            </div>
+            <span class="log-port">الإسكندرية / تونس</span>
+          </div>
+
+          <div class="log-entry">
+            <span class="log-date">2018 — 2021</span>
+            <span class="log-coords">36°48'N · 10°10'E</span>
+            <div class="log-body">
+              <h3>مصممة بيانات هيدروغرافية — مركز أبحاث سواحل المتوسط</h3>
+              <p>تحويل بيانات المسح الصوتي للقاع إلى تقارير بصرية وأطالس بيئية لحماية الشعاب والمروج البحرية.</p>
+            </div>
+            <span class="log-port">تونس</span>
+          </div>
+
+          <div class="log-entry">
+            <span class="log-date">2015 — 2018</span>
+            <span class="log-coords">31°12'N · 29°54'E</span>
+            <div class="log-body">
+              <h3>باحثة في تاريخ الخرائط البحرية — مختبر التراث المتوسطي</h3>
+              <p>توثيق الخرائط البورتولانية العربية والمتوسطية وإعداد نسخ رقمية عالية الدقة للعرض المتحفي.</p>
+            </div>
+            <span class="log-port">الإسكندرية</span>
+          </div>
+        </div>
+      </section>
+
+      <footer id="contact" class="harbor-footer">
+        <div>
+          <h2>راسل الميناء</h2>
+          <p>
+            أرحب بالتعاون مع مراكز أبحاث المحيطات، المتاحف البحرية، وشركات التكنولوجيا الملاحية في مشاريع الخرائط والواجهات البصرية.
+          </p>
+        </div>
+        <div class="harbor-links">
+          <a class="harbor-link" href="mailto:layla@bahr-studio.org">
+            <span>البريد المباشر</span>
+            <span class="mono">layla@bahr-studio.org</span>
+          </a>
+          <a class="harbor-link" href="#charts">
+            <span>أرشيف الخرائط الملاحية</span>
+            <span class="mono">CHARTS INDEX ↑</span>
+          </a>
+        </div>
+      </footer>
+
+      <div class="footer-sign">
+        <span>© ٢٠٢٦ استوديو بحر — ليلى الساحلي</span>
+        <span style="font-family: var(--font-mono); direction: ltr;">ALEXANDRIA · TUNIS · MEDITERRANEAN</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      // 1. Light / Dark mode toggle
+      const toggleBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const root = document.documentElement;
+
+      toggleBtn.addEventListener("click", () => {
+        const isLight = root.getAttribute("data-theme") === "light";
+        if (isLight) {
+          root.removeAttribute("data-theme");
+          toggleBtn.setAttribute("aria-pressed", "false");
+          themeLabel.textContent = "وضع الخريطة النهارية";
+        } else {
+          root.setAttribute("data-theme", "light");
+          toggleBtn.setAttribute("aria-pressed", "true");
+          themeLabel.textContent = "وضع الإبحار الليلي";
+        }
+      });
+
+      // 2. Canvas 2D Wave-Interference Bathymetry Contours
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const canvas = document.getElementById("bathymetry-canvas");
+      const ctx = canvas.getContext("2d");
+      const cursorDepth = document.getElementById("cursor-depth");
+
+      let w = 0;
+      let h = 0;
+      let targetX = 0.5;
+      let targetY = 0.45;
+      let curX = 0.5;
+      let curY = 0.45;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        targetX = e.clientX / Math.max(w, 1);
+        targetY = e.clientY / Math.max(h, 1);
+        const depth = Math.round(320 + targetY * 3100 + Math.sin(targetX * Math.PI) * 480);
+        cursorDepth.textContent = `-${depth.toLocaleString("en-US")} m`;
+      }, { passive: true });
+
+      function drawBathymetry(t) {
+        ctx.clearRect(0, 0, w, h);
+
+        if (!prefersReduced) {
+          curX += (targetX - curX) * 0.05;
+          curY += (targetY - curY) * 0.05;
+        }
+
+        const isLight = root.getAttribute("data-theme") === "light";
+        const tealStroke = isLight ? "rgba(29, 112, 121, 0.16)" : "rgba(43, 140, 150, 0.22)";
+        const brassStroke = isLight ? "rgba(155, 114, 40, 0.14)" : "rgba(201, 156, 74, 0.18)";
+
+        const px = curX * w;
+        const py = curY * h;
+        const time = prefersReduced ? 0 : t * 0.00045;
+
+        const lines = 15;
+        const stepX = 24;
+
+        for (let i = 0; i < lines; i++) {
+          const ratio = i / (lines - 1);
+          const baseY = h * (0.08 + ratio * 0.88);
+          const isBrass = i % 4 === 1;
+
+          ctx.beginPath();
+          ctx.strokeStyle = isBrass ? brassStroke : tealStroke;
+          ctx.lineWidth = isBrass ? 1.25 : 1;
+
+          for (let x = 0; x <= w + stepX; x += stepX) {
+            // Primary Mediterranean swell + secondary wave interference
+            const wave1 = Math.sin(x * 0.0042 + time + i * 0.55) * 18;
+            const wave2 = Math.cos(x * 0.0095 - time * 1.3 + i * 0.9) * 8;
+
+            // Smooth bathymetric deflection around cursor
+            const dx = x - px;
+            const dy = baseY - py;
+            const dist = Math.hypot(dx, dy);
+            const ripple = Math.exp(-dist * 0.0045) * Math.cos(dist * 0.032 - time * 4.2) * 26;
+
+            const y = baseY + wave1 + wave2 + ripple;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      resize();
+      window.addEventListener("resize", () => {
+        resize();
+        drawBathymetry(0);
+      });
+
+      if (prefersReduced) {
+        drawBathymetry(0);
+      } else {
+        function loop(t) {
+          drawBathymetry(t);
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

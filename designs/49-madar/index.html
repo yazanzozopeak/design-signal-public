@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="49-madar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدار — استوديو واجهات ثلاثية الأبعاد وتجارب رقمية | دبي / القاهرة</title>
+  <meta name="description" content="استوديو مدار لهندسة الواجهات ثلاثية الأبعاد والتجارب الرقمية التفاعلية بين دبي والقاهرة." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0a0b0e;
+      --surface: rgba(18, 21, 27, 0.72);
+      --surface-solid: #11141a;
+      --silver: #e8ecf0;
+      --slate: #8b95a3;
+      --slate-dim: #5e6775;
+      --bronze: #d1723b;
+      --bronze-soft: rgba(209, 114, 59, 0.14);
+      --line: rgba(232, 236, 240, 0.12);
+      --line-strong: rgba(232, 236, 240, 0.24);
+      --font-display: 'Changa', system-ui, sans-serif;
+      --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--obsidian);
+      color: var(--silver);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--obsidian);
+      color: var(--silver);
+      line-height: 1.72;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #madar-webgl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: embed;
+      font-size: 0.8rem;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 11, 14, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--silver);
+    }
+
+    .brand-loc {
+      font-size: 0.78rem;
+      color: var(--slate);
+      border-right: 1px solid var(--line-strong);
+      padding-right: 12px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-size: 0.88rem;
+      color: var(--slate);
+    }
+
+    .nav a:hover {
+      color: var(--silver);
+    }
+
+    .orbit-toggle {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: rgba(18, 21, 27, 0.75);
+      color: var(--silver);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .orbit-toggle:hover {
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding-block: clamp(56px, 8vw, 110px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 40px;
+      align-items: end;
+      width: 100%;
+    }
+
+    .hero-panel {
+      background: rgba(10, 11, 14, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      padding: clamp(28px, 4vw, 48px);
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--bronze);
+      margin-bottom: 16px;
+      display: block;
+      direction: ltr;
+      text-align: right;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.9vw, 4.35rem);
+      font-weight: 700;
+      line-height: 1.14;
+      color: var(--silver);
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.03rem;
+      color: var(--slate);
+      max-width: 54ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-bronze {
+      background: var(--bronze);
+      color: #0a0b0e;
+      border: 1px solid var(--bronze);
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.25s ease;
+    }
+
+    .btn-bronze:hover {
+      opacity: 0.9;
+    }
+
+    .btn-ghost {
+      background: rgba(18, 21, 27, 0.65);
+      color: var(--silver);
+      border: 1px solid var(--line-strong);
+      padding: 12px 22px;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--bronze);
+    }
+
+    .hero-telemetry {
+      background: rgba(10, 11, 14, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .tel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+
+    .tel-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .tel-k {
+      color: var(--slate);
+    }
+
+    .tel-v {
+      color: var(--silver);
+      font-weight: 500;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(56px, 7vw, 96px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--bronze);
+      display: block;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--slate);
+      max-width: 46ch;
+      font-size: 0.94rem;
+    }
+
+    /* Frosted Arabic Case Cards */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.4s var(--ease), border-color 0.3s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+    }
+
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--bronze);
+    }
+
+    .case-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.3;
+      color: var(--silver);
+    }
+
+    .case-card p {
+      color: var(--slate);
+      font-size: 0.92rem;
+    }
+
+    .case-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+
+    .case-metric {
+      color: var(--silver);
+      font-family: var(--font-mono);
+      direction: ltr;
+    }
+
+    /* Interactive Capability Matrix */
+    .matrix-shell {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .matrix-tabs {
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .matrix-tab {
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--slate);
+      text-align: right;
+      padding: 22px 24px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .matrix-tab:last-child {
+      border-bottom: 0;
+    }
+
+    .matrix-tab[aria-selected="true"] {
+      background: var(--bronze-soft);
+      color: var(--silver);
+      border-right: 3px solid var(--bronze);
+    }
+
+    .matrix-tab strong {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .matrix-detail {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      justify-content: space-between;
+    }
+
+    .matrix-detail h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--silver);
+    }
+
+    .matrix-detail p {
+      color: var(--slate);
+      font-size: 0.96rem;
+      max-width: 58ch;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .spec-box {
+      border: 1px solid var(--line);
+      padding: 14px;
+      background: rgba(10, 11, 14, 0.45);
+    }
+
+    .spec-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+
+    .spec-box strong {
+      font-size: 0.92rem;
+      color: var(--silver);
+      font-weight: 600;
+    }
+
+    /* Studio Story */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+    }
+
+    .studio-box {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      padding: 32px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .studio-box p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    .team-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .team-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    .team-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      padding: 32px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--slate);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(10, 11, 14, 0.72);
+      color: var(--silver);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--bronze);
+    }
+
+    .form-status {
+      font-size: 0.86rem;
+      color: var(--bronze);
+      min-height: 1.4em;
+    }
+
+    footer {
+      padding-block: 30px;
+      font-size: 0.82rem;
+      color: var(--slate);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .cases-grid,
+      .matrix-shell,
+      .studio-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .matrix-tabs {
+        border-left: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+      .brand-loc {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="madar-webgl" aria-hidden="true"></canvas>
+
+  <div class="content-layer">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">مدار</span>
+          <span class="brand-loc">استوديو واجهات ثلاثية الأبعاد · دبي / القاهرة</span>
+        </a>
+
+        <nav class="nav" aria-label="التنقل الرئيسي">
+          <a href="#cases">الأعمال</a>
+          <a href="#matrix">مصفوفة القدرات</a>
+          <a href="#studio">عن الاستوديو</a>
+          <a href="#contact">ابدأ مشروعاً</a>
+        </nav>
+
+        <button type="button" class="orbit-toggle" id="orbit-toggle" aria-pressed="false">
+          إيقاف الدوران
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-panel">
+            <span class="hero-kicker">THREE.JS // REALTIME INTERACTIVE ENGINEERING</span>
+            <h1>نُهندس تجارب رقمية ثلاثية الأبعاد تتحرك بدقة فلكية</h1>
+            <p class="hero-lead">
+              «استوديو مدار» فريق هندسي-إبداعي يعمل بين دبي والقاهرة، يبني واجهات تفاعلية فائقة السلاسة، عروض منتجات ثلاثية الأبعاد، ومنصات ويب معاصرة تجمع بين الأداء العالي والجمالية المعدنية المتقنة.
+            </p>
+            <div class="hero-actions">
+              <a href="#cases" class="btn-bronze">استعراض دراسات الحالة</a>
+              <a href="#matrix" class="btn-ghost">مصفوفة القدرات التقنية</a>
+            </div>
+          </div>
+
+          <aside class="hero-telemetry" aria-label="مؤشرات المشهد ثلاثي الأبعاد">
+            <div class="tel-row">
+              <span class="tel-k">محرك الرسوميات</span>
+              <span class="tel-v mono">Three.js r170 PBR</span>
+            </div>
+            <div class="tel-row">
+              <span class="tel-k">المقرات</span>
+              <span class="tel-v">حي دبي للتصميم · الزمالك، القاهرة</span>
+            </div>
+            <div class="tel-row">
+              <span class="tel-k">معدل الإطارات المستهدف</span>
+              <span class="tel-v mono">60 FPS / Adaptive DPR</span>
+            </div>
+            <div class="tel-row">
+              <span class="tel-k">المشاريع المسلّمة</span>
+              <span class="tel-v">42 تجربة رقمية تفاعلية</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="cases" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">01 // SELECTED CASES</span>
+              <h2>دراسات الحالة المختارة</h2>
+            </div>
+            <p class="section-sub">
+              منتجات رقمية، عروض فضائية ومعمارية، ومنصات تفاعلية صُممت وبرمجت من الصفر لتعمل بسلاسة على المتصفحات والهواتف.
+            </p>
+          </div>
+
+          <div class="cases-grid">
+            <article class="case-card">
+              <div class="case-top">
+                <span>معاينة ثلاثية الأبعاد للمنتجات</span>
+                <span class="mono">2025 · WEBGL</span>
+              </div>
+              <h3>منصة «سُهيل» لتخصيص المركبات الكهربائية</h3>
+              <p>
+                محرك تخصيص فوري في المتصفح يعرض انعكاسات الطلاء المعدني والإضاءة المحيطة بدقة PBR، مع تبديل فوري بين المقصورة والألوان في أقل من 120 مللي ثانية.
+              </p>
+              <div class="case-footer">
+                <span>شركة تنقّل ذكي · دبي</span>
+                <span class="case-metric">+41% Time on Page</span>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-top">
+                <span>توأم رقمي معماري</span>
+                <span class="mono">2025 · THREE.JS</span>
+              </div>
+              <h3>المخطط التفاعلي لمتحف المستقبل البحري</h3>
+              <p>
+                نموذج ثلاثي الأبعاد تفاعلي للمبنى والمرافق يتيح للزوار استكشاف القاعات والارتفاعات وحجز الجولات مباشرة عبر واجهة عربية سلسة.
+              </p>
+              <div class="case-footer">
+                <span>هيئة ثقافية · أبوظبي</span>
+                <span class="case-metric">1.8MB Compressed GLB</span>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-top">
+                <span>تصوير بيانات فوري</span>
+                <span class="mono">2024 · GLSL SHADERS</span>
+              </div>
+              <h3>مرصد «أفق» لحركة الملاحة الجوية الإقليمية</h3>
+              <p>
+                خريطة مدارية تفاعلية تعرض أكثر من أربعة آلاف مسار جوي حي باستخدام مظللات GLSL مخصصة لمراقبة الكثافة التشغيلية والتأخيرات اللحظية.
+              </p>
+              <div class="case-footer">
+                <span>مجموعة طيران إقليمية · القاهرة / دبي</span>
+                <span class="case-metric">60 FPS @ 4,000 Paths</span>
+              </div>
+            </article>
+
+            <article class="case-card">
+              <div class="case-top">
+                <span>نظام تصميم وحركة</span>
+                <span class="mono">2024 · DESIGN OPS</span>
+              </div>
+              <h3>الهوية التفاعلية لمختبرات «نجم» للذكاء الاصطناعي</h3>
+              <p>
+                بناء موقع إطلاقي ونظام مكونات عربي-إنجليزي متكامل مع مشاهد فيزيائية دقيقة وتفاعل مؤشر يواكب هوية العلامة العلمية.
+              </p>
+              <div class="case-footer">
+                <span>شركة تقنية عميقة · الرياض / دبي</span>
+                <span class="case-metric">99 Lighthouse Perf</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="matrix" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">02 // CAPABILITY MATRIX</span>
+              <h2>مصفوفة القدرات التقنية</h2>
+            </div>
+            <p class="section-sub">
+              اختر المجال لاستعراض الأدوات، المنهجية الهندسية، ومعايير الأداء التي نلتزم بها في كل مشروع.
+            </p>
+          </div>
+
+          <div class="matrix-shell">
+            <div class="matrix-tabs" role="tablist" aria-label="مجالات قدرات استوديو مدار">
+              <button type="button" class="matrix-tab" role="tab" aria-selected="true" data-cap="webgl">
+                <strong>الرسوميات التفاعلية 3D</strong>
+                <span class="mono">01</span>
+              </button>
+              <button type="button" class="matrix-tab" role="tab" aria-selected="false" data-cap="frontend">
+                <strong>هندسة الواجهات الفائقة</strong>
+                <span class="mono">02</span>
+              </button>
+              <button type="button" class="matrix-tab" role="tab" aria-selected="false" data-cap="systems">
+                <strong>أنظمة التصميم العربية</strong>
+                <span class="mono">03</span>
+              </button>
+              <button type="button" class="matrix-tab" role="tab" aria-selected="false" data-cap="proto">
+                <strong>النماذج الأولية السريعة</strong>
+                <span class="mono">04</span>
+              </button>
+            </div>
+
+            <div class="matrix-detail" id="matrix-panel" role="tabpanel">
+              <div>
+                <span class="mono" style="color: var(--bronze); display: block; margin-bottom: 10px;" id="cap-code">DOMAIN // 01 · REALTIME 3D</span>
+                <h3 id="cap-title">مشاهد WebGL ومواد PBR مضغوطة للأداء</h3>
+                <p id="cap-desc">
+                  نكتب مشاهد Three.js ومظللات GLSL مخصصة تعمل بسلاسة على الهواتف المتوسطة وأجهزة الحاسوب على حد سواء، مع ضغط Draco/KTX2 للأصول ثلاثية الأبعاد وإدارة دقيقة للذاكرة الرسومية.
+                </p>
+              </div>
+              <div class="spec-grid">
+                <div class="spec-box">
+                  <span>التقنيات الأساسية</span>
+                  <strong class="mono" id="cap-stack">Three.js · GLSL · WebGPU</strong>
+                </div>
+                <div class="spec-box">
+                  <span>معيار الأداء</span>
+                  <strong id="cap-perf">60 إطاراً/ثانية ثابتة</strong>
+                </div>
+                <div class="spec-box">
+                  <span>مدة التسليم المعتادة</span>
+                  <strong id="cap-time">4 إلى 8 أسابيع</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="studio" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">03 // STUDIO</span>
+              <h2>عن استوديو مدار</h2>
+            </div>
+          </div>
+
+          <div class="studio-grid">
+            <div class="studio-box">
+              <h3 style="font-family: var(--font-display); font-size: 1.5rem;">هندسة بصرية عربية بمعايير عالمية</h3>
+              <p>
+                انطلق «استوديو مدار» عام 2021 بشراكة بين مهندسي رسوميات ومصممي تفاعل في دبي والقاهرة، بهدف سد الفجوة بين التصميم العربي الأصيل وبين تقنيات الويب ثلاثي الأبعاد.
+              </p>
+              <p>
+                نؤمن بأن الحركة والعمق الفراغي ليسا زينة بصرية، بل أداة لتوضيح المنتجات المعقدة وبناء انطباع تقني لا يُنسى للمؤسسات الطموحة في المنطقة العربية.
+              </p>
+            </div>
+
+            <div class="studio-box">
+              <h3 style="font-family: var(--font-display); font-size: 1.35rem;">الفريق المؤسس</h3>
+              <div class="team-list">
+                <div class="team-row">
+                  <strong>طارق الشريف</strong>
+                  <span style="color: var(--slate);">المدير التقني وهندسة WebGL · دبي</span>
+                </div>
+                <div class="team-row">
+                  <strong>سلمى الديب</strong>
+                  <span style="color: var(--slate);">المديرة الإبداعية وتصميم التفاعل · القاهرة</span>
+                </div>
+                <div class="team-row">
+                  <strong>عمر النجار</strong>
+                  <span style="color: var(--slate);">مهندس مظللات وتصميم حركي · دبي</span>
+                </div>
+                <div class="team-row">
+                  <strong>نور الدين حسن</strong>
+                  <span style="color: var(--slate);">معمارية الواجهات والأداء · القاهرة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">04 // LAUNCH</span>
+              <h2>ابدأ مشروعك الرقمي القادم معنا</h2>
+            </div>
+            <p class="section-sub">
+              شاركنا فكرة منتجك أو إطلاقك القادم لنعد لك تصوراً تقنياً أولياً وجدولاً زمنياً واضحاً.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3 style="font-family: var(--font-display); font-size: 1.4rem;">مكاتب الاستوديو</h3>
+              <div class="tel-row">
+                <span class="tel-k">البريد المباشر</span>
+                <a href="mailto:hello@madar-studio.io" class="tel-v mono">hello@madar-studio.io</a>
+              </div>
+              <div class="tel-row">
+                <span class="tel-k">دبي</span>
+                <span class="tel-v">حي دبي للتصميم (d3)، المبنى 7</span>
+              </div>
+              <div class="tel-row">
+                <span class="tel-k">القاهرة</span>
+                <span class="tel-v">الزمالك، شارع 26 يوليو</span>
+              </div>
+              <div class="tel-row">
+                <span class="tel-k">الحجز المتاح</span>
+                <span class="tel-v" style="color: var(--bronze);">مايو — يوليو 2026</span>
+              </div>
+            </div>
+
+            <form class="contact-card" id="madar-form" novalidate>
+              <div class="field">
+                <label for="md-name">الاسم والجهة</label>
+                <input id="md-name" name="name" type="text" placeholder="مثال: ريم الكعبي — شركة تقنية" required />
+              </div>
+              <div class="field">
+                <label for="md-brief">وصف التجربة المطلوبة</label>
+                <textarea id="md-brief" name="brief" rows="4" placeholder="هل هو موقع إطلاقي ثلاثي الأبعاد، معاينة منتج، أم نظام واجهات؟" required></textarea>
+              </div>
+              <button type="submit" class="btn-bronze" style="justify-self: start; cursor: pointer;">إرسال ملخص المشروع</button>
+              <p class="form-status" id="madar-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 استوديو مدار. دبي · القاهرة.</span>
+        <span class="mono">MADAR 3D INTERFACES &amp; DIGITAL EXPERIENCES</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    // Capability Matrix interactivity
+    const capabilities = {
+      webgl: {
+        code: 'DOMAIN // 01 · REALTIME 3D',
+        title: 'مشاهد WebGL ومواد PBR مضغوطة للأداء',
+        desc: 'نكتب مشاهد Three.js ومظللات GLSL مخصصة تعمل بسلاسة على الهواتف المتوسطة وأجهزة الحاسوب على حد سواء، مع ضغط Draco/KTX2 للأصول ثلاثية الأبعاد وإدارة دقيقة للذاكرة الرسومية.',
+        stack: 'Three.js · GLSL · WebGPU',
+        perf: '60 إطاراً/ثانية ثابتة',
+        time: '4 إلى 8 أسابيع'
+      },
+      frontend: {
+        code: 'DOMAIN // 02 · FRONTEND ARCHITECTURE',
+        title: 'هندسة واجهات تفاعلية عالية الاستجابة',
+        desc: 'بناء تطبيقات ويب حديثة تدعم العربية (RTL) واللغات المتعددة من الجذور، مع انتقالات سلسة، معايير وصول عالية، وأداء ممتاز في مؤشرات Core Web Vitals.',
+        stack: 'TypeScript · Vite · CSS Grid',
+        perf: '98+ Lighthouse Score',
+        time: '3 إلى 6 أسابيع'
+      },
+      systems: {
+        code: 'DOMAIN // 03 · ARABIC DESIGN SYSTEMS',
+        title: 'أنظمة تصميم ومكونات ثنائية الاتجاه',
+        desc: 'تطوير مكتبات مكونات موحدة تراعي توازن الخطوط العربية والأرقام الهندسية والتباين العالي في الأوضاع الداكنة والفاتحة لتسريع عمل فرق المنتج.',
+        stack: 'Design Tokens · Figma · Web Components',
+        perf: 'دعم كامل RTL / LTR',
+        time: '4 إلى 6 أسابيع'
+      },
+      proto: {
+        code: 'DOMAIN // 04 · INTERACTIVE PROTOTYPES',
+        title: 'نماذج أولية تفاعلية للمستثمرين والمعارض',
+        desc: 'تحويل المفاهيم الهندسية والمعمارية إلى تجارب حية قابلة للمس والاستكشاف خلال أسبوعين لاختبار الفكرة أو عرضها في المؤتمرات الكبرى.',
+        stack: 'Interactive WebGL · Motion · Audio',
+        perf: 'جاهز للعرض المباشر',
+        time: '2 إلى 3 أسابيع'
+      }
+    };
+
+    const tabs = document.querySelectorAll('.matrix-tab');
+    const capCode = document.getElementById('cap-code');
+    const capTitle = document.getElementById('cap-title');
+    const capDesc = document.getElementById('cap-desc');
+    const capStack = document.getElementById('cap-stack');
+    const capPerf = document.getElementById('cap-perf');
+    const capTime = document.getElementById('cap-time');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.cap;
+        const item = capabilities[key];
+        if (!item) return;
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        capCode.textContent = item.code;
+        capTitle.textContent = item.title;
+        capDesc.textContent = item.desc;
+        capStack.textContent = item.stack;
+        capPerf.textContent = item.perf;
+        capTime.textContent = item.time;
+      });
+    });
+
+    // Contact form
+    const form = document.getElementById('madar-form');
+    const statusEl = document.getElementById('madar-status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.name.value.trim() || !form.brief.value.trim()) {
+        statusEl.textContent = 'يرجى تعبئة الاسم ووصف التجربة قبل الإرسال.';
+        return;
+      }
+      statusEl.textContent = `شكراً ${form.name.value.trim()}، استلم فريق مدار ملخص مشروعك وسنتواصل خلال يوم عمل.`;
+      form.reset();
+    });
+
+    // Three.js r170 Sculptural Metallic PBR Torus-Ring & Orbital Spheres
+    const canvas = document.getElementById('madar-webgl');
+    const orbitToggle = document.getElementById('orbit-toggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = reducedMotion;
+
+    if (paused) {
+      orbitToggle.setAttribute('aria-pressed', 'true');
+      orbitToggle.textContent = 'تشغيل الدوران';
+    }
+
+    orbitToggle.addEventListener('click', () => {
+      paused = !paused;
+      orbitToggle.setAttribute('aria-pressed', String(paused));
+      orbitToggle.textContent = paused ? 'تشغيل الدوران' : 'إيقاف الدوران';
+    });
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.2, 8.6);
+
+      // Procedural studio environment for crisp metallic PBR reflections
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x0b0d12);
+
+      const panelGeo = new THREE.PlaneGeometry(10, 6);
+      const warmPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xd1723b, side: THREE.DoubleSide }));
+      warmPanel.position.set(6, 4, 4);
+      warmPanel.lookAt(0, 0, 0);
+      envScene.add(warmPanel);
+
+      const silverPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xdde5ee, side: THREE.DoubleSide }));
+      silverPanel.position.set(-7, 5, 3);
+      silverPanel.lookAt(0, 0, 0);
+      envScene.add(silverPanel);
+
+      const rimPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x627084, side: THREE.DoubleSide }));
+      rimPanel.position.set(0, -6, -4);
+      rimPanel.lookAt(0, 0, 0);
+      envScene.add(rimPanel);
+
+      const envRT = pmrem.fromScene(envScene, 0.04);
+      scene.environment = envRT.texture;
+      pmrem.dispose();
+
+      // Lighting
+      const keyLight = new THREE.DirectionalLight(0xffcfad, 2.2);
+      keyLight.position.set(5, 6, 5);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xbcd0e6, 1.4);
+      fillLight.position.set(-6, -2, 4);
+      scene.add(fillLight);
+
+      const bronzePoint = new THREE.PointLight(0xd1723b, 3.2, 18);
+      bronzePoint.position.set(2.5, -1.5, 3.5);
+      scene.add(bronzePoint);
+
+      // Sculptural Assembly
+      const rig = new THREE.Group();
+      rig.position.set(-1.35, 0.1, 0);
+      scene.add(rig);
+
+      const brushedSilverMat = new THREE.MeshStandardMaterial({
+        color: 0xd8dfe6,
+        metalness: 0.92,
+        roughness: 0.22
+      });
+
+      const moltenBronzeMat = new THREE.MeshStandardMaterial({
+        color: 0xd1723b,
+        metalness: 0.9,
+        roughness: 0.2
+      });
+
+      const darkObsidianMat = new THREE.MeshStandardMaterial({
+        color: 0x1c2028,
+        metalness: 0.86,
+        roughness: 0.28
+      });
+
+      // Outer primary sculpted torus ring
+      const outerTorus = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.19, 48, 160), brushedSilverMat);
+      outerTorus.rotation.x = 0.55;
+      outerTorus.rotation.y = -0.35;
+      rig.add(outerTorus);
+
+      // Secondary tilted bronze orbital ring
+      const innerTorus = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.09, 36, 128), moltenBronzeMat);
+      innerTorus.rotation.x = -0.7;
+      innerTorus.rotation.y = 0.6;
+      rig.add(innerTorus);
+
+      // Fine hairline equatorial ring
+      const fineRing = new THREE.Mesh(new THREE.TorusGeometry(2.95, 0.022, 16, 160), darkObsidianMat);
+      fineRing.rotation.x = 1.25;
+      rig.add(fineRing);
+
+      // Central core sphere
+      const coreSphere = new THREE.Mesh(new THREE.SphereGeometry(0.68, 48, 48), darkObsidianMat);
+      rig.add(coreSphere);
+
+      // Orbital metallic spheres
+      const satellites = [];
+      const satSpecs = [
+        { r: 2.35, size: 0.2, mat: moltenBronzeMat, speed: 0.55, offset: 0.2, tilt: 0.55 },
+        { r: 1.62, size: 0.14, mat: brushedSilverMat, speed: -0.82, offset: 2.1, tilt: -0.7 },
+        { r: 2.95, size: 0.11, mat: moltenBronzeMat, speed: 0.36, offset: 4.2, tilt: 1.25 }
+      ];
+
+      satSpecs.forEach((spec) => {
+        const pivot = new THREE.Group();
+        pivot.rotation.x = spec.tilt;
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(spec.size, 32, 32), spec.mat);
+        sphere.position.set(spec.r, 0, 0);
+        pivot.add(sphere);
+        rig.add(pivot);
+        satellites.push({ pivot, speed: spec.speed, angle: spec.offset });
+      });
+
+      let targetX = 0, targetY = 0;
+      window.addEventListener('pointermove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 0.45;
+      }, { passive: true });
+
+      function onResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        rig.position.x = window.innerWidth < 960 ? 0 : -1.35;
+      }
+      window.addEventListener('resize', onResize);
+      onResize();
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        if (!paused) {
+          outerTorus.rotation.z += dt * 0.16;
+          outerTorus.rotation.y += dt * 0.11;
+          innerTorus.rotation.z -= dt * 0.24;
+          innerTorus.rotation.x += dt * 0.14;
+          fineRing.rotation.z += dt * 0.08;
+
+          satellites.forEach((s) => {
+            s.angle += dt * s.speed;
+            s.pivot.rotation.y = s.angle;
+          });
+        }
+
+        const scrollFactor = Math.min(window.scrollY / 1600, 1.4);
+        rig.rotation.y += ((targetX + scrollFactor * 0.7) - rig.rotation.y) * 0.05;
+        rig.rotation.x += ((targetY - scrollFactor * 0.2) - rig.rotation.x) * 0.05;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    } catch (err) {
+      // Graceful fallback if WebGL is unavailable
+      canvas.style.display = 'none';
+    }
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>

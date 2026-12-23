@@ -1,23 +1,64 @@
-# Your Name
+# Signal · 50 Creative Editions (design-signal-public)
 
-> Your Name — Your Role. Portfolio template.
+> 50 standalone, zero-build creative portfolio designs (40 English LTR + 10 Native Arabic RTL) inspired by Signal, published on branch `creative-collection-10`.
 
-## Profile
+## Discovery & Machine-Readable Indexes
+- [JSON Catalog (all 50 designs, structured metadata)](https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/catalog.json) — local: `designs/catalog.json`
+- [Full LLM Reference (palettes, fonts, engines, features)](https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/llms-full.txt) — local: `llms-full.txt`
+- [AI Coding Agent Playbook](https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/AGENTS.md) — local: `AGENTS.md`
+- [Interactive Gallery Hub (Live Preview)](https://yazanzozopeak.github.io/design-signal-public/designs/) — local: `designs/index.html`
+- [Original Signal Template NL / EN](https://yazanzozopeak.github.io/design-signal-public/) — local: `index.html`, `en/index.html`
 
-- Name: Your Name
-- Role: Your Role · Specialty
-- Location: Your City, Country
-- Contact: you@example.com
-- Portfolio: https://example.com/
-- GitHub: https://github.com/your-username
-- LinkedIn: https://linkedin.com/in/your-handle
+## International LTR Editions (01–40)
+- [01 · Monolith (Swiss Editorial)](https://yazanzozopeak.github.io/design-signal-public/designs/01-monolith/) — local: `designs/01-monolith/index.html` | engine: Canvas 2D | Asymmetric Swiss architectural monograph with topographic ink contours and light/dark mode.
+- [02 · Meridian (3D Cartography)](https://yazanzozopeak.github.io/design-signal-public/designs/02-meridian/) — local: `designs/02-meridian/index.html` | engine: Three.js r170 | Maritime navy & brass portfolio featuring a rotating Three.js 3D astrolabe globe.
+- [03 · Kuro 黒 (Wabi-Sabi Ink)](https://yazanzozopeak.github.io/design-signal-public/designs/03-kuro/) — local: `designs/03-kuro/index.html` | engine: Canvas 2D | Japanese washi paper & sumi ink layout with interactive sumi-e ink ripples.
+- [04 · Phosphor (Oscilloscope Lab)](https://yazanzozopeak.github.io/design-signal-public/designs/04-phosphor/) — local: `designs/04-phosphor/index.html` | engine: Canvas 2D | Braun-inspired hardware lab with a live interactive amber phosphor oscilloscope.
+- [05 · Atelier (Editorial Lookbook)](https://yazanzozopeak.github.io/design-signal-public/designs/05-atelier/) — local: `designs/05-atelier/index.html` | engine: Canvas 2D | High-fashion magazine cover & staggered lookbook in limestone and forest olive.
+- [06 · Kinetic (3D Fluid Metal)](https://yazanzozopeak.github.io/design-signal-public/designs/06-kinetic/) — local: `designs/06-kinetic/index.html` | engine: Three.js r170 | Obsidian & molten copper showcase powered by a Three.js PBR metallic torus-knot.
+- [07 · Solstice (Solar Terracotta)](https://yazanzozopeak.github.io/design-signal-public/designs/07-solstice/) — local: `designs/07-solstice/index.html` | engine: Canvas 2D | Sun-baked desert terracotta & arched frames with an interactive Dawn-to-Dusk dial.
+- [08 · Bauhaus 26 (Constructivist)](https://yazanzozopeak.github.io/design-signal-public/designs/08-bauhaus/) — local: `designs/08-bauhaus/index.html` | engine: Canvas 2D | Bold constructivist poster grid with primary color blocks and interactive geometry.
+- [09 · Botanica (Field Journal)](https://yazanzozopeak.github.io/design-signal-public/designs/09-botanica/) — local: `designs/09-botanica/index.html` | engine: Canvas 2D | Naturalist field journal in spruce & brass with a procedural phyllotaxis specimen.
+- [10 · Nocturne (35mm Cinema)](https://yazanzozopeak.github.io/design-signal-public/designs/10-nocturne/) — local: `designs/10-nocturne/index.html` | engine: Canvas 2D | 35mm cinema director's reel with live SMPTE timecode and tungsten bokeh.
+- [11 · Vellum (Manuscript)](https://yazanzozopeak.github.io/design-signal-public/designs/11-vellum/) — local: `designs/11-vellum/index.html` | engine: Canvas 2D | Illuminated editorial manuscript with drop caps and interactive marginalia.
+- [12 · Fjord (Glacial Minimal)](https://yazanzozopeak.github.io/design-signal-public/designs/12-nordic-ice/) — local: `designs/12-nordic-ice/index.html` | engine: Canvas 2D | Ultra-airy glacial Scandinavian minimalism with asymmetric whitespace.
+- [13 · Verdigris (Copper Foundry)](https://yazanzozopeak.github.io/design-signal-public/designs/13-verdigris/) — local: `designs/13-verdigris/index.html` | engine: Three.js r170 | Oxidized copper & industrial foundry catalog with Three.js 3D centerpiece.
+- [14 · Carbon GT (Motorsport Aero)](https://yazanzozopeak.github.io/design-signal-public/designs/14-carbon-gt/) — local: `designs/14-carbon-gt/index.html` | engine: Canvas 2D | Motorsport telemetry & precision aero portfolio with interactive wind tunnel.
+- [15 · Take 竹 (Woodblock Scroll)](https://yazanzozopeak.github.io/design-signal-public/designs/15-kyoto-bamboo/) — local: `designs/15-kyoto-bamboo/index.html` | engine: Canvas 2D | Japanese woodblock print proportions in matcha-cream and forest ink.
+- [16 · Cobalt Press (Risograph Zine)](https://yazanzozopeak.github.io/design-signal-public/designs/16-cobalt-press/) — local: `designs/16-cobalt-press/index.html` | engine: Canvas 2D | Two-color risograph print & zine studio with live plate misregistration.
+- [17 · Alchemist (Celestial Brass)](https://yazanzozopeak.github.io/design-signal-public/designs/17-alchemist/) — local: `designs/17-alchemist/index.html` | engine: Canvas 2D | Esoteric brass & celestial mechanics almanac with engraved hairlines.
+- [18 · Terrazzo (Mediterranean)](https://yazanzozopeak.github.io/design-signal-public/designs/18-terrazzo/) — local: `designs/18-terrazzo/index.html` | engine: Canvas 2D | Mediterranean architectural moodboard with tactile travertine stone slabs.
+- [19 · Chrome 00 (Swiss Photo-Essay)](https://yazanzozopeak.github.io/design-signal-public/designs/19-monochrome-ink/) — local: `designs/19-monochrome-ink/index.html` | engine: Canvas 2D | Brutal pure black-and-white Swiss typographic contrast with giant numerals.
+- [20 · Sonar (Deep-Sea Lab)](https://yazanzozopeak.github.io/design-signal-public/designs/20-sonar/) — local: `designs/20-sonar/index.html` | engine: Canvas 2D | Abyssal hydrography & acoustic lab with depth-sounder project index.
+- [21 · Origami (Tactile Paper 3D)](https://yazanzozopeak.github.io/design-signal-public/designs/21-papercut/) — local: `designs/21-papercut/index.html` | engine: Three.js r170 | Layered folded-corner paper cards and floating Three.js origami sculpture.
+- [22 · Roastery (Heritage Craft)](https://yazanzozopeak.github.io/design-signal-public/designs/22-espresso/) — local: `designs/22-espresso/index.html` | engine: Canvas 2D | Dark roasted espresso & crema artisanal heritage showcase.
+- [23 · Teletext 84 (Broadcast Archive)](https://yazanzozopeak.github.io/design-signal-public/designs/23-teletext/) — local: `designs/23-teletext/index.html` | engine: Vanilla JS | Modernized European broadcast archive with live page-number navigation.
+- [24 · Groove 33 (Analog Hi-Fi)](https://yazanzozopeak.github.io/design-signal-public/designs/24-amber-vinyl/) — local: `designs/24-amber-vinyl/index.html` | engine: Canvas 2D | Analog hi-fi record-label portfolio with interactive turntable and liner notes.
+- [25 · Cyanotype (Sun-Print Draft)](https://yazanzozopeak.github.io/design-signal-public/designs/25-blueprint/) — local: `designs/25-blueprint/index.html` | engine: Canvas 2D | Prussian blue 19th-century cyanotype blueprint and architectural drafting sheet.
+- [26 · Saffron (Geometric Modern)](https://yazanzozopeak.github.io/design-signal-public/designs/26-saffron/) — local: `designs/26-saffron/index.html` | engine: Canvas 2D | Alabaster, saffron gold & deep teal contemporary geometric modernism.
+- [27 · Mercury (Liquid Chrome 3D)](https://yazanzozopeak.github.io/design-signal-public/designs/27-mercury/) — local: `designs/27-mercury/index.html` | engine: Three.js r170 | Bright industrial silver-mist minimalism with precision CNC spec tables.
+- [28 · Timber (Nordic Woodcraft)](https://yazanzozopeak.github.io/design-signal-public/designs/28-forest-cabin/) — local: `designs/28-forest-cabin/index.html` | engine: Canvas 2D | Craftsman's Nordic woodworking catalog in raw linen and pine green.
+- [29 · Pendulum (Swiss Horology)](https://yazanzozopeak.github.io/design-signal-public/designs/29-pendulum/) — local: `designs/29-pendulum/index.html` | engine: Canvas 2D | Anthracite & champagne Swiss horology showcase with caliber registry.
+- [30 · Spectrum (Optical Physics)](https://yazanzozopeak.github.io/design-signal-public/designs/30-prism-paper/) — local: `designs/30-prism-paper/index.html` | engine: Canvas 2D | Museum of optics white gallery with interactive light-refraction prism.
+- [31 · Beton (Urban Brutalism)](https://yazanzozopeak.github.io/design-signal-public/designs/31-brutalist-concrete/) — local: `designs/31-brutalist-concrete/index.html` | engine: Vanilla JS | Raw cast-concrete architectural brutalism with safety-orange accents.
+- [32 · Cinnabar (Lacquer Gallery)](https://yazanzozopeak.github.io/design-signal-public/designs/32-cinnabar/) — local: `designs/32-cinnabar/index.html` | engine: Canvas 2D | Obsidian, cinnabar red, and antique gold gallery monograph.
+- [33 · Folio 68 (Literary Desk)](https://yazanzozopeak.github.io/design-signal-public/designs/33-typewriter/) — local: `designs/33-typewriter/index.html` | engine: Vanilla JS | Investigative journalism & literary desk layout on newsprint stock.
+- [34 · Polar (Atmospheric Lab)](https://yazanzozopeak.github.io/design-signal-public/designs/34-aurora-borealis/) — local: `designs/34-aurora-borealis/index.html` | engine: Canvas 2D | High-latitude polar observatory interface with expedition logbook.
+- [35 · Kiln (Tactile Pottery)](https://yazanzozopeak.github.io/design-signal-public/designs/35-ceramic/) — local: `designs/35-ceramic/index.html` | engine: Canvas 2D | Minimalist stoneware gallery plinth with 1260°C firing metadata.
+- [36 · Avionics (Aerospace HUD)](https://yazanzozopeak.github.io/design-signal-public/designs/36-flightdeck/) — local: `designs/36-flightdeck/index.html` | engine: Canvas 2D | Cockpit aerospace HUD instrumentation and flight-plan project waypoints.
+- [37 · Marigold (Sunlit Agency)](https://yazanzozopeak.github.io/design-signal-public/designs/37-marigold/) — local: `designs/37-marigold/index.html` | engine: Canvas 2D | High-energy sunlit creative agency poster in marigold yellow & espresso ink.
+- [38 · Basalt (Volcanic 3D Dark)](https://yazanzozopeak.github.io/design-signal-public/designs/38-basalt/) — local: `designs/38-basalt/index.html` | engine: Three.js r170 | Sculptural dark volcanic stone architecture with sharp chamfered cuts.
+- [39 · Index 99 (Swiss Directory)](https://yazanzozopeak.github.io/design-signal-public/designs/39-archive-index/) — local: `designs/39-archive-index/index.html` | engine: Vanilla JS | Pure typographic Swiss database directory of 8 cataloged projects.
+- [40 · Zenith (Observatory 3D)](https://yazanzozopeak.github.io/design-signal-public/designs/40-zenith/) — local: `designs/40-zenith/index.html` | engine: Three.js r170 | Grand finale celestial observatory with serene centered manifesto.
 
-## Projects
-
-- Project One: a short placeholder description.
-- Project Two: a short placeholder description.
-- Project Three: a short placeholder description.
-
-## Stack
-
-React, TypeScript, Node.js, Next.js, PostgreSQL, Docker.
+## Native Arabic RTL Editions (41–50)
+- [41 · ديوان / Diwan (Arabic Literary Monograph)](https://yazanzozopeak.github.io/design-signal-public/designs/41-diwan/) — local: `designs/41-diwan/index.html` | dir: rtl | engine: Canvas 2D | دار نشر ومخطوطة أدبية عربية معاصرة مع وضع القراءة الليلي وحواشٍ تفاعلية وجزيئات ذهب.
+- [42 · قلم / Qalam (Kufic Type Studio)](https://yazanzozopeak.github.io/design-signal-public/designs/42-qalam/) — local: `designs/42-qalam/index.html` | dir: rtl | engine: Canvas 2D | استوديو تايبوغرافي كوفي معاصر مع مختبر خطوط عربي تفاعلي مباشر لتجربة النص والحجم والوزن.
+- [43 · قصر / Qasr (Andalusian Architecture)](https://yazanzozopeak.github.io/design-signal-public/designs/43-qasr/) — local: `designs/43-qasr/index.html` | dir: rtl | engine: Canvas 2D | استوديو عمارة أندلسية معاصرة مع أقواس ومشربية هندسية تلقي ظلال ضوء الشمس تفاعلياً.
+- [44 · شهاب / Shihab (Arab Astronomy 3D)](https://yazanzozopeak.github.io/design-signal-public/designs/44-shihab/) — local: `designs/44-shihab/index.html` | dir: rtl | engine: Three.js r170 | هندسة فضاء وفلك عربي مع أسطرلاب ثلاثي الأبعاد بـ Three.js وعداد إحداثيات فلكي حي.
+- [45 · بحر / Bahr (Mediterranean Maritime)](https://yazanzozopeak.github.io/design-signal-public/designs/45-bahr/) — local: `designs/45-bahr/index.html` | dir: rtl | engine: Canvas 2D | استوديو تصميم بحري وملاحة متوسطية مع خطوط أعماق وموجات تفاعلية ووضع نهاري/ليلي.
+- [46 · نخيل / Nakhil (Sustainable Oasis)](https://yazanzozopeak.github.io/design-signal-public/designs/46-nakhil/) — local: `designs/46-nakhil/index.html` | dir: rtl | engine: Canvas 2D | عمارة واحات وتصميم بيئي مستدام مع محوّل إضاءة الصحراء (ظهيرة / غروب / ليل الواحة).
+- [47 · ميزان / Mizan (Arabic Systems Studio)](https://yazanzozopeak.github.io/design-signal-public/designs/47-mizan/) — local: `designs/47-mizan/index.html` | dir: rtl | engine: Canvas 2D | مكتب استشارات رقمية وهندسة أنظمة بجداول دقيقة وفلاتر تفاعلية ووضع داكن.
+- [48 · عود / Oud (Oriental Sound Lab)](https://yazanzozopeak.github.io/design-signal-public/designs/48-oud/) — local: `designs/48-oud/index.html` | dir: rtl | engine: Canvas 2D | استوديو صوتيات وموسيقى شرقية مع أوتار عود تفاعلية تهتز عند اللمس واختيار المقام (حجاز/بياتي/نهاوند).
+- [49 · مدار / Madar (3D Digital Studio AR)](https://yazanzozopeak.github.io/design-signal-public/designs/49-madar/) — local: `designs/49-madar/index.html` | dir: rtl | engine: Three.js r170 | استوديو واجهات وتجارب رقمية ثلاثية الأبعاد بمجسم مداري معدني بـ Three.js وبطاقات زجاجية.
+- [50 · فجر / Fajr (Arabic 35mm Cinema)](https://yazanzozopeak.github.io/design-signal-public/designs/50-fajr/) — local: `designs/50-fajr/index.html` | dir: rtl | engine: Canvas 2D | إخراج سينمائي وتصوير وثائقي عربي بنسبة 2.39:1 مع عداد SMPTE ومشغّل مشاهد تفاعلي.

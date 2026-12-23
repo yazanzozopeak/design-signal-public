@@ -39,7 +39,17 @@
     { id: "37-marigold", num: "37", name: "Marigold" },
     { id: "38-basalt", num: "38", name: "Basalt" },
     { id: "39-archive-index", num: "39", name: "Index 99" },
-    { id: "40-zenith", num: "40", name: "Zenith" }
+    { id: "40-zenith", num: "40", name: "Zenith" },
+    { id: "41-diwan", num: "41", name: "ديوان · Diwan" },
+    { id: "42-qalam", num: "42", name: "قلم · Qalam" },
+    { id: "43-qasr", num: "43", name: "قصر · Qasr" },
+    { id: "44-shihab", num: "44", name: "شهاب · Shihab" },
+    { id: "45-bahr", num: "45", name: "بحر · Bahr" },
+    { id: "46-nakhil", num: "46", name: "نخيل · Nakhil" },
+    { id: "47-mizan", num: "47", name: "ميزان · Mizan" },
+    { id: "48-oud", num: "48", name: "عود · Oud" },
+    { id: "49-madar", num: "49", name: "مدار · Madar" },
+    { id: "50-fajr", num: "50", name: "فجر · Fajr" }
   ];
 
   const currentId = document.documentElement.dataset.edition || "";
@@ -54,7 +64,7 @@
   style.textContent = `
     .sig-dock {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 9999; display: flex; align-items: center; gap: 6px;
+      direction: ltr; z-index: 9999; display: flex; align-items: center; gap: 6px;
       padding: 6px 8px; border-radius: 999px;
       background: rgba(14, 14, 15, 0.88); color: #f3f1ed;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -86,10 +96,10 @@
   nav.className = "sig-dock";
   nav.setAttribute("aria-label", "Design collection switcher");
   nav.innerHTML = `
-    <a href="../index.html" title="All 40 Designs Gallery">&#9638; <span class="sig-label">Gallery</span></a>
+    <a href="../index.html" title="All 50 Designs Gallery">&#9638; <span class="sig-label">Gallery</span></a>
     <span class="sig-sep" aria-hidden="true"></span>
     <a href="../${prev.id}/index.html" title="Previous: ${prev.num} ${prev.name}">&larr; <span class="sig-label">${prev.num}</span></a>
-    <span class="sig-curr"><strong>${curr.num}</strong> / 40 · ${curr.name}</span>
+    <span class="sig-curr"><strong>${curr.num}</strong> / 50 · ${curr.name}</span>
     <a href="../${next.id}/index.html" title="Next: ${next.num} ${next.name}"><span class="sig-label">${next.num}</span> &rarr;</a>
   `;
   document.body.appendChild(nav);

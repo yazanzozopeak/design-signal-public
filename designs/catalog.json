@@ -1,0 +1,1696 @@
+{
+  "schemaVersion": "1.0.0",
+  "repository": "yazanzozopeak/design-signal-public",
+  "branch": "creative-collection-10",
+  "liveBaseUrl": "https://yazanzozopeak.github.io/design-signal-public",
+  "galleryUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/",
+  "galleryLocalPath": "designs/index.html",
+  "agentGuide": "AGENTS.md",
+  "llmsIndex": "llms.txt",
+  "llmsFullIndex": "llms-full.txt",
+  "totalEditions": 50,
+  "originalTemplate": {
+    "name": "Signal · ZoZoPeak Burgundy Edition",
+    "nlPath": "index.html",
+    "enPath": "en/index.html",
+    "scenePath": "scene.js",
+    "liveNlUrl": "https://yazanzozopeak.github.io/design-signal-public/",
+    "liveEnUrl": "https://yazanzozopeak.github.io/design-signal-public/en/"
+  },
+  "editions": [
+    {
+      "number": "01",
+      "id": "01-monolith",
+      "name": "Monolith",
+      "nameAr": "مونوليث",
+      "category": "Swiss Editorial",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/01-monolith/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/01-monolith/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/01-monolith/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/01-monolith/index.html",
+      "screenshot": "docs/editions/01-monolith.jpg",
+      "palette": [
+        "#f4f1ea",
+        "#121211",
+        "#c83e2b"
+      ],
+      "fonts": [
+        "Instrument Serif",
+        "Space Grotesk",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Sticky index rail, live dossier drawer, cursor-warping topographic ink contours",
+      "summaryEn": "Asymmetric Swiss architectural monograph with topographic ink contours and light/dark mode.",
+      "summaryAr": "تصميم سويسري معماري مع شريط فهرس ثابت ولوحة تفاصيل تفاعلية وخطوط طبوغرافية متحركة.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "02",
+      "id": "02-meridian",
+      "name": "Meridian",
+      "nameAr": "ميريديان",
+      "category": "3D Cartography",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark/light",
+      "engine": "Three.js r170",
+      "localPath": "designs/02-meridian/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/02-meridian/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/02-meridian/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/02-meridian/index.html",
+      "screenshot": "docs/editions/02-meridian.jpg",
+      "palette": [
+        "#081018",
+        "#cfa54f",
+        "#f2ede4"
+      ],
+      "fonts": [
+        "Playfair Display",
+        "Plus Jakarta Sans",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Rotating 3D wireframe astrolabe globe, live coordinates HUD, expandable dossiers",
+      "summaryEn": "Maritime navy & brass portfolio featuring a rotating Three.js 3D astrolabe globe.",
+      "summaryAr": "خرائط وملاحة بألوان الأزرق البحري والنحاسي مع كرة أسطرلاب ثلاثية الأبعاد بـ Three.js.",
+      "tags": [
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "03",
+      "id": "03-kuro",
+      "name": "Kuro 黒",
+      "nameAr": "كورو",
+      "category": "Wabi-Sabi Ink",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/03-kuro/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/03-kuro/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/03-kuro/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/03-kuro/index.html",
+      "screenshot": "docs/editions/03-kuro.jpg",
+      "palette": [
+        "#ede8df",
+        "#1a1816",
+        "#b53724"
+      ],
+      "fonts": [
+        "Cormorant Garamond",
+        "Noto Sans",
+        "DM Mono"
+      ],
+      "interactiveFeature": "Vertical chapter marginalia, hanko seal motif, click-to-bloom sumi-e ink ripples",
+      "summaryEn": "Japanese washi paper & sumi ink layout with interactive sumi-e ink ripples.",
+      "summaryAr": "ورق الواشي الياباني وحبر السومي مع عناوين جانبية عمودية وتموجات حبر تفاعلية.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "04",
+      "id": "04-phosphor",
+      "name": "Phosphor",
+      "nameAr": "فوسفور",
+      "category": "Oscilloscope Lab",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/04-phosphor/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/04-phosphor/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/04-phosphor/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/04-phosphor/index.html",
+      "screenshot": "docs/editions/04-phosphor.jpg",
+      "palette": [
+        "#121311",
+        "#e8a035",
+        "#8f9486"
+      ],
+      "fonts": [
+        "Syne",
+        "IBM Plex Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Dual-channel amber phosphor Lissajous oscilloscope with frequency/drift sliders",
+      "summaryEn": "Braun-inspired hardware lab with a live interactive amber phosphor oscilloscope.",
+      "summaryAr": "مختبر هندسي مستوحى من Braun مع راسم إشارة كهرماني تفاعلي.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "05",
+      "id": "05-atelier",
+      "name": "Atelier",
+      "nameAr": "أتيليه",
+      "category": "Editorial Lookbook",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/05-atelier/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/05-atelier/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/05-atelier/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/05-atelier/index.html",
+      "screenshot": "docs/editions/05-atelier.jpg",
+      "palette": [
+        "#f6f2ec",
+        "#2d4233",
+        "#221a15"
+      ],
+      "fonts": [
+        "Bodoni Moda",
+        "Manrope",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Staggered editorial lookbook with procedurally drawn geometric print plates",
+      "summaryEn": "High-fashion magazine cover & staggered lookbook in limestone and forest olive.",
+      "summaryAr": "كتالوج أزياء ومجلة تحريرية فاخرة بألوان الحجر الجيري والزيتوني مع لوحات مولّدة.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "06",
+      "id": "06-kinetic",
+      "name": "Kinetic",
+      "nameAr": "كينيتيك",
+      "category": "3D Fluid Metal",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Three.js r170",
+      "localPath": "designs/06-kinetic/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/06-kinetic/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/06-kinetic/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/06-kinetic/index.html",
+      "screenshot": "docs/editions/06-kinetic.jpg",
+      "palette": [
+        "#090a0c",
+        "#e6eaef",
+        "#d46a38"
+      ],
+      "fonts": [
+        "Outfit",
+        "Inter",
+        "Fira Code"
+      ],
+      "interactiveFeature": "Sculptural PBR metallic torus-knot with moving copper point light",
+      "summaryEn": "Obsidian & molten copper showcase powered by a Three.js PBR metallic torus-knot.",
+      "summaryAr": "أوبسيديان ونحاس مصهور مع مجسم عقدة معدنية ثلاثية الأبعاد (PBR).",
+      "tags": [
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "07",
+      "id": "07-solstice",
+      "name": "Solstice",
+      "nameAr": "سولستيس",
+      "category": "Solar Terracotta",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/07-solstice/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/07-solstice/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/07-solstice/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/07-solstice/index.html",
+      "screenshot": "docs/editions/07-solstice.jpg",
+      "palette": [
+        "#f3e7d7",
+        "#b84a27",
+        "#2b1d14"
+      ],
+      "fonts": [
+        "Fraunces",
+        "DM Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "4-phase Dawn-to-Dusk solar dial shifting entire page lighting and sun elevation",
+      "summaryEn": "Sun-baked desert terracotta & arched frames with an interactive Dawn-to-Dusk dial.",
+      "summaryAr": "طابع صحراوي دافئ وإطارات مقوّسة مع قرص إضاءة شمسية من 4 مراحل.",
+      "tags": [
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "08",
+      "id": "08-bauhaus",
+      "name": "Bauhaus 26",
+      "nameAr": "باوهاوس 26",
+      "category": "Constructivist",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/08-bauhaus/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/08-bauhaus/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/08-bauhaus/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/08-bauhaus/index.html",
+      "screenshot": "docs/editions/08-bauhaus.jpg",
+      "palette": [
+        "#f5f2e8",
+        "#1a468c",
+        "#d13426",
+        "#d99b1e"
+      ],
+      "fonts": [
+        "Archivo Black",
+        "Work Sans",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Click-to-recompose Kandinsky geometric physics canvas and modular color blocks",
+      "summaryEn": "Bold constructivist poster grid with primary color blocks and interactive geometry.",
+      "summaryAr": "بوستر هندسي بنائي بألوان الكوبالت والأحمر والأوكر مع لوحة كاندينسكي تفاعلية.",
+      "tags": [
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "09",
+      "id": "09-botanica",
+      "name": "Botanica",
+      "nameAr": "بوتانيكا",
+      "category": "Field Journal",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark/light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/09-botanica/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/09-botanica/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/09-botanica/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/09-botanica/index.html",
+      "screenshot": "docs/editions/09-botanica.jpg",
+      "palette": [
+        "#101d17",
+        "#5c8a62",
+        "#c5a35e"
+      ],
+      "fonts": [
+        "Newsreader",
+        "Source Sans 3",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Procedural golden-angle phyllotaxis specimen (137.5°) with regrow & filter tabs",
+      "summaryEn": "Naturalist field journal in spruce & brass with a procedural phyllotaxis specimen.",
+      "summaryAr": "دفتر ميداني للأرشيف الطبيعي مع رسم نباتي توليدي بالزاوية الذهبية.",
+      "tags": [
+        "editorial",
+        "dark"
+      ]
+    },
+    {
+      "number": "10",
+      "id": "10-nocturne",
+      "name": "Nocturne",
+      "nameAr": "نوكتورن",
+      "category": "35mm Cinema",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/10-nocturne/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/10-nocturne/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/10-nocturne/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/10-nocturne/index.html",
+      "screenshot": "docs/editions/10-nocturne.jpg",
+      "palette": [
+        "#0a0a09",
+        "#d9822b",
+        "#e6e2da"
+      ],
+      "fonts": [
+        "Cormorant",
+        "Instrument Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "2.39:1 widescreen letterbox, scrolling SMPTE timecode HUD, interactive scene monitor",
+      "summaryEn": "35mm cinema director's reel with live SMPTE timecode and tungsten bokeh.",
+      "summaryAr": "واجهة مخرج سينمائي بنسبة 2.39:1 مع عداد SMPTE وشاشة معاينة مشاهد.",
+      "tags": [
+        "editorial",
+        "dark"
+      ]
+    },
+    {
+      "number": "11",
+      "id": "11-vellum",
+      "name": "Vellum",
+      "nameAr": "فيلوم",
+      "category": "Manuscript",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/11-vellum/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/11-vellum/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/11-vellum/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/11-vellum/index.html",
+      "screenshot": "docs/editions/11-vellum.jpg",
+      "palette": [
+        "#f7f3e8",
+        "#9e2a2b",
+        "#b08a3e"
+      ],
+      "fonts": [
+        "EB Garamond",
+        "Cinzel",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Candlelight dark mode, interactive marginalia drawer, gold-leaf dust particles",
+      "summaryEn": "Illuminated editorial manuscript with drop caps and interactive marginalia.",
+      "summaryAr": "مخطوطة تحريرية كلاسيكية مع حواشٍ تفاعلية ووضع ضوء الشموع.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "12",
+      "id": "12-nordic-ice",
+      "name": "Fjord",
+      "nameAr": "فيورد",
+      "category": "Glacial Minimal",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/12-nordic-ice/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/12-nordic-ice/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/12-nordic-ice/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/12-nordic-ice/index.html",
+      "screenshot": "docs/editions/12-nordic-ice.jpg",
+      "palette": [
+        "#f1f5f7",
+        "#3b6e8c",
+        "#132028"
+      ],
+      "fonts": [
+        "Plus Jakarta Sans",
+        "Newsreader",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Metric/Imperial elevation toggle and pointer-reactive ice-refraction ribbons",
+      "summaryEn": "Ultra-airy glacial Scandinavian minimalism with asymmetric whitespace.",
+      "summaryAr": "بساطة إسكندنافية جليدية مع محوّل وحدات قياس وأشرطة انكسار جليدي.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "13",
+      "id": "13-verdigris",
+      "name": "Verdigris",
+      "nameAr": "فيرديغريس",
+      "category": "Copper Foundry",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Three.js r170",
+      "localPath": "designs/13-verdigris/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/13-verdigris/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/13-verdigris/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/13-verdigris/index.html",
+      "screenshot": "docs/editions/13-verdigris.jpg",
+      "palette": [
+        "#0f1816",
+        "#4fa38e",
+        "#c87544"
+      ],
+      "fonts": [
+        "Syne",
+        "Work Sans",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Rotating metallic copper icosahedron with patina wireframe cage and dual lights",
+      "summaryEn": "Oxidized copper & industrial foundry catalog with Three.js 3D centerpiece.",
+      "summaryAr": "كتالوج مسبك نحاس مؤكسد مع لوحات تسلسلية ومجسم نحاسي ثلاثي الأبعاد.",
+      "tags": [
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "14",
+      "id": "14-carbon-gt",
+      "name": "Carbon GT",
+      "nameAr": "كاربون GT",
+      "category": "Motorsport Aero",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/14-carbon-gt/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/14-carbon-gt/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/14-carbon-gt/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/14-carbon-gt/index.html",
+      "screenshot": "docs/editions/14-carbon-gt.jpg",
+      "palette": [
+        "#0d0e10",
+        "#dc2626",
+        "#eab308"
+      ],
+      "fonts": [
+        "Barlow Condensed",
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Wind-tunnel CFD airflow streamlines deflecting around cursor + Spa/Monza/Suzuka telemetry",
+      "summaryEn": "Motorsport telemetry & precision aero portfolio with interactive wind tunnel.",
+      "summaryAr": "تليميتري سباقات وديناميكا هوائية مع خطوط نفق هوائي تنحني حول المؤشر.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "15",
+      "id": "15-kyoto-bamboo",
+      "name": "Take 竹",
+      "nameAr": "تاكي",
+      "category": "Woodblock Scroll",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/15-kyoto-bamboo/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/15-kyoto-bamboo/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/15-kyoto-bamboo/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/15-kyoto-bamboo/index.html",
+      "screenshot": "docs/editions/15-kyoto-bamboo.jpg",
+      "palette": [
+        "#eff0e6",
+        "#4c6b48",
+        "#a87b3e"
+      ],
+      "fonts": [
+        "Shippori Mincho",
+        "DM Sans",
+        "DM Mono"
+      ],
+      "interactiveFeature": "Minimalist bamboo stalks bending organically to pointer wind velocity",
+      "summaryEn": "Japanese woodblock print proportions in matcha-cream and forest ink.",
+      "summaryAr": "طباعة خشبية يابانية بألوان الماتشا وحبر الغابة مع سيقان خيزران متحركة.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "16",
+      "id": "16-cobalt-press",
+      "name": "Cobalt Press",
+      "nameAr": "كوبالت برس",
+      "category": "Risograph Zine",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/16-cobalt-press/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/16-cobalt-press/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/16-cobalt-press/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/16-cobalt-press/index.html",
+      "screenshot": "docs/editions/16-cobalt-press.jpg",
+      "palette": [
+        "#faf6ee",
+        "#1b45b5",
+        "#e85234"
+      ],
+      "fonts": [
+        "Bricolage Grotesque",
+        "IBM Plex Sans",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Live Misregistration Shift slider offsetting cobalt/coral print plates + halftone waves",
+      "summaryEn": "Two-color risograph print & zine studio with live plate misregistration.",
+      "summaryAr": "مجلة ريسوغراف ثنائية اللون مع شريط إزاحة طبقات الطباعة المباشر.",
+      "tags": [
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "17",
+      "id": "17-alchemist",
+      "name": "Alchemist",
+      "nameAr": "الخيميائي",
+      "category": "Celestial Brass",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/17-alchemist/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/17-alchemist/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/17-alchemist/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/17-alchemist/index.html",
+      "screenshot": "docs/editions/17-alchemist.jpg",
+      "palette": [
+        "#0c0c0e",
+        "#c9a653",
+        "#8c4a32"
+      ],
+      "fonts": [
+        "Cormorant Garamond",
+        "Plus Jakarta Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Rotating Ptolemaic epicycle orrery with harmonic ratio selectors (3:2, 5:3, 8:5)",
+      "summaryEn": "Esoteric brass & celestial mechanics almanac with engraved hairlines.",
+      "summaryAr": "تقويم فلكي نحاسي مع إطارات محفورة ونظام مدارات فلكية دوّار.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "18",
+      "id": "18-terrazzo",
+      "name": "Terrazzo",
+      "nameAr": "تيرازو",
+      "category": "Mediterranean",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/18-terrazzo/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/18-terrazzo/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/18-terrazzo/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/18-terrazzo/index.html",
+      "screenshot": "docs/editions/18-terrazzo.jpg",
+      "palette": [
+        "#f4efe8",
+        "#c75b39",
+        "#637a65",
+        "#d4a24c"
+      ],
+      "fonts": [
+        "DM Serif Display",
+        "DM Sans",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Material swatch selector and procedural terrazzo stone-chip slab generator",
+      "summaryEn": "Mediterranean architectural moodboard with tactile travertine stone slabs.",
+      "summaryAr": "لوحة معمارية متوسطية بألواح الترافرتين مع مولّد ترازو حجري تفاعلي.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "19",
+      "id": "19-monochrome-ink",
+      "name": "Chrome 00",
+      "nameAr": "كروم 00",
+      "category": "Swiss Photo-Essay",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/19-monochrome-ink/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/19-monochrome-ink/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/19-monochrome-ink/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/19-monochrome-ink/index.html",
+      "screenshot": "docs/editions/19-monochrome-ink.jpg",
+      "palette": [
+        "#ffffff",
+        "#0a0a0a",
+        "#e11d48"
+      ],
+      "fonts": [
+        "Unbounded",
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Kinetic moiré interference circles reacting to mouse movement with pitch controls",
+      "summaryEn": "Brutal pure black-and-white Swiss typographic contrast with giant numerals.",
+      "summaryAr": "تباين سويسري حاد بالأبيض والأسود مع أرقام فهرس ضخمة ودوائر مواريه.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "20",
+      "id": "20-sonar",
+      "name": "Sonar",
+      "nameAr": "سونار",
+      "category": "Deep-Sea Lab",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/20-sonar/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/20-sonar/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/20-sonar/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/20-sonar/index.html",
+      "screenshot": "docs/editions/20-sonar.jpg",
+      "palette": [
+        "#061014",
+        "#45c4b0",
+        "#5d8084"
+      ],
+      "fonts": [
+        "Space Grotesk",
+        "Inter",
+        "Fira Code"
+      ],
+      "interactiveFeature": "Live rotating radial sonar sweep with illuminated acoustic blips and click-to-ping",
+      "summaryEn": "Abyssal hydrography & acoustic lab with depth-sounder project index.",
+      "summaryAr": "مختبر هيدروغرافيا أعماق البحار مع رادار سونار دوّار حي ونبضات صوتية.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "21",
+      "id": "21-papercut",
+      "name": "Origami",
+      "nameAr": "أوريغامي",
+      "category": "Tactile Paper 3D",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Three.js r170",
+      "localPath": "designs/21-papercut/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/21-papercut/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/21-papercut/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/21-papercut/index.html",
+      "screenshot": "docs/editions/21-papercut.jpg",
+      "palette": [
+        "#f5f3ef",
+        "#d95436",
+        "#3b5978"
+      ],
+      "fonts": [
+        "Fraunces",
+        "Manrope",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Flat-shaded low-poly faceted Three.js paper sculpture with clickable refolding",
+      "summaryEn": "Layered folded-corner paper cards and floating Three.js origami sculpture.",
+      "summaryAr": "بطاقات ورقية بطبقات وزوايا مطوية مع مجسم أوريغامي ثلاثي الأبعاد.",
+      "tags": [
+        "3d",
+        "light"
+      ]
+    },
+    {
+      "number": "22",
+      "id": "22-espresso",
+      "name": "Roastery",
+      "nameAr": "روستري",
+      "category": "Heritage Craft",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/22-espresso/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/22-espresso/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/22-espresso/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/22-espresso/index.html",
+      "screenshot": "docs/editions/22-espresso.jpg",
+      "palette": [
+        "#16110e",
+        "#c68b59",
+        "#e8dccb"
+      ],
+      "fonts": [
+        "Playfair Display",
+        "Source Sans 3",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Origin-card project tastings with filter and gentle rising warm steam ribbons",
+      "summaryEn": "Dark roasted espresso & crema artisanal heritage showcase.",
+      "summaryAr": "هوية حرفية بألوان الإسبريسو والكريما مع بطاقات تذوق للمشاريع.",
+      "tags": [
+        "editorial",
+        "dark"
+      ]
+    },
+    {
+      "number": "23",
+      "id": "23-teletext",
+      "name": "Teletext 84",
+      "nameAr": "تيليتكست 84",
+      "category": "Broadcast Archive",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Vanilla JS",
+      "localPath": "designs/23-teletext/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/23-teletext/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/23-teletext/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/23-teletext/index.html",
+      "screenshot": "docs/editions/23-teletext.jpg",
+      "palette": [
+        "#101214",
+        "#f0c419",
+        "#38bdf8",
+        "#ef4444"
+      ],
+      "fonts": [
+        "Space Mono",
+        "IBM Plex Sans"
+      ],
+      "interactiveFeature": "Interactive Ceefax/Teletext P100–P400 page switcher, Fastext bar, live UTC clock",
+      "summaryEn": "Modernized European broadcast archive with live page-number navigation.",
+      "summaryAr": "واجهة تيليتكست أوروبية حديثة مع ساعة UTC وتنقل بأرقام الصفحات P100–P400.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "24",
+      "id": "24-amber-vinyl",
+      "name": "Groove 33",
+      "nameAr": "غروف 33",
+      "category": "Analog Hi-Fi",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/24-amber-vinyl/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/24-amber-vinyl/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/24-amber-vinyl/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/24-amber-vinyl/index.html",
+      "screenshot": "docs/editions/24-amber-vinyl.jpg",
+      "palette": [
+        "#14110f",
+        "#d97724",
+        "#586b52"
+      ],
+      "fonts": [
+        "Syne",
+        "Plus Jakarta Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Live spinning vinyl turntable with articulated tonearm, Play/Pause & 33⅓/45 RPM",
+      "summaryEn": "Analog hi-fi record-label portfolio with interactive turntable and liner notes.",
+      "summaryAr": "واجهة شركة تسجيلات مع أسطوانة فينيل دوّارة تفاعلية (33/45 دورة).",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "25",
+      "id": "25-blueprint",
+      "name": "Cyanotype",
+      "nameAr": "سيانوتايب",
+      "category": "Sun-Print Draft",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/25-blueprint/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/25-blueprint/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/25-blueprint/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/25-blueprint/index.html",
+      "screenshot": "docs/editions/25-blueprint.jpg",
+      "palette": [
+        "#0d2b52",
+        "#8cb4e0",
+        "#f4f7fb"
+      ],
+      "fonts": [
+        "Archivo",
+        "Work Sans",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "ISO engineering title block, white dimension callouts, interactive compass curves",
+      "summaryEn": "Prussian blue 19th-century cyanotype blueprint and architectural drafting sheet.",
+      "summaryAr": "مخطط أزرق هندسي (سيانوتايب) بأبعاد تقنية بيضاء ومنحنيات بوصلة معمارية.",
+      "tags": [
+        "editorial",
+        "dark"
+      ]
+    },
+    {
+      "number": "26",
+      "id": "26-saffron",
+      "name": "Saffron",
+      "nameAr": "زعفران",
+      "category": "Geometric Modern",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/26-saffron/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/26-saffron/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/26-saffron/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/26-saffron/index.html",
+      "screenshot": "docs/editions/26-saffron.jpg",
+      "palette": [
+        "#f8f4ec",
+        "#c98a1c",
+        "#165359",
+        "#9e2a3b"
+      ],
+      "fonts": [
+        "Cormorant Garamond",
+        "Manrope",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Scroll-reactive procedural 8-fold Islamic geometric rosette and arched plates",
+      "summaryEn": "Alabaster, saffron gold & deep teal contemporary geometric modernism.",
+      "summaryAr": "حداثة هندسية بألوان الزعفران والتركواز الداكن مع وردة هندسية ثمانية.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "27",
+      "id": "27-mercury",
+      "name": "Mercury",
+      "nameAr": "ميركوري",
+      "category": "Liquid Chrome 3D",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Three.js r170",
+      "localPath": "designs/27-mercury/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/27-mercury/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/27-mercury/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/27-mercury/index.html",
+      "screenshot": "docs/editions/27-mercury.jpg",
+      "palette": [
+        "#eceef2",
+        "#2563eb",
+        "#111317"
+      ],
+      "fonts": [
+        "Outfit",
+        "Inter",
+        "Fira Code"
+      ],
+      "interactiveFeature": "Glossy liquid-chrome Three.js icosahedron with switchable Mirror/Titanium/Cobalt finishes",
+      "summaryEn": "Bright industrial silver-mist minimalism with precision CNC spec tables.",
+      "summaryAr": "تصميم صناعي فضي مشرق مع مجسم كروم سائل ثلاثي الأبعاد بـ Three.js.",
+      "tags": [
+        "3d",
+        "light"
+      ]
+    },
+    {
+      "number": "28",
+      "id": "28-forest-cabin",
+      "name": "Timber",
+      "nameAr": "تيمبر",
+      "category": "Nordic Woodcraft",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/28-forest-cabin/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/28-forest-cabin/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/28-forest-cabin/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/28-forest-cabin/index.html",
+      "screenshot": "docs/editions/28-forest-cabin.jpg",
+      "palette": [
+        "#efeae0",
+        "#2c4a37",
+        "#8c5a32"
+      ],
+      "fonts": [
+        "Newsreader",
+        "DM Sans",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Procedural organic tree-ring contour generator with Oak/Cedar/Pine species switch",
+      "summaryEn": "Craftsman's Nordic woodworking catalog in raw linen and pine green.",
+      "summaryAr": "كتالوج نجارة إسكندنافية بالكتان والأخضر الصنوبري مع مولّد حلقات خشب.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "29",
+      "id": "29-pendulum",
+      "name": "Pendulum",
+      "nameAr": "بندول",
+      "category": "Swiss Horology",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/29-pendulum/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/29-pendulum/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/29-pendulum/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/29-pendulum/index.html",
+      "screenshot": "docs/editions/29-pendulum.jpg",
+      "palette": [
+        "#111214",
+        "#d6c3a5",
+        "#4f7cac"
+      ],
+      "fonts": [
+        "Bodoni Moda",
+        "Inter",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Real-time ticking mechanical watch escapement dial with selectable 3/4/5 Hz beat rate",
+      "summaryEn": "Anthracite & champagne Swiss horology showcase with caliber registry.",
+      "summaryAr": "صناعة ساعات سويسرية مع آلية ساعة ميكانيكية تعمل بالوقت الحقيقي.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "30",
+      "id": "30-prism-paper",
+      "name": "Spectrum",
+      "nameAr": "طيف",
+      "category": "Optical Physics",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/30-prism-paper/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/30-prism-paper/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/30-prism-paper/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/30-prism-paper/index.html",
+      "screenshot": "docs/editions/30-prism-paper.jpg",
+      "palette": [
+        "#fafafa",
+        "#d9383a",
+        "#d98a26",
+        "#1d8a8a"
+      ],
+      "fonts": [
+        "Space Grotesk",
+        "Instrument Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Snell's-law equilateral optical prism refracting spectral light with BK7/F2/SF11 glass",
+      "summaryEn": "Museum of optics white gallery with interactive light-refraction prism.",
+      "summaryAr": "متحف بصريات أبيض نقي مع منشور زجاجي تفاعلي يحلّل الضوء مع حركة الفأرة.",
+      "tags": [
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "31",
+      "id": "31-brutalist-concrete",
+      "name": "Beton",
+      "nameAr": "بيتون",
+      "category": "Urban Brutalism",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Vanilla JS",
+      "localPath": "designs/31-brutalist-concrete/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/31-brutalist-concrete/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/31-brutalist-concrete/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/31-brutalist-concrete/index.html",
+      "screenshot": "docs/editions/31-brutalist-concrete.jpg",
+      "palette": [
+        "#d4d2cc",
+        "#171717",
+        "#e65100"
+      ],
+      "fonts": [
+        "Archivo Black",
+        "Space Grotesk",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Monumental structural concrete beams and interactive slab-stack spec sheet reveal",
+      "summaryEn": "Raw cast-concrete architectural brutalism with safety-orange accents.",
+      "summaryAr": "ألواح خرسانية وحشية ضخمة مع لمسات برتقالي صناعي ومستعرض مشاريع طبقي.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "32",
+      "id": "32-cinnabar",
+      "name": "Cinnabar",
+      "nameAr": "زنجفر",
+      "category": "Lacquer Gallery",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/32-cinnabar/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/32-cinnabar/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/32-cinnabar/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/32-cinnabar/index.html",
+      "screenshot": "docs/editions/32-cinnabar.jpg",
+      "palette": [
+        "#100b0b",
+        "#b82925",
+        "#c9a050"
+      ],
+      "fonts": [
+        "Playfair Display",
+        "Plus Jakarta Sans",
+        "DM Mono"
+      ],
+      "interactiveFeature": "Double gilded museum lacquer-box framing and slow-drifting crimson/gold arcs",
+      "summaryEn": "Obsidian, cinnabar red, and antique gold gallery monograph.",
+      "summaryAr": "إطارات متحفية باللك الأسود والأحمر الزنجفري والذهب العتيق.",
+      "tags": [
+        "editorial",
+        "dark"
+      ]
+    },
+    {
+      "number": "33",
+      "id": "33-typewriter",
+      "name": "Folio 68",
+      "nameAr": "فوليو 68",
+      "category": "Literary Desk",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Vanilla JS",
+      "localPath": "designs/33-typewriter/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/33-typewriter/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/33-typewriter/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/33-typewriter/index.html",
+      "screenshot": "docs/editions/33-typewriter.jpg",
+      "palette": [
+        "#f3efe6",
+        "#1d1b18",
+        "#b92b27"
+      ],
+      "fonts": [
+        "Courier Prime",
+        "Newsreader",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Interactive Editor's Red Pen toggle revealing margin craft annotations across the page",
+      "summaryEn": "Investigative journalism & literary desk layout on newsprint stock.",
+      "summaryAr": "مكتب صحافة استقصائية وأدبية مع زر «القلم الأحمر للمحرر» للهوامش.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "34",
+      "id": "34-aurora-borealis",
+      "name": "Polar",
+      "nameAr": "قطبي",
+      "category": "Atmospheric Lab",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/34-aurora-borealis/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/34-aurora-borealis/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/34-aurora-borealis/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/34-aurora-borealis/index.html",
+      "screenshot": "docs/editions/34-aurora-borealis.jpg",
+      "palette": [
+        "#070f14",
+        "#34d399",
+        "#5eead4"
+      ],
+      "fonts": [
+        "Outfit",
+        "Plus Jakarta Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Smooth undulating aurora borealis emerald/teal light curtains responding to cursor altitude",
+      "summaryEn": "High-latitude polar observatory interface with expedition logbook.",
+      "summaryAr": "مرصد قطبي لأبحاث الغلاف الجوي مع سجل رحلات وستائر شفق قطبي تفاعلية.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "35",
+      "id": "35-ceramic",
+      "name": "Kiln",
+      "nameAr": "فرن الخزف",
+      "category": "Tactile Pottery",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/35-ceramic/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/35-ceramic/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/35-ceramic/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/35-ceramic/index.html",
+      "screenshot": "docs/editions/35-ceramic.jpg",
+      "palette": [
+        "#f5f2ed",
+        "#d8cec0",
+        "#2a4d7a"
+      ],
+      "fonts": [
+        "Cormorant Garamond",
+        "Manrope",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Live 4-Glaze Swatch switcher (Porcelain/Celadon/Cobalt/Iron) transforming vessel & palette",
+      "summaryEn": "Minimalist stoneware gallery plinth with 1260°C firing metadata.",
+      "summaryAr": "معرض خزف وفخار مع محوّل 4 أنواع طلاء زجاجي يغيّر الآنية والصفحة.",
+      "tags": [
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "36",
+      "id": "36-flightdeck",
+      "name": "Avionics",
+      "nameAr": "إلكترونيات الطيران",
+      "category": "Aerospace HUD",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/36-flightdeck/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/36-flightdeck/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/36-flightdeck/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/36-flightdeck/index.html",
+      "screenshot": "docs/editions/36-flightdeck.jpg",
+      "palette": [
+        "#0b0e11",
+        "#4ade80",
+        "#f59e0b"
+      ],
+      "fonts": [
+        "Barlow Condensed",
+        "IBM Plex Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Pointer-coupled artificial horizon attitude indicator with pitch ladder & bank scale",
+      "summaryEn": "Cockpit aerospace HUD instrumentation and flight-plan project waypoints.",
+      "summaryAr": "قمرة قيادة طيران HUD مع أفق اصطناعي حي يميل ويتحرك مع المؤشر.",
+      "tags": [
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "37",
+      "id": "37-marigold",
+      "name": "Marigold",
+      "nameAr": "ماريغولد",
+      "category": "Sunlit Agency",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/37-marigold/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/37-marigold/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/37-marigold/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/37-marigold/index.html",
+      "screenshot": "docs/editions/37-marigold.jpg",
+      "palette": [
+        "#f2b705",
+        "#1a1612",
+        "#fbf7ee",
+        "#c4452b"
+      ],
+      "fonts": [
+        "Syne",
+        "DM Sans",
+        "Space Mono"
+      ],
+      "interactiveFeature": "Kinetic radiating sun-beam lines following cursor angle with bold statement band",
+      "summaryEn": "High-energy sunlit creative agency poster in marigold yellow & espresso ink.",
+      "summaryAr": "وكالة إبداعية مشرقة بألوان الأصفر المخملي وحبر الإسبريسو وأشعة شمس حركية.",
+      "tags": [
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "38",
+      "id": "38-basalt",
+      "name": "Basalt",
+      "nameAr": "بازلت",
+      "category": "Volcanic 3D Dark",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Three.js r170",
+      "localPath": "designs/38-basalt/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/38-basalt/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/38-basalt/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/38-basalt/index.html",
+      "screenshot": "docs/editions/38-basalt.jpg",
+      "palette": [
+        "#111112",
+        "#242426",
+        "#e0522b"
+      ],
+      "fonts": [
+        "Unbounded",
+        "Instrument Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Rotating flat-shaded volcanic low-poly Three.js dodecahedron lit by moving ember light",
+      "summaryEn": "Sculptural dark volcanic stone architecture with sharp chamfered cuts.",
+      "summaryAr": "عمارة حجر بازلت بركاني داكن مع مجسم ثلاثي الأبعاد وإضاءة جمر متحركة.",
+      "tags": [
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "39",
+      "id": "39-archive-index",
+      "name": "Index 99",
+      "nameAr": "فهرس 99",
+      "category": "Swiss Directory",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "engine": "Vanilla JS",
+      "localPath": "designs/39-archive-index/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/39-archive-index/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/39-archive-index/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/39-archive-index/index.html",
+      "screenshot": "docs/editions/39-archive-index.jpg",
+      "palette": [
+        "#eff0ec",
+        "#111214",
+        "#1f6f4a"
+      ],
+      "fonts": [
+        "IBM Plex Mono",
+        "IBM Plex Sans"
+      ],
+      "interactiveFeature": "Real-time search, category filters, clickable column sorting, expandable detail rows",
+      "summaryEn": "Pure typographic Swiss database directory of 8 cataloged projects.",
+      "summaryAr": "دليل أرشيفي سويسري بحت مع بحث فوري وفرز للأعمدة وصفوف قابلة للتوسيع.",
+      "tags": [
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "40",
+      "id": "40-zenith",
+      "name": "Zenith",
+      "nameAr": "السمت",
+      "category": "Observatory 3D",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "dark",
+      "engine": "Three.js r170",
+      "localPath": "designs/40-zenith/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/40-zenith/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/40-zenith/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/40-zenith/index.html",
+      "screenshot": "docs/editions/40-zenith.jpg",
+      "palette": [
+        "#080a0f",
+        "#d4b475",
+        "#8e99ab"
+      ],
+      "fonts": [
+        "Cormorant",
+        "Plus Jakarta Sans",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Rotating golden Three.js constellation sphere & starfield with scroll-driven zoom",
+      "summaryEn": "Grand finale celestial observatory with serene centered manifesto.",
+      "summaryAr": "ختام فلكي هادئ مع قبة أبراج ذهبية وحقل نجوم ثلاثي الأبعاد بـ Three.js.",
+      "tags": [
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "41",
+      "id": "41-diwan",
+      "name": "Diwan",
+      "nameAr": "ديوان",
+      "category": "Arabic Literary Monograph",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/41-diwan/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/41-diwan/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/41-diwan/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/41-diwan/index.html",
+      "screenshot": "docs/editions/41-diwan.jpg",
+      "palette": [
+        "#f6f0e4",
+        "#1f1914",
+        "#9b2626",
+        "#b38838"
+      ],
+      "fonts": [
+        "Amiri",
+        "Aref Ruqaa",
+        "IBM Plex Sans Arabic"
+      ],
+      "interactiveFeature": "Night reading mode (وضع القراءة الليلي), interactive Arabic footnotes panel, golden ink-dust motes",
+      "summaryEn": "Contemporary Arabic publishing house & illuminated literary monograph (RTL).",
+      "summaryAr": "دار نشر ومخطوطة أدبية عربية معاصرة مع وضع القراءة الليلي وحواشٍ تفاعلية وجزيئات ذهب.",
+      "tags": [
+        "arabic",
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "42",
+      "id": "42-qalam",
+      "name": "Qalam",
+      "nameAr": "قلم",
+      "category": "Kufic Type Studio",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/42-qalam/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/42-qalam/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/42-qalam/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/42-qalam/index.html",
+      "screenshot": "docs/editions/42-qalam.jpg",
+      "palette": [
+        "#f5f4f0",
+        "#121212",
+        "#145943",
+        "#c93b2b"
+      ],
+      "fonts": [
+        "Reem Kufi",
+        "IBM Plex Sans Arabic",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Live interactive Arabic Type Specimen Sandbox (editable text, size slider, weight toggle)",
+      "summaryEn": "Bold contemporary Kufic typography & visual identity studio (RTL).",
+      "summaryAr": "استوديو تايبوغرافي كوفي معاصر مع مختبر خطوط عربي تفاعلي مباشر لتجربة النص والحجم والوزن.",
+      "tags": [
+        "arabic",
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "43",
+      "id": "43-qasr",
+      "name": "Qasr",
+      "nameAr": "قصر",
+      "category": "Andalusian Architecture",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/43-qasr/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/43-qasr/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/43-qasr/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/43-qasr/index.html",
+      "screenshot": "docs/editions/43-qasr.jpg",
+      "palette": [
+        "#f3ece1",
+        "#241c16",
+        "#b84a2a",
+        "#1c4866"
+      ],
+      "fonts": [
+        "Amiri",
+        "Tajawal",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Procedural Mashrabiya geometric lattice casting moving warm sunlight/shadow patterns",
+      "summaryEn": "Contemporary Andalusian architectural studio with arched frames and Mashrabiya light (RTL).",
+      "summaryAr": "استوديو عمارة أندلسية معاصرة مع أقواس ومشربية هندسية تلقي ظلال ضوء الشمس تفاعلياً.",
+      "tags": [
+        "arabic",
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "44",
+      "id": "44-shihab",
+      "name": "Shihab",
+      "nameAr": "شهاب",
+      "category": "Arab Astronomy 3D",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "engine": "Three.js r170",
+      "localPath": "designs/44-shihab/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/44-shihab/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/44-shihab/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/44-shihab/index.html",
+      "screenshot": "docs/editions/44-shihab.jpg",
+      "palette": [
+        "#080d14",
+        "#d4a84f",
+        "#4a9eb5",
+        "#eef2f7"
+      ],
+      "fonts": [
+        "Cairo",
+        "Readex Pro",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Three.js rotating brass 3D astrolabe orbital rings + starfield and live Arabic celestial HUD",
+      "summaryEn": "Arab space-tech & astronomy engineering portfolio in Three.js 3D (RTL).",
+      "summaryAr": "هندسة فضاء وفلك عربي مع أسطرلاب ثلاثي الأبعاد بـ Three.js وعداد إحداثيات فلكي حي.",
+      "tags": [
+        "arabic",
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "45",
+      "id": "45-bahr",
+      "name": "Bahr",
+      "nameAr": "بحر",
+      "category": "Mediterranean Maritime",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark/light",
+      "engine": "Canvas 2D",
+      "localPath": "designs/45-bahr/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/45-bahr/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/45-bahr/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/45-bahr/index.html",
+      "screenshot": "docs/editions/45-bahr.jpg",
+      "palette": [
+        "#091826",
+        "#2b8c96",
+        "#c99c4a",
+        "#f2f5f7"
+      ],
+      "fonts": [
+        "Tajawal",
+        "Amiri",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Wave-interference bathymetry contours reacting to cursor + Light/Dark mode + nautical logbook",
+      "summaryEn": "Mediterranean maritime design & oceanography studio (RTL).",
+      "summaryAr": "استوديو تصميم بحري وملاحة متوسطية مع خطوط أعماق وموجات تفاعلية ووضع نهاري/ليلي.",
+      "tags": [
+        "arabic",
+        "editorial",
+        "dark"
+      ]
+    },
+    {
+      "number": "46",
+      "id": "46-nakhil",
+      "name": "Nakhil",
+      "nameAr": "نخيل",
+      "category": "Sustainable Oasis",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/46-nakhil/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/46-nakhil/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/46-nakhil/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/46-nakhil/index.html",
+      "screenshot": "docs/editions/46-nakhil.jpg",
+      "palette": [
+        "#f2eadc",
+        "#2e5c3e",
+        "#c46233",
+        "#251e18"
+      ],
+      "fonts": [
+        "Readex Pro",
+        "Amiri",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Interactive 3-phase desert climate switcher (ظهيرة / غروب / ليل الواحة) + oasis water-light ripples",
+      "summaryEn": "Sustainable desert oasis architecture & landscape studio (RTL).",
+      "summaryAr": "عمارة واحات وتصميم بيئي مستدام مع محوّل إضاءة الصحراء (ظهيرة / غروب / ليل الواحة).",
+      "tags": [
+        "arabic",
+        "lab",
+        "light"
+      ]
+    },
+    {
+      "number": "47",
+      "id": "47-mizan",
+      "name": "Mizan",
+      "nameAr": "ميزان",
+      "category": "Arabic Systems Studio",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light/dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/47-mizan/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/47-mizan/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/47-mizan/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/47-mizan/index.html",
+      "screenshot": "docs/editions/47-mizan.jpg",
+      "palette": [
+        "#f6f7f5",
+        "#111315",
+        "#2b4c3f",
+        "#b8612c"
+      ],
+      "fonts": [
+        "IBM Plex Sans Arabic",
+        "Cairo",
+        "IBM Plex Mono"
+      ],
+      "interactiveFeature": "Strict hairline financial/systems tables, category filter, Light/Dark toggle, harmonic pendulum curves",
+      "summaryEn": "Executive Arabic fintech & systems-engineering consultancy (RTL).",
+      "summaryAr": "مكتب استشارات رقمية وهندسة أنظمة بجداول دقيقة وفلاتر تفاعلية ووضع داكن.",
+      "tags": [
+        "arabic",
+        "editorial",
+        "light"
+      ]
+    },
+    {
+      "number": "48",
+      "id": "48-oud",
+      "name": "Oud",
+      "nameAr": "عود",
+      "category": "Oriental Sound Lab",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/48-oud/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/48-oud/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/48-oud/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/48-oud/index.html",
+      "screenshot": "docs/editions/48-oud.jpg",
+      "palette": [
+        "#120e0c",
+        "#d68c32",
+        "#f0e7d8",
+        "#7a5336"
+      ],
+      "fonts": [
+        "Amiri",
+        "Cairo",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Interactive 6-string Oud Canvas wave visualizer (hover/click plucks vibrating strings) + Maqam switcher",
+      "summaryEn": "Oriental sound design & interactive music studio with pluckable Oud strings (RTL).",
+      "summaryAr": "استوديو صوتيات وموسيقى شرقية مع أوتار عود تفاعلية تهتز عند اللمس واختيار المقام (حجاز/بياتي/نهاوند).",
+      "tags": [
+        "arabic",
+        "lab",
+        "dark"
+      ]
+    },
+    {
+      "number": "49",
+      "id": "49-madar",
+      "name": "Madar",
+      "nameAr": "مدار",
+      "category": "3D Digital Studio AR",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "engine": "Three.js r170",
+      "localPath": "designs/49-madar/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/49-madar/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/49-madar/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/49-madar/index.html",
+      "screenshot": "docs/editions/49-madar.jpg",
+      "palette": [
+        "#0a0b0e",
+        "#d1723b",
+        "#e8ecf0",
+        "#8b95a3"
+      ],
+      "fonts": [
+        "Changa",
+        "IBM Plex Sans Arabic",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "Three.js sculptural metallic PBR torus-ring & orbital spheres with frosted Arabic case cards",
+      "summaryEn": "High-tech Arabic 3D creative-engineering studio powered by Three.js PBR (RTL).",
+      "summaryAr": "استوديو واجهات وتجارب رقمية ثلاثية الأبعاد بمجسم مداري معدني بـ Three.js وبطاقات زجاجية.",
+      "tags": [
+        "arabic",
+        "3d",
+        "dark"
+      ]
+    },
+    {
+      "number": "50",
+      "id": "50-fajr",
+      "name": "Fajr",
+      "nameAr": "فجر",
+      "category": "Arabic 35mm Cinema",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "dark",
+      "engine": "Canvas 2D",
+      "localPath": "designs/50-fajr/index.html",
+      "liveUrl": "https://yazanzozopeak.github.io/design-signal-public/designs/50-fajr/",
+      "githubUrl": "https://github.com/yazanzozopeak/design-signal-public/blob/creative-collection-10/designs/50-fajr/index.html",
+      "rawUrl": "https://raw.githubusercontent.com/yazanzozopeak/design-signal-public/creative-collection-10/designs/50-fajr/index.html",
+      "screenshot": "docs/editions/50-fajr.jpg",
+      "palette": [
+        "#0b0a09",
+        "#de8a35",
+        "#ebe6dc",
+        "#918a80"
+      ],
+      "fonts": [
+        "Amiri",
+        "Tajawal",
+        "JetBrains Mono"
+      ],
+      "interactiveFeature": "2.39:1 widescreen Arabic documentary reel, scrolling SMPTE timecode HUD, 4-scene selector, 35mm bokeh",
+      "summaryEn": "Arabic documentary film director showcase with widescreen letterbox & SMPTE HUD (RTL).",
+      "summaryAr": "إخراج سينمائي وتصوير وثائقي عربي بنسبة 2.39:1 مع عداد SMPTE ومشغّل مشاهد تفاعلي.",
+      "tags": [
+        "arabic",
+        "editorial",
+        "dark"
+      ]
+    }
+  ]
+}

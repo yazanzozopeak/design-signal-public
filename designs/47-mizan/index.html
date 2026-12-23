@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-edition="47-mizan" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميزان — ياسمين المنصور | هندسة أنظمة مالية واستشارات رقمية</title>
+  <meta name="description" content="مكتب ميزان لهندسة الأنظمة المالية والبنية التحتية الرقمية بقيادة ياسمين المنصور بين الدوحة وعمّان." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #ecefe9;
+      --ink: #111315;
+      --ink-muted: #4b5258;
+      --ink-soft: #747d85;
+      --cedar: #2b4c3f;
+      --copper: #b8612c;
+      --hairline: rgba(17, 19, 21, 0.14);
+      --hairline-strong: rgba(17, 19, 21, 0.28);
+      --curve-1: rgba(43, 76, 63, 0.32);
+      --curve-2: rgba(184, 97, 44, 0.28);
+      --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      --font-display: 'Cairo', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #101314;
+      --bg-surface: #161a1c;
+      --bg-subtle: #1c2224;
+      --ink: #f1f3ef;
+      --ink-muted: #b0b8b5;
+      --ink-soft: #7e8885;
+      --cedar: #588b76;
+      --copper: #d87b43;
+      --hairline: rgba(241, 243, 239, 0.14);
+      --hairline-strong: rgba(241, 243, 239, 0.28);
+      --curve-1: rgba(88, 139, 118, 0.36);
+      --curve-2: rgba(216, 123, 67, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: embed;
+      font-size: 0.82rem;
+    }
+
+    .container {
+      width: min(1280px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      min-height: 68px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--hairline-strong);
+    }
+
+    .brand-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .nav a {
+      padding-block: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--cedar);
+      background: var(--bg-subtle);
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      border-inline: 1px solid var(--hairline);
+    }
+
+    .hero-copy {
+      padding: clamp(40px, 6vw, 84px) clamp(24px, 4vw, 52px);
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .hero-index {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--cedar);
+      font-weight: 600;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.3vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-summary {
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .btn-solid {
+      background: var(--cedar);
+      color: #f6f7f5;
+      border: 1px solid var(--cedar);
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-solid:hover {
+      background: var(--copper);
+      border-color: var(--copper);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      padding: 12px 22px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+    }
+
+    .pendulum-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+    }
+
+    #pendulum-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pendulum-caption {
+      border-top: 1px solid var(--hairline);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+
+    /* Metrics Strip */
+    .metrics-strip {
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-inline: 1px solid var(--hairline);
+    }
+
+    .metric-cell {
+      padding: 26px 24px;
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-cell:last-child {
+      border-left: 0;
+    }
+
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+      font-weight: 500;
+      color: var(--ink);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .metric-num span {
+      color: var(--copper);
+    }
+
+    .metric-label {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section Header */
+    .section {
+      padding-block: clamp(52px, 6.5vw, 88px);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--copper);
+      display: block;
+      margin-bottom: 8px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      max-width: 48ch;
+      font-size: 0.94rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border: 1px solid var(--hairline-strong);
+      width: fit-content;
+      margin-bottom: 24px;
+      background: var(--bg-surface);
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 0;
+      border-left: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:last-child {
+      border-left: 0;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .filter-btn:hover:not([aria-pressed="true"]) {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    /* Hairline Architectural Table */
+    .ledger-wrap {
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-surface);
+      overflow-x: auto;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 760px;
+    }
+
+    .ledger-table thead th {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline-strong);
+      border-left: 1px solid var(--hairline);
+      background: var(--bg-subtle);
+    }
+
+    .ledger-table thead th:last-child {
+      border-left: 0;
+    }
+
+    .ledger-row {
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .ledger-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .ledger-row td {
+      padding: 18px;
+      vertical-align: top;
+      border-left: 1px solid var(--hairline);
+      font-size: 0.9rem;
+    }
+
+    .ledger-row td:last-child {
+      border-left: 0;
+    }
+
+    .proj-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .proj-client {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      border: 1px solid var(--hairline-strong);
+      padding: 2px 9px;
+      font-size: 0.76rem;
+      color: var(--cedar);
+      font-weight: 600;
+    }
+
+    .impact-val {
+      font-family: var(--font-mono);
+      color: var(--copper);
+      font-weight: 500;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .detail-row {
+      display: none;
+      background: var(--bg);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .detail-row.is-open {
+      display: table-row;
+    }
+
+    .detail-cell {
+      padding: 22px 24px !important;
+      border-left: 0 !important;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .detail-label {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .detail-text {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Capabilities Matrix */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline-strong);
+      border-right: 1px solid var(--hairline-strong);
+    }
+
+    .cap-cell {
+      border-left: 1px solid var(--hairline-strong);
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 28px 24px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cap-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cedar);
+      direction: ltr;
+      align-self: flex-start;
+    }
+
+    .cap-cell h3 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    .cap-cell p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Biography & Career Ledger */
+    .bio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .bio-card {
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-surface);
+      padding: 30px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .bio-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+    }
+
+    .bio-card p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .career-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-surface);
+    }
+
+    .career-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--hairline);
+      border-left: 1px solid var(--hairline);
+      font-size: 0.88rem;
+      vertical-align: top;
+    }
+
+    .career-table td:last-child {
+      border-left: 0;
+    }
+
+    .career-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Contact */
+    .contact-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-surface);
+    }
+
+    .contact-info {
+      padding: 32px;
+      border-left: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .contact-item span:first-child {
+      color: var(--ink-soft);
+    }
+
+    .contact-form {
+      padding: 32px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--cedar);
+    }
+
+    .form-msg {
+      font-size: 0.86rem;
+      color: var(--cedar);
+      min-height: 1.3em;
+    }
+
+    footer {
+      padding-block: 28px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-layout,
+      .metrics-grid,
+      .cap-grid,
+      .bio-layout,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .contact-info,
+      .metric-cell {
+        border-left: 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-meta,
+      .brand-divider {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">ميزان</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-meta">ياسمين المنصور · الدوحة / عمّان</span>
+      </a>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#ledger">سجل الأنظمة</a>
+        <a href="#capabilities">الاختصاصات</a>
+        <a href="#leadership">القيادة</a>
+        <a href="#advisory">الاستشارات</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+        <span id="theme-label">الوضع الليلي</span>
+        <span class="mono" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-index">
+            <span>هندسة أنظمة مالية واستشارات رقمية</span>
+            <span class="mono">SYS-ARCH // 2026</span>
+          </div>
+
+          <div>
+            <h1>بنية مالية دقيقة تتّزن تحت ضغط الملايين</h1>
+          </div>
+
+          <p class="hero-summary">
+            مكتب «ميزان» بقيادة المهندسة ياسمين المنصور يصمم ويبني محركات التسوية الفورية، منصات المدفوعات العابرة للحدود، وأنظمة الحوكمة المصرفية للمؤسسات المالية في الخليج وبلاد الشام — بصرامة هندسية وموثوقية قابلة للتدقيق.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#ledger" class="btn-solid">تصفح سجل المشاريع الهندسية</a>
+            <a href="#advisory" class="btn-outline">جدولة جلسة تقييم معماري</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="pendulum-wrap">
+            <canvas id="pendulum-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="pendulum-caption">
+            <span>محاكاة الاتزان التوافقي للأنظمة الموزعة</span>
+            <span class="mono">Δt &lt; 14ms · 99.995%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="مؤشرات الأداء الهندسي">
+      <div class="container metrics-grid">
+        <div class="metric-cell">
+          <span class="metric-num">99.995<span>%</span></span>
+          <span class="metric-label">متوسط التوافر التشغيلي للأنظمة الحية</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num"><span>$</span>4.8B</span>
+          <span class="metric-label">حجم تسويات سنوية تمر عبر معمارياتنا</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">11.2<span>ms</span></span>
+          <span class="metric-label">متوسط زمن الاستجابة لمعالجة القيد المالي</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">14</span>
+          <span class="metric-label">مؤسسة مصرفية ومالية في قطر والأردن والخليج</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 // SYSTEM LEDGER</span>
+            <h2>سجل الأنظمة والمشاريع المنفذة</h2>
+          </div>
+          <p class="section-sub">
+            اختر التصنيف لتصفية السجل، وانقر على أي صف لعرض التفاصيل المعمارية ومؤشرات الأداء لكل مشروع.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="تصفية المشاريع حسب التخصص">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">الكل (5)</button>
+          <button type="button" class="filter-btn" data-filter="core" aria-pressed="false">بنية مالية</button>
+          <button type="button" class="filter-btn" data-filter="payments" aria-pressed="false">أنظمة دفع</button>
+          <button type="button" class="filter-btn" data-filter="governance" aria-pressed="false">حوكمة وبيانات</button>
+          <button type="button" class="filter-btn" data-filter="interfaces" aria-pressed="false">واجهات مؤسسية</button>
+        </div>
+
+        <div class="ledger-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th style="width: 72px;">الرمز</th>
+                <th>المشروع والجهة</th>
+                <th>التصنيف</th>
+                <th>السنة</th>
+                <th>الأثر القابل للقياس</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+              <tr class="ledger-row" data-cat="core" data-target="det-1" tabindex="0" aria-expanded="false">
+                <td class="mono">MZ-01</td>
+                <td>
+                  <div class="proj-name">محرك القيود المزدوجة الفوري «قسطاس»</div>
+                  <div class="proj-client">مصرف استثماري إقليمي · الدوحة</div>
+                </td>
+                <td><span class="cat-tag">بنية مالية</span></td>
+                <td class="mono">2025</td>
+                <td><span class="impact-val">18,000 TPS · 0 Drift</span></td>
+              </tr>
+              <tr class="detail-row" id="det-1" data-cat="core">
+                <td colspan="5" class="detail-cell">
+                  <div class="detail-grid">
+                    <div>
+                      <span class="detail-label">التحدي والحل المعماري</span>
+                      <p class="detail-text">إعادة بناء دفتر الأستاذ المركزي بمعمارية تعتمد على سجل أحداث غير قابل للتعديل (Immutable Event Ledger) لضمان المطابقة اللحظية بين ست عملات خليجية ودولية دون إقفال ليلي.</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">البنية التقنية</span>
+                      <p class="detail-text mono">Rust · PostgreSQL · Kafka · ISO 20022</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">النطاق والامتثال</span>
+                      <p class="detail-text">تدقيق مصرف قطر المركزي، استمرارية عمل متعددة المناطق، وتقليل أخطاء التسوية اليدوية بنسبة 98.4%.</p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="ledger-row" data-cat="payments" data-target="det-2" tabindex="0" aria-expanded="false">
+                <td class="mono">MZ-02</td>
+                <td>
+                  <div class="proj-name">بوابة المقاصة العابرة للحدود «جسر»</div>
+                  <div class="proj-client">تحالف شركات صرافة وتقنية مالية · عمّان / الرياض</div>
+                </td>
+                <td><span class="cat-tag">أنظمة دفع</span></td>
+                <td class="mono">2024</td>
+                <td><span class="impact-val">−74% Settlement Time</span></td>
+              </tr>
+              <tr class="detail-row" id="det-2" data-cat="payments">
+                <td colspan="5" class="detail-cell">
+                  <div class="detail-grid">
+                    <div>
+                      <span class="detail-label">التحدي والحل المعماري</span>
+                      <p class="detail-text">تصميم طبقة توجيه ذكية للتحويلات الفورية مع فحص امتثال آلي لحظي ومحرك تسعير سيولة يربط بين شبكات الدفع المحلية دون وسطاء متعددين.</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">البنية التقنية</span>
+                      <p class="detail-text mono">Go · gRPC · Redis Cluster · OpenTelemetry</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">النطاق والامتثال</span>
+                      <p class="detail-text">تقليص زمن وصول الحوالة من 18 ساعة إلى أقل من 40 ثانية مع تتبع كامل لمسار السيولة.</p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="ledger-row" data-cat="governance" data-target="det-3" tabindex="0" aria-expanded="false">
+                <td class="mono">MZ-03</td>
+                <td>
+                  <div class="proj-name">منصة الرقابة والامتثال المصرفي «رصد»</div>
+                  <div class="proj-client">مجموعة خدمات مالية · الدوحة</div>
+                </td>
+                <td><span class="cat-tag">حوكمة وبيانات</span></td>
+                <td class="mono">2024</td>
+                <td><span class="impact-val">−62% False Positives</span></td>
+              </tr>
+              <tr class="detail-row" id="det-3" data-cat="governance">
+                <td colspan="5" class="detail-cell">
+                  <div class="detail-grid">
+                    <div>
+                      <span class="detail-label">التحدي والحل المعماري</span>
+                      <p class="detail-text">بناء مستودع بيانات تدقيقي موحد يربط معاملات التجزئة والشركات بنماذج قواعدية وإحصائية شفافة قابلة للتفسير أمام المدققين الخارجيين.</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">البنية التقنية</span>
+                      <p class="detail-text mono">ClickHouse · Python · dbt · GraphQL</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">النطاق والامتثال</span>
+                      <p class="detail-text">إصدار التقارير التنظيمية الشهرية آلياً خلال 9 دقائق بدلاً من أربعة أيام عمل.</p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="ledger-row" data-cat="interfaces" data-target="det-4" tabindex="0" aria-expanded="false">
+                <td class="mono">MZ-04</td>
+                <td>
+                  <div class="proj-name">لوحة خزينة الشركات الكبرى «وتد»</div>
+                  <div class="proj-client">بنك تجاري رائد · عمّان</div>
+                </td>
+                <td><span class="cat-tag">واجهات مؤسسية</span></td>
+                <td class="mono">2023</td>
+                <td><span class="impact-val">4.9/5 CFO Adoption</span></td>
+              </tr>
+              <tr class="detail-row" id="det-4" data-cat="interfaces">
+                <td colspan="5" class="detail-cell">
+                  <div class="detail-grid">
+                    <div>
+                      <span class="detail-label">التحدي والحل المعماري</span>
+                      <p class="detail-text">تصميم واجهة عربية-إنجليزية عالية الكثافة المعلوماتية لمديري الخزينة لإدارة الاعتمادات المستندية، التنبؤ بالتدفقات النقدية، وسير الموافقات متعددة التوقيع.</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">البنية التقنية</span>
+                      <p class="detail-text mono">TypeScript · Design System · WebSockets</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">النطاق والامتثال</span>
+                      <p class="detail-text">خفض زمن اعتماد الدفعات المجمّعة بنسبة 58% وتبني النظام من قِبل 1,200 شركة كبرى.</p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="ledger-row" data-cat="core" data-target="det-5" tabindex="0" aria-expanded="false">
+                <td class="mono">MZ-05</td>
+                <td>
+                  <div class="proj-name">بنية الصكوك والتمويل الإسلامي الرقمي</div>
+                  <div class="proj-client">شركة استثمار وإدارة أصول · الدوحة</div>
+                </td>
+                <td><span class="cat-tag">بنية مالية</span></td>
+                <td class="mono">2023</td>
+                <td><span class="impact-val">100% Audit Trace</span></td>
+              </tr>
+              <tr class="detail-row" id="det-5" data-cat="core">
+                <td colspan="5" class="detail-cell">
+                  <div class="detail-grid">
+                    <div>
+                      <span class="detail-label">التحدي والحل المعماري</span>
+                      <p class="detail-text">نمذجة عقود المرابحة والإجارة وتوزيع العوائد الدورية في محرك حسابي دقيق يراعي الضوابط الشرعية والمحاسبية لمعايير أيوفي (AAOIFI).</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">البنية التقنية</span>
+                      <p class="detail-text mono">Java · Spring · Oracle · AAOIFI Rules</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">النطاق والامتثال</span>
+                      <p class="detail-text">إدارة محافظ بقيمة 920 مليون دولار مع مطابقة آلية كاملة لحسابات المستثمرين.</p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 // CAPABILITIES</span>
+            <h2>منهجية العمل والاختصاصات</h2>
+          </div>
+          <p class="section-sub">
+            نعمل كشريك هندسي تنفيذي مع الإدارات التقنية والمالية لتقليص المخاطر التشغيلية وبناء أنظمة تدوم لعقود.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-cell">
+            <span class="cap-code">CAP-01</span>
+            <h3>معمارية الأنظمة المالية الأساسية</h3>
+            <p>تصميم دفاتر الأستاذ الرقمية، محركات التسوية، وأنظمة القيد المزدوج الموزعة عالية التوافر مع ضمان الاتساق الصارم للبيانات.</p>
+          </div>
+          <div class="cap-cell">
+            <span class="cap-code">CAP-02</span>
+            <h3>مراجعة الأداء والأمن التشغيلي</h3>
+            <p>تشخيص اختناقات قواعد البيانات، اختبارات التحمل القصوى، وإعداد خطط التعافي من الكوارث وفق متطلبات البنوك المركزية.</p>
+          </div>
+          <div class="cap-cell">
+            <span class="cap-code">CAP-03</span>
+            <h3>تصميم واجهات القرار المؤسسي</h3>
+            <p>بناء أنظمة تصميم عربية محكمة للوحات الخزينة، المخاطر، والمحاسبة، بحيث تبقى الأرقام والجداول مقروءة بوضوح تام.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 // LEADERSHIP</span>
+            <h2>ياسمين المنصور — المؤسِّسة والمهندسة الرئيسية</h2>
+          </div>
+          <p class="section-sub">
+            اثنا عشر عاماً في هندسة الأنظمة المصرفية الحرجة وبناء الفرق التقنية بين الدوحة وعمّان وزيورخ.
+          </p>
+        </div>
+
+        <div class="bio-layout">
+          <div class="bio-card">
+            <h3>الوضوح الهندسي هو أعلى درجات الموثوقية</h3>
+            <p>
+              قادت ياسمين المنصور فرق هندسة البنية التحتية المالية في مؤسسات مصرفية إقليمية قبل تأسيس «ميزان» عام 2020. تتخصص في تحويل الأنظمة البنكية المتشابكة إلى معماريات نظيفة، قابلة للقياس، ومتوافقة مع معايير المدفوعات العالمية ISO 20022.
+            </p>
+            <p>
+              تحمل شهادة الماجستير في هندسة البرمجيات والأنظمة الموزعة، وتقدم استشارات استراتيجية لمجالس إدارات شركات التقنية المالية الصاعدة حول التوسع الآمن والحوكمة التقنية.
+            </p>
+          </div>
+
+          <table class="career-table" aria-label="الخبرة المهنية">
+            <tbody>
+              <tr>
+                <td class="mono" style="width: 115px;">2020 — الآن</td>
+                <td>
+                  <strong>مؤسسة ومهندسة أنظمة رئيسية — مكتب ميزان</strong><br />
+                  <span style="color: var(--ink-muted);">الدوحة / عمّان · استشارات وتطوير بنى مالية للبنوك وشركات المدفوعات</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono">2017 — 2020</td>
+                <td>
+                  <strong>مديرة هندسة المدفوعات الأساسية — بنك الخليج الرقمي</strong><br />
+                  <span style="color: var(--ink-muted);">الدوحة · الإشراف على منظومة التحويلات الفورية وبوابة المصرفية المفتوحة</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="mono">2014 — 2017</td>
+                <td>
+                  <strong>مهندسة برمجيات أولى — مختبرات التسوية المالية</strong><br />
+                  <span style="color: var(--ink-muted);">عمّان · تطوير محركات المقاصة الإلكترونية والربط مع البنوك المراسلة</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="advisory" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 // ADVISORY</span>
+            <h2>بدء استشارة أو مراجعة معمارية</h2>
+          </div>
+          <p class="section-sub">
+            نلتزم بسرية كاملة (NDA) منذ المراسلة الأولى، ونقبل مشروعين استشاريين فقط في كل ربع سنوي لضمان الإشراف المباشر.
+          </p>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-info">
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 10px;">قنوات التواصل التنفيذي</h3>
+              <p style="color: var(--ink-muted); font-size: 0.92rem;">
+                للمشاريع المؤسسية، تقييم الأنظمة الحرجة، أو طلب عرض فني مفصل، يرجى التواصل عبر البريد أو النموذج المقابل.
+              </p>
+            </div>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span>البريد الإلكتروني</span>
+                <a href="mailto:advisory@mizan-sys.com" class="mono">advisory@mizan-sys.com</a>
+              </div>
+              <div class="contact-item">
+                <span>مكتب الدوحة</span>
+                <span>لوسيل، حي المارينا التجاري</span>
+              </div>
+              <div class="contact-item">
+                <span>مكتب عمّان</span>
+                <span>العبدلي، بوليفارد الأعمال</span>
+              </div>
+              <div class="contact-item">
+                <span>التوافر القادم</span>
+                <span style="color: var(--cedar); font-weight: 600;">الربع الثاني 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="mizan-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="m-name">الاسم والمنصب</label>
+                <input id="m-name" name="name" type="text" placeholder="مثال: م. خالد الدوسري — مدير التقنية" required />
+              </div>
+              <div class="field">
+                <label for="m-org">المؤسسة</label>
+                <input id="m-org" name="org" type="text" placeholder="اسم البنك أو الشركة المالية" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-scope">نطاق الاستشارة المطلوب</label>
+              <select id="m-scope" name="scope">
+                <option value="تصميم بنية نظام مالي جديد">تصميم بنية نظام مالي جديد</option>
+                <option value="مراجعة أداء وموثوقية نظام قائم">مراجعة أداء وموثوقية نظام قائم</option>
+                <option value="استشارة امتثال ومعايير ISO 20022">استشارة امتثال ومعايير ISO 20022</option>
+                <option value="تصميم واجهة مؤسسية للخزينة">تصميم واجهة مؤسسية للخزينة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-notes">ملخص التحدي التقني</label>
+              <textarea id="m-notes" name="notes" rows="4" placeholder="صف بإيجاز حجم المعاملات المتوقع أو التحدي المعماري الحالي..." required></textarea>
+            </div>
+            <button type="submit" class="btn-solid" style="justify-self: start;">إرسال طلب الجلسة التقييمية</button>
+            <p class="form-msg" id="m-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 مكتب ميزان — ياسمين المنصور. الدوحة · عمّان.</span>
+      <span class="mono">MIZAN FINANCIAL SYSTEMS ENGINEERING</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      toggleBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        toggleBtn.setAttribute('aria-pressed', String(next === 'dark'));
+        themeLabel.textContent = next === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+      });
+
+      // Interactive Ledger Filter & Accordion
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const mainRows = document.querySelectorAll('.ledger-row');
+      const detailRows = document.querySelectorAll('.detail-row');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+          mainRows.forEach((row) => {
+            const match = cat === 'all' || row.dataset.cat === cat;
+            row.classList.toggle('is-hidden', !match);
+            const det = document.getElementById(row.dataset.target);
+            if (det && !match) {
+              det.classList.remove('is-open');
+              row.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      });
+
+      function toggleDetail(row) {
+        const det = document.getElementById(row.dataset.target);
+        if (!det) return;
+        const willOpen = !det.classList.contains('is-open');
+        detailRows.forEach((d) => d.classList.remove('is-open'));
+        mainRows.forEach((r) => r.setAttribute('aria-expanded', 'false'));
+        if (willOpen) {
+          det.classList.add('is-open');
+          row.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      mainRows.forEach((row) => {
+        row.addEventListener('click', () => toggleDetail(row));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleDetail(row);
+          }
+        });
+      });
+
+      // Form handling
+      const form = document.getElementById('mizan-form');
+      const status = document.getElementById('m-status');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.org.value.trim() || !form.notes.value.trim()) {
+          status.textContent = 'يرجى استكمال الحقول المطلوبة لإرسال طلب التقييم.';
+          return;
+        }
+        status.textContent = `تم تسجيل طلبكم بنجاح (${form.org.value.trim()}). سيتواصل مكتب ياسمين المنصور خلال 24 ساعة عمل.`;
+        form.reset();
+      });
+
+      // Canvas 2D balanced harmonic pendulum curves
+      const canvas = document.getElementById('pendulum-canvas');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let w = 0, h = 0, phase = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function renderFrame(t) {
+        ctx.clearRect(0, 0, w, h);
+        const styles = getComputedStyle(root);
+        const c1 = styles.getPropertyValue('--curve-1').trim();
+        const c2 = styles.getPropertyValue('--curve-2').trim();
+        const line = styles.getPropertyValue('--hairline').trim();
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const rx = Math.min(w, h) * 0.37;
+        const ry = Math.min(w, h) * 0.34;
+
+        // Architectural axes
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(24, cy);
+        ctx.lineTo(w - 24, cy);
+        ctx.moveTo(cx, 24);
+        ctx.lineTo(cx, h - 24);
+        ctx.stroke();
+
+        // Coupled harmonic pendulum curve 1
+        ctx.strokeStyle = c1;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        const steps = 420;
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const damp = 1 - (i / steps) * 0.12;
+          const x = cx + Math.sin(3 * a + t) * rx * damp;
+          const y = cy + Math.sin(2 * a + t * 0.6) * ry * damp;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Secondary harmonic curve 2 (copper balance)
+        ctx.strokeStyle = c2;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const x = cx + Math.cos(2 * a - t * 0.8) * (rx * 0.78);
+          const y = cy + Math.sin(3 * a + t * 0.5) * (ry * 0.78);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Equilibrium pivot point
+        const px = cx + Math.sin(t) * rx * 0.45;
+        const py = cy + Math.sin(t * 0.6) * ry * 0.45;
+        ctx.fillStyle = styles.getPropertyValue('--copper').trim();
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = styles.getPropertyValue('--cedar').trim();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      resize();
+      window.addEventListener('resize', () => {
+        resize();
+        renderFrame(phase);
+      });
+
+      if (reducedMotion) {
+        renderFrame(0.8);
+      } else {
+        function animate() {
+          phase += 0.006;
+          renderFrame(phase);
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+  <script src="../switcher.js" defer></script>
+</body>
+</html>
